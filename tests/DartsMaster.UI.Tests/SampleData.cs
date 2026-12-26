@@ -39,10 +39,10 @@ public static class SampleData
             var right = task.Remaining!.ScoreBefore - MentalTraining.Sum(task.Remaining);
             if (task.No == 2)
             {
-                await app.Services.Mental.AnswerAsync(task.SessionId, task.No, new RemainingAnswer(null, right + 1), TimeSpan.FromSeconds(3));
+                await app.Services.Mental.AnswerAsync(task.SessionId, task.No, new MentalAnswer(new RemainingAnswer(null, right + 1)), TimeSpan.FromSeconds(3));
             }
 
-            task = (await app.Services.Mental.AnswerAsync(task.SessionId, task.No, new RemainingAnswer(null, right), TimeSpan.FromSeconds(6))).Next;
+            task = (await app.Services.Mental.AnswerAsync(task.SessionId, task.No, new MentalAnswer(new RemainingAnswer(null, right)), TimeSpan.FromSeconds(6))).Next;
         }
     }
 }

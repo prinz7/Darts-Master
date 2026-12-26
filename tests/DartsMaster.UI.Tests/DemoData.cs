@@ -112,12 +112,12 @@ public sealed class DemoData(TestApp app, DemoClock clock)
             var right = task.Remaining!.ScoreBefore - MentalTraining.Sum(task.Remaining);
             if (_random.NextDouble() < 0.35 - (0.25 * progress))
             {
-                await app.Services.Mental.AnswerAsync(task.SessionId, task.No, new RemainingAnswer(null, right + 10), TimeSpan.FromSeconds(seconds));
+                await app.Services.Mental.AnswerAsync(task.SessionId, task.No, new MentalAnswer(new RemainingAnswer(null, right + 10)), TimeSpan.FromSeconds(seconds));
                 seconds += 3;
             }
 
             task = (await app.Services.Mental.AnswerAsync(
-                task.SessionId, task.No, new RemainingAnswer(null, right), TimeSpan.FromSeconds(seconds))).Next;
+                task.SessionId, task.No, new MentalAnswer(new RemainingAnswer(null, right)), TimeSpan.FromSeconds(seconds))).Next;
         }
     }
 }

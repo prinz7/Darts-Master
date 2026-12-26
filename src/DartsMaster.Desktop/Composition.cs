@@ -1,6 +1,4 @@
 using DartsMaster.Application;
-using DartsMaster.Application.Games;
-using DartsMaster.Application.Statistics;
 using DartsMaster.RemoteClient;
 using DartsMaster.Server;
 using DartsMaster.Storage;
@@ -13,6 +11,7 @@ public sealed class Composition : IAsyncDisposable
     private readonly DartsDatabase _database;
     private readonly HostController _host;
     private readonly SyncController _sync;
+    private readonly ClientController _client;
 
     public Composition(AppPaths paths, TimeProvider? timeProvider = null)
     {
@@ -20,28 +19,31 @@ public sealed class Composition : IAsyncDisposable
         var config = new ClientConfigStore(paths.ConfigFile);
         _database = DartsDatabase.Open(config.Current.DatabasePath ?? paths.DefaultDatabase, config.Device, clock);
         var notifier = new SessionNotifier();
-        var games = new GameRepository(_database);
+        var shared = new LocalServices(_database, clock, notifier).Shared;
         var syncStore = new SyncStore(_database);
         _host = new HostController(
             () => HostIdentity.LoadOrCreate(paths.HostKeyFile, PrivateFile.Write),
             syncStore,
+            shared,
             new DeviceRegistry(_database),
             () => config.Current.DeviceName,
             DartsDatabase.LatestVersion,
             clock);
         _sync = new SyncController(
             config, syncStore, new FileSync(_database, config.Device).ImportAsync, DeviceIdentity.CurrentPlatform, DartsDatabase.LatestVersion, clock);
+        _client = new ClientController(config, _sync);
         notifier.SessionsChanged += SyncInBackground;
         Services = new DartsServices(
-            new ProfileStore(_database),
-            new SettingsStore(_database),
+            shared.Profiles(config.Device.Id),
+            shared.Settings,
             new MaintenanceStore(_database),
-            new MatchService(games, clock, notifier),
-            new BoardService(games, clock, notifier, Random.Shared),
-            new MentalService(games, notifier, Random.Shared),
-            new StatisticsService(games, clock, notifier),
+            shared.Matches,
+            shared.Board,
+            shared.Mental,
+            shared.Statistics,
             _host,
             _sync,
+            _client,
             config);
     }
 
@@ -67,6 +69,7 @@ public sealed class Composition : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
+        await _client.DisposeAsync();
         await _host.DisposeAsync();
         _database.Dispose();
     }

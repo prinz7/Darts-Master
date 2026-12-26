@@ -47,6 +47,7 @@ public sealed class ReadmeScreenshots
         setup.GuestName = "Guest";
         setup.AddGuestCommand.Execute(null);
         setup.GuestName = "";
+        setup.AddBotCommand.Execute(null);
         app.Capture("match-setup", folder: Folder);
 
         // Long ago, so that the unfinished sessions do not show up in the statistics.

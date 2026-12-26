@@ -1,20 +1,20 @@
 # Architecture
 
-Last updated: 2026-12-26. Client mode, SignalR and Android are planned; everything else is implemented. The reasons are given in [DECISIONS.md](DECISIONS.md) (D numbers).
+Last updated: 2026-12-26. Android is planned; everything else is implemented. The reasons are given in [DECISIONS.md](DECISIONS.md) (D numbers).
 
 ## Operating modes
 
-The user interface always talks to the same application interfaces. The operating mode chosen at startup decides which implementation is behind them.
+The user interface always talks to the same application interfaces. The operating mode decides which implementation is behind them.
 
 | Mode | User interface | Database file | Network | Use |
 |---|---|---|---|---|
 | **Local** (default) | yes | local | only to sync with a host | one device, also on the go |
 | **Host** | yes | local | accepts connections | desktop app syncs data with other devices |
-| **Client** (planned) | yes | none, held by the server | connects to the server | shared match in progress on several devices |
+| **Client** | yes | that of the host; the own file stays unused | connects to the host | shared match in progress on several devices |
 | **Server** | no | local | accepts connections | always on, e.g. on a home server |
 
 ```
-Local / Host                                Client (planned)
+Local / Host                                Client
 ┌──────────────────────────────┐            ┌──────────────────┐
 │ UI (Avalonia)                │            │ UI (Avalonia)    │
 │   │ application interfaces   │            │   │ same         │
@@ -36,19 +36,19 @@ Only one process opens the database file: the local one, the host or the server.
 | `DartsMaster.Domain` | darts rules, game modes, checkout calculation, statistics formulas. No I/O, no clock, no randomness unless passed in. | nothing |
 | `DartsMaster.Application` | use cases, interfaces and data transfer objects (DTOs) | Domain |
 | `DartsMaster.Storage` | SQLite access, migrations, backup, sync, storage of `client.json` and the host key | Application, Domain |
-| `DartsMaster.Server` | HTTPS endpoints, certificate, pairing and later SignalR, as a library | Application |
+| `DartsMaster.Server` | HTTPS endpoints, certificate, pairing, calls from clients and SignalR, as a library | Application |
 | `DartsMaster.Server.Host` | startup program without a user interface | Server, Storage |
-| `DartsMaster.RemoteClient` | sync and later the application interfaces over HTTPS | Application |
+| `DartsMaster.RemoteClient` | sync and the application interfaces over HTTPS | Application |
 | `DartsMaster.UI` | Avalonia views and view models for all devices | Application, Domain |
 | `DartsMaster.Desktop` | startup program for Windows/Linux, wires everything together | everything except Server.Host |
 | `DartsMaster.Android` (later) | startup program for Android | UI, RemoteClient, Storage |
 
-Server, Server.Host and RemoteClient only serve syncing so far. The remaining interfaces over HTTPS follow in milestone 8. Until then, two rules preserve the separation:
+Two rules make client mode possible without the UI knowing about it:
 
 1. `DartsMaster.UI` references neither `Storage` nor `Server`. An architecture test checks this.
 2. Application interfaces are asynchronous and only exchange serialisable DTOs, not domain objects with behaviour.
 
-**Android:** ASP.NET Core does not run there. An Android device therefore works locally with its own file and syncs it with a host. Later it can also be a client, but never a host.
+**Android:** ASP.NET Core does not run there. An Android device therefore works locally with its own file and syncs it with a host. It can also be a client, but never a host.
 
 ## Game modes as building blocks
 
@@ -74,9 +74,21 @@ public interface IGameMode<TConfig, TState, TInput>
 1. The UI sends "dart T20" with the expected sequence number to the application layer.
 2. The application layer checks the number and applies the domain rules.
 3. The dart is stored immediately in a transaction.
-4. The UI receives the new game state. In live operation (M8), the other connected devices will receive it as well.
+4. The UI receives the new game state. In live operation, the other connected devices receive it as well.
 
 The sequence number prevents a repeated call from entering the same dart twice.
+
+## Client mode and live operation
+
+A paired device can work directly with the data of its host. "Direkt auf dem Host arbeiten" (work directly on the host) in the settings switches it on, and the choice is remembered for the next start (D-20).
+
+- **Calls:** `POST /api/v2/call/{service}/{method}` with the arguments as a JSON array. Only the interfaces listed in `RemoteCall` can be called: matches, board and mental training, statistics, profiles and settings. Database maintenance, host control and syncing cannot. Expected errors come back with their code, so the UI shows the same message as locally.
+- **Live:** The host announces every change of a match over SignalR (`/api/v2/live`). Each game state carries an increasing revision, so a late message never replaces a newer state. Clients cannot send anything over this connection.
+- **Two devices at once:** The sequence number decides. The slower one gets a conflict and then shows the current state.
+- **Simulated opponent:** Its turn is requested by every device showing the match, but the sequence number makes sure that each dart is thrown only once.
+- **Interruption:** The app shows it, keeps trying to reconnect and then loads the current state. If the host is not reachable at startup, the app works with its own data and says so.
+- **Own data:** The own file is synced before switching to the host and after switching back. Theme, language and the last profile stay separate for each device.
+- **Removed devices** lose their connection immediately.
 
 ## Syncing between devices
 
@@ -110,10 +122,10 @@ If the connection drops, everything already transferred remains valid and the ne
 
 ## Network
 
-- HTTPS with JSON under `/api/v<protocol version>`; SignalR over the same encrypted connection for live game states (M8).
+- HTTPS with JSON under `/api/v<protocol version>`; SignalR over the same encrypted connection for live game states.
 - The server is off by default. When it is switched on for the first time, the host's firewall may ask for permission. This cannot be avoided.
 - It is intended for the home network. Access from the internet is not part of the plan, despite the encryption.
-- Only client mode will need a permanent connection. Anyone who wants to work offline uses local mode with syncing (D-14).
+- Only client mode needs a permanent connection. Anyone who wants to work offline uses local mode with syncing (D-14).
 
 ### Establishing a connection
 
@@ -158,6 +170,7 @@ It runs on the first and on every later connection, because either side may have
 | not a Darts-Master host | abort with a suitable message |
 
 - Only the **protocol version** decides. App and schema versions are for display and troubleshooting. Phone and PC therefore do not have to be updated on the same day.
+- Version 2 added client mode. Devices with version 1 can still sync.
 - The protocol version increases when the transfer format changes incompatibly or an older side would lose data. The aim is to keep supporting at least the previous version.
 - Unknown game modes of a newer app are stored and passed on unchanged, but not evaluated.
 - Before sign-in, the host only reveals the fields shown, no profiles or names.
@@ -182,7 +195,7 @@ It runs on the first and on every later connection, because either side may have
 | Sync | two databases in both directions: repetition, interruption, conflicts, deletions, merging |
 | Connection | wrong fingerprint, expired or used code, removed device, other side too old or too new |
 | UI | important workflows with Avalonia Headless, against the real database |
-| Interfaces (from M8) | the same test suite against the local and the HTTPS implementation |
+| Interfaces | the same steps against the local and the HTTPS implementation, live updates between two devices |
 
 ## CI and releases
 

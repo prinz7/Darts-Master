@@ -51,6 +51,24 @@ public enum SyncState
     Failed,
 }
 
+/// <summary>Controls client mode, in which this device works directly with the data of the paired host.</summary>
+public interface IClientControl
+{
+    bool IsActive { get; }
+
+    /// <summary>False while an interrupted connection is being restored.</summary>
+    bool IsConnected { get; }
+
+    /// <summary>Raised when the connection is lost or restored, from any thread.</summary>
+    event Action? Changed;
+
+    /// <summary>Syncs the own data, connects and returns services that work on the host.</summary>
+    Task<DartsServices> ConnectAsync(DartsServices local, CancellationToken cancellation = default);
+
+    /// <summary>Returns to the data of this device.</summary>
+    Task DisconnectAsync();
+}
+
 /// <summary>Controls syncing this device with a host.</summary>
 public interface ISyncControl
 {

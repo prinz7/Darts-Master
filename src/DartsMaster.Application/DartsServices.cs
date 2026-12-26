@@ -15,4 +15,5 @@ public sealed record DartsServices(
     IStatisticsService Statistics,
     IHostControl Host,
     ISyncControl Sync,
+    IClientControl Client,
     IClientConfigStore Config);

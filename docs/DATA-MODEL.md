@@ -22,7 +22,7 @@ schema_migration   applied schema versions
 | `device` | known devices with the profile last opened |
 | `setting` | key/value as JSON |
 | `session` | one run in any mode, with its configuration |
-| `participant` | who took part: a profile, a guest or later a bot |
+| `participant` | who took part: a profile, a guest or the computer (`bot`) |
 | `leg` | leg with set number, starter and winner. Training has exactly one leg. |
 | `visit` | visit of up to three darts, score before and after, bust |
 | `dart` | a single dart, with its target in training |
@@ -38,7 +38,8 @@ Sets have no table of their own; their result follows from the legs.
 // session.config_json for play.x01
 { "startScore": 501, "in": "straight", "out": "double",
   "sets": { "type": "firstTo", "count": 3 }, "legs": { "type": "firstTo", "count": 3 },
-  "finalSet": { "winBy": 1 } }
+  "finalSet": { "winBy": 1 },
+  "bots": { "2": { "average": 60, "checkoutPercent": 30 } } }   // seat 2 is the computer
 
 // task.prompt_json and task_answer.answer_json for mental.remaining
 { "scoreBefore": 341, "darts": ["T20", "S5", "T19"] }

@@ -34,6 +34,7 @@ public enum OpponentFilter
     All,
     Solo,
     Versus,
+    Bots,
 }
 
 /// <param name="Days">Period in days, null = everything.</param>
@@ -52,7 +53,7 @@ public enum SessionResult
 }
 
 public sealed record HistoryEntry(
-    Guid SessionId, DateTimeOffset StartedAt, string ModeKey, SessionResult Result, IReadOnlyList<string> Opponents, IReadOnlyList<Metric> Metrics, IReadOnlyList<string> Details);
+    Guid SessionId, DateTimeOffset StartedAt, string ModeKey, SessionResult Result, IReadOnlyList<PlayerName> Opponents, IReadOnlyList<Metric> Metrics, IReadOnlyList<string> Details);
 
 public interface IStatisticsService
 {
@@ -77,9 +78,10 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
     {
         public bool IsVersus => Session.Header.Seats.Count > 1;
 
-        /// <summary>Finished matches against people. Only these count towards the win rate.</summary>
-        public bool CountsForWins =>
-            IsVersus && Session.Header.Status == SessionStatus.Finished && !Session.Header.Seats.Any(s => s.IsBot);
+        public bool HasBots => Session.Header.Seats.Any(s => s.IsBot);
+
+        /// <summary>Matches against people and against simulated opponents have separate win rates.</summary>
+        public bool CountsForWins => IsVersus && Session.Header.Status == SessionStatus.Finished;
 
         public bool IsWon => Session.Header.Seats.Any(s => s.Seat == Session.OwnSeat && s.Placement == 1);
     }
@@ -115,10 +117,13 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
         var before = Matches(previous, filter);
         var now = X01Statistics.Calculate(Legs(matches));
         var old = X01Statistics.Calculate(Legs(before));
-        double? WinRate(IReadOnlyList<Match> list) =>
-            list.Where(m => m.CountsForWins).Select(m => m.IsWon ? 1.0 : 0).Cast<double?>().Average();
+        double? WinRate(IReadOnlyList<Match> list, bool bots = false) =>
+            list.Where(m => m.CountsForWins && m.HasBots == bots).Select(m => m.IsWon ? 1.0 : 0).Cast<double?>().Average();
 
         double? Old(int value) => filter.Days is null ? null : value;
+        IReadOnlyList<Metric> againstBots = matches.Any(m => m.HasBots)
+            ? [new("WinRateBots", WinRate(matches, true), WinRate(before, true), MetricFormat.Percent, true)]
+            : [];
         return new StatisticsReport(
             [
                 new("Average", now.Average, old.Average, MetricFormat.Decimal, true),
@@ -133,6 +138,7 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 Count("Count100", now.Count100, Old(old.Count100)),
                 Count("Count60", now.Count60, Old(old.Count60)),
                 new("WinRate", WinRate(matches), WinRate(before), MetricFormat.Percent, true),
+                .. againstBots,
                 Count("Matches", matches.Count, Old(before.Count)),
                 Count("Legs", now.Legs, Old(old.Legs)),
                 Count("LegsWon", now.LegsWon, Old(old.LegsWon)),
@@ -272,7 +278,7 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
         }
 
         return new HistoryEntry(
-            header.Id, header.StartedAt, header.ModeKey, result, [.. header.Seats.Where(s => s.Seat != session.OwnSeat).Select(s => s.Name ?? "")], metrics, details);
+            header.Id, header.StartedAt, header.ModeKey, result, MatchService.Names(header, header.Seats.Where(s => s.Seat != session.OwnSeat)), metrics, details);
     }
 
     private static string Describe(Visit visit) =>
@@ -304,7 +310,13 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
     [
         .. sessions.Where(s => s.Header.ModeKey == ModeKeys.X01).Select(ToMatch)
             .Where(m => filter.StartScore is null || m.Config.StartScore == filter.StartScore)
-            .Where(m => filter.Opponents == OpponentFilter.All || m.IsVersus == (filter.Opponents == OpponentFilter.Versus)),
+            .Where(m => filter.Opponents switch
+            {
+                OpponentFilter.Solo => !m.IsVersus,
+                OpponentFilter.Versus => m.IsVersus && !m.HasBots,
+                OpponentFilter.Bots => m.HasBots,
+                _ => true,
+            }),
     ];
 
     private static List<PlayerLeg> Legs(IEnumerable<Match> matches) => [.. matches.SelectMany(m => m.Legs)];

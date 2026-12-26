@@ -23,7 +23,7 @@ public class GameTests
 
         db.Reopen();
         var active = Assert.Single(await db.Matches.ListActiveAsync(max.Id));
-        Assert.Equal(["Max", "Tom"], active.Names);
+        Assert.Equal(["Max", "Tom"], active.Names.Select(n => n.Name));
         view = await db.Matches.GetAsync(active.SessionId);
         Assert.Equal((5, 2), (view.DartIndex, view.LegNo));
 
@@ -176,11 +176,11 @@ public class GameTests
         using var db = new TestDatabase();
         var max = await db.Profiles.CreateAsync("Max");
         var task = await db.Mental.StartAsync(max.Id, ModeKeys.MentalRemaining, new MentalConfig { Tasks = 2 });
-        var wrong = await db.Mental.AnswerAsync(task.SessionId, 1, new RemainingAnswer(null, -1), TimeSpan.FromSeconds(2));
+        var wrong = await db.Mental.AnswerAsync(task.SessionId, 1, new MentalAnswer(new RemainingAnswer(null, -1)), TimeSpan.FromSeconds(2));
         Assert.False(wrong.IsCorrect);
         Assert.Null(wrong.Next);
         var rest = task.Remaining!.ScoreBefore - MentalTraining.Sum(task.Remaining);
-        var right = await db.Mental.AnswerAsync(task.SessionId, 1, new RemainingAnswer(null, rest), TimeSpan.FromSeconds(5));
+        var right = await db.Mental.AnswerAsync(task.SessionId, 1, new MentalAnswer(new RemainingAnswer(null, rest)), TimeSpan.FromSeconds(5));
         Assert.Equal(2, right.Next!.No);
         await Assert.ThrowsAsync<AppException>(() => db.Mental.SkipAsync(task.SessionId, 1, TimeSpan.Zero));
         var last = await db.Mental.SkipAsync(task.SessionId, 2, TimeSpan.FromSeconds(9));
@@ -198,7 +198,7 @@ public class GameTests
         var max = await db.Profiles.CreateAsync("Max");
         var task = await db.Mental.StartAsync(max.Id, ModeKeys.MentalCheckout, new MentalConfig { Tasks = 0, TimeLimitSeconds = 60, MinScore = 2, MaxScore = 170 });
         var route = Checkout.Recommend(task.Checkout!.Score, 3, OutRule.Double)!;
-        await db.Mental.AnswerAsync(task.SessionId, 1, new CheckoutAnswer([.. route.Select(d => d.ToString())]), TimeSpan.FromSeconds(3));
+        await db.Mental.AnswerAsync(task.SessionId, 1, new MentalAnswer(Checkout: new CheckoutAnswer([.. route.Select(d => d.ToString())])), TimeSpan.FromSeconds(3));
         var summary = await db.Mental.FinishAsync(task.SessionId, TimeSpan.FromSeconds(1));
         Assert.Equal((1, 1.0), (summary.Tasks, summary.FirstTryRate));
     }
@@ -252,5 +252,83 @@ public class GameTests
         Assert.Equal(1001, Value(report, "Matches"));
         Assert.True(watch.Elapsed < TimeSpan.FromSeconds(5), $"{watch.Elapsed}");
         TestContext.Current.TestOutputHelper?.WriteLine($"1001 Spiele: {watch.ElapsedMilliseconds} ms");
+    }
+
+    [Fact]
+    public async Task Simulated_opponent_plays_and_stays_in_the_history()
+    {
+        using var db = new TestDatabase();
+        var max = await db.Profiles.CreateAsync("Max");
+        var config = TestDatabase.OneLeg with { StartScore = 301 };
+        var view = await db.Matches.CreateAsync(config, [new(null, null, new BotLevel(100, 100)), new(max.Id, null)]);
+        Assert.True(view.IsBotTurn);
+        Assert.Equal(new BotLevel(100, 100), view.Players[0].Bot);
+        Assert.False(view.Players[0].IsGuest);
+
+        // Nobody can throw for the opponent, and a second request for the same dart changes nothing.
+        Assert.Equal(AppError.Conflict, (await Assert.ThrowsAsync<AppException>(() => db.Matches.ThrowAsync(view.SessionId, 0, "T20"))).Error);
+        view = await db.Matches.ThrowBotAsync(view.SessionId, 0);
+        var again = await db.Matches.ThrowBotAsync(view.SessionId, 0);
+        Assert.Equal((1, view.CurrentDarts[0]), (again.DartIndex, again.CurrentDarts[0]));
+        Assert.True(again.Revision > view.Revision);
+
+        // Before the first own dart there is nothing to take back.
+        Assert.Equal(1, (await db.Matches.UndoAsync(view.SessionId, 1)).DartIndex);
+        view = await BotAsync(db, view);
+        Assert.Equal(3, view.DartIndex);
+        foreach (var dart in new[] { "S1", "S1", "S1" })
+        {
+            view = await db.Matches.ThrowAsync(view.SessionId, view.DartIndex, dart);
+        }
+
+        // Taking back removes the opponent's darts as well.
+        view = await BotAsync(db, view);
+        view = await db.Matches.UndoAsync(view.SessionId, view.DartIndex);
+        Assert.Equal((5, 2, false), (view.DartIndex, view.CurrentSeat, view.IsBotTurn));
+
+        while (view.WinnerSeat is null)
+        {
+            view = view.IsBotTurn ? await BotAsync(db, view) : await db.Matches.ThrowAsync(view.SessionId, view.DartIndex, "0");
+        }
+
+        Assert.Equal(1, view.WinnerSeat);
+        await db.Matches.CompleteAsync(view.SessionId);
+        Assert.True(await db.CountAsync("SELECT count(*) FROM visit v JOIN participant p ON p.id = v.participant_id WHERE p.kind = 'bot'") > 0);
+
+        var report = await db.Statistics.GetPlayAsync(max.Id, new());
+        Assert.Null(Value(report, "WinRate"));
+        Assert.Equal(0, Value(report, "WinRateBots"));
+        Assert.Equal(1, Value(await db.Statistics.GetPlayAsync(max.Id, new(Opponents: OpponentFilter.Bots)), "Matches"));
+        Assert.Equal(0, Value(await db.Statistics.GetPlayAsync(max.Id, new(Opponents: OpponentFilter.Versus)), "Matches"));
+        var entry = Assert.Single(await db.Statistics.GetHistoryAsync(max.Id, new()));
+        Assert.Equal(new PlayerName("", new BotLevel(100, 100)), Assert.Single(entry.Opponents));
+    }
+
+    [Fact]
+    public async Task Changes_are_announced_in_order()
+    {
+        using var db = new TestDatabase();
+        var max = await db.Profiles.CreateAsync("Max");
+        Assert.Equal(
+            GameRule.HumanRequired,
+            (await Assert.ThrowsAsync<GameRuleException>(() => db.Matches.CreateAsync(TestDatabase.OneLeg, [new(null, null, new BotLevel())]))).Rule);
+        var updates = new List<MatchUpdate>();
+        db.Matches.Changed += updates.Add;
+        await db.SoloAsync(max.Id);
+        Assert.Equal(11, updates.Count);
+        Assert.Null(updates[^1].Match);
+        var revisions = updates.SkipLast(1).Select(u => u.Match!.Revision).ToList();
+        Assert.Equal(revisions.Distinct().Order(), revisions);
+        Assert.Equal(AppError.NotFound, (await Assert.ThrowsAsync<AppException>(() => db.Matches.GetAsync(updates[0].SessionId))).Error);
+    }
+
+    private static async Task<MatchView> BotAsync(TestDatabase db, MatchView view)
+    {
+        while (view.IsBotTurn)
+        {
+            view = await db.Matches.ThrowBotAsync(view.SessionId, view.DartIndex);
+        }
+
+        return view;
     }
 }

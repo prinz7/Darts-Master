@@ -26,6 +26,9 @@ public sealed record ClientConfig
     public int HostPort { get; init; } = DefaultPort;
 
     public RemoteHost? Remote { get; init; }
+
+    /// <summary>Client mode: work directly with the data of the paired host.</summary>
+    public bool WorkOnHost { get; init; }
 }
 
 public interface IClientConfigStore

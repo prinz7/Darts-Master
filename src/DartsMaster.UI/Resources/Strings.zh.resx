@@ -90,6 +90,27 @@
   <data name="Board_VisitsPerScore" xml:space="preserve">
     <value>每个剩余分数的轮数</value>
   </data>
+  <data name="Client_Active" xml:space="preserve">
+    <value>已连接到 {0}。您输入的内容都保存在那里。</value>
+  </data>
+  <data name="Client_Hint" xml:space="preserve">
+    <value>多台设备可以显示和控制同一场比赛。此设备会直接使用主机上的数据。此处保存的数据会先同步，并继续保留。</value>
+  </data>
+  <data name="Client_Lost" xml:space="preserve">
+    <value>与 {0} 的连接已中断，正在重新连接…</value>
+  </data>
+  <data name="Client_Menu" xml:space="preserve">
+    <value>正在使用 {0}</value>
+  </data>
+  <data name="Client_Offline" xml:space="preserve">
+    <value>无法连接到 {0}。您正在使用此设备上的数据，稍后会同步。</value>
+  </data>
+  <data name="Client_Start" xml:space="preserve">
+    <value>直接在主机上使用</value>
+  </data>
+  <data name="Client_Stop" xml:space="preserve">
+    <value>重新使用此设备的数据</value>
+  </data>
   <data name="Column_Darts" xml:space="preserve">
     <value>镖数</value>
   </data>
@@ -284,11 +305,20 @@
   <data name="Main_Ok" xml:space="preserve">
     <value>确定</value>
   </data>
+  <data name="MatchSetup_AddBot" xml:space="preserve">
+    <value>添加电脑</value>
+  </data>
   <data name="MatchSetup_AddGuest" xml:space="preserve">
     <value>添加访客</value>
   </data>
   <data name="MatchSetup_AddProfile" xml:space="preserve">
     <value>添加档案</value>
+  </data>
+  <data name="MatchSetup_BotAverage" xml:space="preserve">
+    <value>电脑：三镖平均分</value>
+  </data>
+  <data name="MatchSetup_BotCheckout" xml:space="preserve">
+    <value>双倍命中率（%）</value>
   </data>
   <data name="MatchSetup_ChooseProfile" xml:space="preserve">
     <value>选择档案</value>
@@ -346,6 +376,9 @@
   </data>
   <data name="Match_Checkout" xml:space="preserve">
     <value>双倍 {0}</value>
+  </data>
+  <data name="Match_ClosedElsewhere" xml:space="preserve">
+    <value>比赛已在另一台设备上结束。</value>
   </data>
   <data name="Match_Complete" xml:space="preserve">
     <value>结束比赛</value>
@@ -608,6 +641,9 @@
   <data name="Metric_WinRate" xml:space="preserve">
     <value>胜率</value>
   </data>
+  <data name="Metric_WinRateBots" xml:space="preserve">
+    <value>对电脑的胜率</value>
+  </data>
   <data name="Mode_board_checkout" xml:space="preserve">
     <value>结镖练习</value>
   </data>
@@ -631,6 +667,9 @@
   </data>
   <data name="Opponents_All" xml:space="preserve">
     <value>所有比赛</value>
+  </data>
+  <data name="Opponents_Bots" xml:space="preserve">
+    <value>对电脑</value>
   </data>
   <data name="Opponents_Solo" xml:space="preserve">
     <value>单人</value>
@@ -682,6 +721,12 @@
   </data>
   <data name="Pick_Type" xml:space="preserve">
     <value>Darts-Master 数据库</value>
+  </data>
+  <data name="Player_BotKind" xml:space="preserve">
+    <value>模拟对手，平均分 {0}，双倍命中率 {1}%</value>
+  </data>
+  <data name="Player_BotName" xml:space="preserve">
+    <value>电脑（{0}）</value>
   </data>
   <data name="Player_Guest" xml:space="preserve">
     <value>访客，不保存数据</value>
@@ -779,6 +824,9 @@
   <data name="Rule_BestOfEven" xml:space="preserve">
     <value>“总数最多”需要奇数。</value>
   </data>
+  <data name="Rule_BotRange" xml:space="preserve">
+    <value>电脑的平均分必须在 20 到 120 之间，双倍命中率在 5% 到 100% 之间。</value>
+  </data>
   <data name="Rule_DuplicatePlayer" xml:space="preserve">
     <value>同一档案只能参加一次。</value>
   </data>
@@ -787,6 +835,9 @@
   </data>
   <data name="Rule_GoalRange" xml:space="preserve">
     <value>盘数和局数必须在 1 到 99 之间。</value>
+  </data>
+  <data name="Rule_HumanRequired" xml:space="preserve">
+    <value>至少需要一名真人玩家。</value>
   </data>
   <data name="Rule_MergeWithSelf" xml:space="preserve">
     <value>档案不能与自身合并。</value>

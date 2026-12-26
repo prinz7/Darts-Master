@@ -90,6 +90,27 @@
   <data name="Board_VisitsPerScore" xml:space="preserve">
     <value>残りごとのラウンド数</value>
   </data>
+  <data name="Client_Active" xml:space="preserve">
+    <value>{0} に接続中。入力内容はすべてそこに保存されます。</value>
+  </data>
+  <data name="Client_Hint" xml:space="preserve">
+    <value>複数の端末で同じ試合を表示し、操作できます。この端末はホストのデータを直接使います。ここに保存されたデータは先に同期され、そのまま残ります。</value>
+  </data>
+  <data name="Client_Lost" xml:space="preserve">
+    <value>{0} との接続が切れました。再接続中…</value>
+  </data>
+  <data name="Client_Menu" xml:space="preserve">
+    <value>{0} を使用中</value>
+  </data>
+  <data name="Client_Offline" xml:space="preserve">
+    <value>{0} に接続できません。この端末のデータを使用しており、後で同期されます。</value>
+  </data>
+  <data name="Client_Start" xml:space="preserve">
+    <value>ホストで直接使う</value>
+  </data>
+  <data name="Client_Stop" xml:space="preserve">
+    <value>この端末のデータに戻る</value>
+  </data>
   <data name="Column_Darts" xml:space="preserve">
     <value>ダーツ</value>
   </data>
@@ -284,11 +305,20 @@
   <data name="Main_Ok" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="MatchSetup_AddBot" xml:space="preserve">
+    <value>コンピューターを追加</value>
+  </data>
   <data name="MatchSetup_AddGuest" xml:space="preserve">
     <value>ゲストを追加</value>
   </data>
   <data name="MatchSetup_AddProfile" xml:space="preserve">
     <value>プロフィールを追加</value>
+  </data>
+  <data name="MatchSetup_BotAverage" xml:space="preserve">
+    <value>コンピューター: 3ダーツ平均</value>
+  </data>
+  <data name="MatchSetup_BotCheckout" xml:space="preserve">
+    <value>ダブル成功率 (%)</value>
   </data>
   <data name="MatchSetup_ChooseProfile" xml:space="preserve">
     <value>プロフィールを選択</value>
@@ -346,6 +376,9 @@
   </data>
   <data name="Match_Checkout" xml:space="preserve">
     <value>ダブル {0}</value>
+  </data>
+  <data name="Match_ClosedElsewhere" xml:space="preserve">
+    <value>試合は別の端末で終了されました。</value>
   </data>
   <data name="Match_Complete" xml:space="preserve">
     <value>試合を終了</value>
@@ -608,6 +641,9 @@
   <data name="Metric_WinRate" xml:space="preserve">
     <value>勝率</value>
   </data>
+  <data name="Metric_WinRateBots" xml:space="preserve">
+    <value>コンピューターへの勝率</value>
+  </data>
   <data name="Mode_board_checkout" xml:space="preserve">
     <value>チェックアウト練習</value>
   </data>
@@ -631,6 +667,9 @@
   </data>
   <data name="Opponents_All" xml:space="preserve">
     <value>すべての試合</value>
+  </data>
+  <data name="Opponents_Bots" xml:space="preserve">
+    <value>コンピューターとの対戦</value>
   </data>
   <data name="Opponents_Solo" xml:space="preserve">
     <value>一人</value>
@@ -682,6 +721,12 @@
   </data>
   <data name="Pick_Type" xml:space="preserve">
     <value>Darts-Masterデータベース</value>
+  </data>
+  <data name="Player_BotKind" xml:space="preserve">
+    <value>シミュレーションの相手、平均 {0}、ダブル成功率 {1}%</value>
+  </data>
+  <data name="Player_BotName" xml:space="preserve">
+    <value>コンピューター ({0})</value>
   </data>
   <data name="Player_Guest" xml:space="preserve">
     <value>ゲスト（保存されません）</value>
@@ -779,6 +824,9 @@
   <data name="Rule_BestOfEven" xml:space="preserve">
     <value>「最大」には奇数を指定してください。</value>
   </data>
+  <data name="Rule_BotRange" xml:space="preserve">
+    <value>コンピューターの平均は20から120、ダブル成功率は5から100%にしてください。</value>
+  </data>
   <data name="Rule_DuplicatePlayer" xml:space="preserve">
     <value>同じプロフィールは1回しか参加できません。</value>
   </data>
@@ -787,6 +835,9 @@
   </data>
   <data name="Rule_GoalRange" xml:space="preserve">
     <value>セット数とレッグ数は1から99の間で指定してください。</value>
+  </data>
+  <data name="Rule_HumanRequired" xml:space="preserve">
+    <value>少なくとも1人は人間のプレーヤーが必要です。</value>
   </data>
   <data name="Rule_MergeWithSelf" xml:space="preserve">
     <value>プロフィールを自分自身と統合することはできません。</value>

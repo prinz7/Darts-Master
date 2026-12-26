@@ -3,7 +3,9 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Security.Authentication;
 using System.Security.Cryptography;
+using System.Text.Json;
 using DartsMaster.Application;
+using DartsMaster.Application.Games;
 using DartsMaster.Application.Net;
 using DartsMaster.Application.Sync;
 using Microsoft.AspNetCore.Builder;
@@ -11,28 +13,30 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using QRCoder;
 
 namespace DartsMaster.Server;
 
-/// <summary>Encrypted sync server. Runs inside the desktop app or in the dedicated server.</summary>
+/// <summary>Encrypted server for syncing and client mode. Runs inside the desktop app or in the dedicated server.</summary>
 public sealed class HostController(
     Func<HostIdentity> loadIdentity,
     ISyncStore store,
+    SharedServices shared,
     IDeviceRegistry devices,
     Func<string> hostName,
     int schemaVersion,
     TimeProvider clock) : IHostControl, IAsyncDisposable
 {
-    private const string Api = "/api/v1";
     private const long SmallRequest = 16 * 1024;
     private const long LargeRequest = 128 * 1024 * 1024;
 
     private readonly PairingDesk _desk = new(clock);
     private HostIdentity? _identity;
     private WebApplication? _app;
+    private Action<MatchUpdate>? _announce;
 
     public event Action? Changed;
 
@@ -63,6 +67,8 @@ public sealed class HostController(
         builder.Services.AddSingleton<IHostLifetime, ExternalLifetime>();
         builder.Services.AddRoutingCore();
         builder.Services.ConfigureHttpJsonOptions(o => Json.Configure(o.SerializerOptions));
+        builder.Services.AddSingleton<LiveConnections>();
+        builder.Services.AddSignalR().AddJsonProtocol(o => Json.Configure(o.PayloadSerializerOptions));
         var app = builder.Build();
         app.Use(AuthorizeAsync);
         app.UseRouting();
@@ -80,6 +86,9 @@ public sealed class HostController(
 
         Port = app.Urls.Select(u => new Uri(u.Replace("[::]", "localhost", StringComparison.Ordinal)).Port).First();
         _app = app;
+        var hub = app.Services.GetRequiredService<IHubContext<LiveHub>>();
+        _announce = update => _ = hub.Clients.All.SendAsync(RemoteCall.MatchChanged, update);
+        shared.Matches.Changed += _announce;
         Changed?.Invoke();
     }
 
@@ -91,6 +100,7 @@ public sealed class HostController(
         }
 
         _app = null;
+        shared.Matches.Changed -= _announce;
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3));
         await app.StopAsync(timeout.Token).ConfigureAwait(false);
         await app.DisposeAsync().ConfigureAwait(false);
@@ -117,6 +127,7 @@ public sealed class HostController(
     public async Task RemoveDeviceAsync(string id)
     {
         await devices.RevokeAsync(id).ConfigureAwait(false);
+        _app?.Services.GetRequiredService<LiveConnections>().Abort(id);
         Changed?.Invoke();
     }
 
@@ -155,7 +166,7 @@ public sealed class HostController(
     /// <summary>Checks the device token before the body of a request is read.</summary>
     private async Task AuthorizeAsync(HttpContext context, RequestDelegate next)
     {
-        if (context.Request.Path == HandshakeInfo.Path || context.Request.Path == $"{Api}/pair")
+        if (context.Request.Path == HandshakeInfo.Path || IsPairing(context.Request.Path))
         {
             context.Features.Get<IHttpMaxRequestBodySizeFeature>()!.MaxRequestBodySize = SmallRequest;
             await next(context);
@@ -189,7 +200,23 @@ public sealed class HostController(
             Time = clock.UnixNow(),
         });
 
-        app.MapPost($"{Api}/pair", async (PairRequest request) =>
+        app.MapPost($"{RemoteCall.Prefix}/{{service}}/{{method}}", (HttpContext context, string service, string method, JsonElement body) =>
+            RemoteCalls.RunAsync(shared, (string)context.Items["device"]!, service, method, body));
+        app.MapHub<LiveHub>(RemoteCall.LivePath);
+
+        // The format for pairing and syncing is the same in all supported versions.
+        for (var version = Protocol.Min; version <= Protocol.Max; version++)
+        {
+            MapSync(app, $"/api/v{version}");
+        }
+    }
+
+    private static bool IsPairing(PathString path) =>
+        Enumerable.Range(Protocol.Min, Protocol.Max - Protocol.Min + 1).Any(v => path == $"/api/v{v}/pair");
+
+    private void MapSync(WebApplication app, string api)
+    {
+        app.MapPost($"{api}/pair", async (PairRequest request) =>
         {
             if (!Guid.TryParse(request.DeviceId, out var id) || request.DeviceName.Length is 0 or > 100 || request.Platform.Length > 30)
             {
@@ -207,10 +234,10 @@ public sealed class HostController(
             return Results.Json(new PairResponse(token, hostName()));
         });
 
-        app.MapGet($"{Api}/sync/manifest", (CancellationToken cancellation) => store.GetManifestAsync(cancellation));
-        app.MapPost($"{Api}/sync/export", (SyncRequest request, CancellationToken cancellation) => store.ExportAsync(request, cancellation));
-        app.MapPost($"{Api}/sync/import", (SyncBundle bundle, CancellationToken cancellation) => store.ImportAsync(bundle, cancellation));
-        app.MapPost($"{Api}/sync/done", async (HttpContext context) =>
+        app.MapGet($"{api}/sync/manifest", (CancellationToken cancellation) => store.GetManifestAsync(cancellation));
+        app.MapPost($"{api}/sync/export", (SyncRequest request, CancellationToken cancellation) => store.ExportAsync(request, cancellation));
+        app.MapPost($"{api}/sync/import", (SyncBundle bundle, CancellationToken cancellation) => store.ImportAsync(bundle, cancellation));
+        app.MapPost($"{api}/sync/done", async (HttpContext context) =>
         {
             await devices.MarkSyncedAsync((string)context.Items["device"]!);
             Changed?.Invoke();

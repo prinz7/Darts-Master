@@ -59,6 +59,14 @@
         </DockPanel>
       </Border>
       <Border DockPanel.Dock="Top"
+              IsVisible="{Binding Connection, Converter={x:Static ObjectConverters.IsNotNull}}"
+              Background="{DynamicResource CardBrush}"
+              BorderBrush="{DynamicResource LineBrush}"
+              BorderThickness="0,0,0,1"
+              Padding="16,8">
+        <TextBlock Name="ConnectionText" Classes="muted wrap" Text="{Binding Connection}" />
+      </Border>
+      <Border DockPanel.Dock="Top"
               IsVisible="{Binding Message, Converter={x:Static ObjectConverters.IsNotNull}}"
               BorderBrush="{DynamicResource BadBrush}"
               BorderThickness="0,0,0,2"

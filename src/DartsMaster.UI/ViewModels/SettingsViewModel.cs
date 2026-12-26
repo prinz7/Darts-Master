@@ -48,6 +48,11 @@ public sealed partial class SettingsViewModel : PageViewModel
     [ObservableProperty]
     private bool _isBusy;
 
+    /// <summary>Client mode: the data is on the host, so there is nothing to sync or to back up here.</summary>
+    public bool IsOnHost => Services.Client.IsActive;
+
+    public string OnHostText => Texts.Format(Strings.Client_Active, Main.HostName);
+
     [ObservableProperty]
     private string? _syncStatus;
 
@@ -216,6 +221,12 @@ public sealed partial class SettingsViewModel : PageViewModel
             Services.Sync.Unpair();
         }
     }
+
+    [RelayCommand]
+    private Task WorkOnHost() => Main.TryAsync(() => Main.SwitchAsync(true));
+
+    [RelayCommand]
+    private Task WorkHere() => Main.TryAsync(() => Main.SwitchAsync(false));
 
     [RelayCommand]
     private Task ToggleHost() => Main.TryAsync(async () =>

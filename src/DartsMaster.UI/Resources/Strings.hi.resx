@@ -90,6 +90,27 @@
   <data name="Board_VisitsPerScore" xml:space="preserve">
     <value>हर शेष स्कोर पर बारियाँ</value>
   </data>
+  <data name="Client_Active" xml:space="preserve">
+    <value>{0} से जुड़ा है। आप जो भी दर्ज करते हैं, वहीं सहेजा जाता है।</value>
+  </data>
+  <data name="Client_Hint" xml:space="preserve">
+    <value>कई डिवाइस एक ही मैच दिखा और नियंत्रित कर सकते हैं। तब यह डिवाइस सीधे होस्ट के डेटा पर काम करता है। यहाँ सहेजा डेटा पहले सिंक होता है और यहीं रहता है।</value>
+  </data>
+  <data name="Client_Lost" xml:space="preserve">
+    <value>{0} से कनेक्शन टूट गया। फिर से जोड़ा जा रहा है …</value>
+  </data>
+  <data name="Client_Menu" xml:space="preserve">
+    <value>{0} पर काम जारी</value>
+  </data>
+  <data name="Client_Offline" xml:space="preserve">
+    <value>{0} तक पहुँचा नहीं जा सकता। आप इस डिवाइस के डेटा पर काम कर रहे हैं, यह बाद में सिंक होगा।</value>
+  </data>
+  <data name="Client_Start" xml:space="preserve">
+    <value>सीधे होस्ट पर काम करें</value>
+  </data>
+  <data name="Client_Stop" xml:space="preserve">
+    <value>फिर से इस डिवाइस का डेटा उपयोग करें</value>
+  </data>
   <data name="Column_Darts" xml:space="preserve">
     <value>डार्ट</value>
   </data>
@@ -284,11 +305,20 @@
   <data name="Main_Ok" xml:space="preserve">
     <value>ठीक है</value>
   </data>
+  <data name="MatchSetup_AddBot" xml:space="preserve">
+    <value>कंप्यूटर जोड़ें</value>
+  </data>
   <data name="MatchSetup_AddGuest" xml:space="preserve">
     <value>मेहमान जोड़ें</value>
   </data>
   <data name="MatchSetup_AddProfile" xml:space="preserve">
     <value>प्रोफ़ाइल जोड़ें</value>
+  </data>
+  <data name="MatchSetup_BotAverage" xml:space="preserve">
+    <value>कंप्यूटर: 3-डार्ट औसत</value>
+  </data>
+  <data name="MatchSetup_BotCheckout" xml:space="preserve">
+    <value>डबल सफलता दर (%)</value>
   </data>
   <data name="MatchSetup_ChooseProfile" xml:space="preserve">
     <value>प्रोफ़ाइल चुनें</value>
@@ -346,6 +376,9 @@
   </data>
   <data name="Match_Checkout" xml:space="preserve">
     <value>डबल {0}</value>
+  </data>
+  <data name="Match_ClosedElsewhere" xml:space="preserve">
+    <value>मैच किसी दूसरे डिवाइस पर समाप्त कर दिया गया।</value>
   </data>
   <data name="Match_Complete" xml:space="preserve">
     <value>मैच समाप्त करें</value>
@@ -608,6 +641,9 @@
   <data name="Metric_WinRate" xml:space="preserve">
     <value>जीत की दर</value>
   </data>
+  <data name="Metric_WinRateBots" xml:space="preserve">
+    <value>कंप्यूटर के विरुद्ध जीत दर</value>
+  </data>
   <data name="Mode_board_checkout" xml:space="preserve">
     <value>चेकआउट अभ्यास</value>
   </data>
@@ -631,6 +667,9 @@
   </data>
   <data name="Opponents_All" xml:space="preserve">
     <value>सभी मैच</value>
+  </data>
+  <data name="Opponents_Bots" xml:space="preserve">
+    <value>कंप्यूटर के विरुद्ध</value>
   </data>
   <data name="Opponents_Solo" xml:space="preserve">
     <value>अकेले</value>
@@ -682,6 +721,12 @@
   </data>
   <data name="Pick_Type" xml:space="preserve">
     <value>Darts-Master डेटाबेस</value>
+  </data>
+  <data name="Player_BotKind" xml:space="preserve">
+    <value>सिम्युलेटेड प्रतिद्वंद्वी, औसत {0}, डबल सफलता दर {1}%</value>
+  </data>
+  <data name="Player_BotName" xml:space="preserve">
+    <value>कंप्यूटर ({0})</value>
   </data>
   <data name="Player_Guest" xml:space="preserve">
     <value>मेहमान, सहेजा नहीं जाता</value>
@@ -779,6 +824,9 @@
   <data name="Rule_BestOfEven" xml:space="preserve">
     <value>“बेस्ट ऑफ़” के लिए विषम संख्या चाहिए।</value>
   </data>
+  <data name="Rule_BotRange" xml:space="preserve">
+    <value>कंप्यूटर का औसत 20 से 120 और डबल सफलता दर 5 से 100% के बीच होनी चाहिए।</value>
+  </data>
   <data name="Rule_DuplicatePlayer" xml:space="preserve">
     <value>एक प्रोफ़ाइल केवल एक बार भाग ले सकती है।</value>
   </data>
@@ -787,6 +835,9 @@
   </data>
   <data name="Rule_GoalRange" xml:space="preserve">
     <value>सेट और लेग 1 से 99 के बीच होने चाहिए।</value>
+  </data>
+  <data name="Rule_HumanRequired" xml:space="preserve">
+    <value>कम से कम एक व्यक्ति को खेलना होगा।</value>
   </data>
   <data name="Rule_MergeWithSelf" xml:space="preserve">
     <value>किसी प्रोफ़ाइल को उसी के साथ नहीं मिलाया जा सकता।</value>

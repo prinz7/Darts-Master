@@ -29,7 +29,14 @@
           <TextBlock Classes="muted" Text="{Binding Version}" />
         </StackPanel>
       </Border>
-      <Border Classes="card">
+      <Border Classes="card" IsVisible="{Binding IsOnHost}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.Sync_Title}" />
+          <TextBlock Classes="wrap" Text="{Binding OnHostText}" />
+          <Button Content="{x:Static l:Strings.Client_Stop}" Command="{Binding WorkHereCommand}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding !IsOnHost}">
         <StackPanel Spacing="8">
           <TextBlock Classes="section" Text="{x:Static l:Strings.Settings_Database}" />
           <SelectableTextBlock Text="{Binding DatabasePath}" FlowDirection="LeftToRight" TextWrapping="Wrap" />
@@ -43,7 +50,7 @@
                      Text="{x:Static l:Strings.Settings_ImportHint}" />
         </StackPanel>
       </Border>
-      <Border Classes="card">
+      <Border Classes="card" IsVisible="{Binding !IsOnHost}">
         <StackPanel Spacing="8">
           <TextBlock Classes="section" Text="{x:Static l:Strings.Sync_Title}" />
           <TextBlock Classes="muted wrap"
@@ -55,6 +62,10 @@
           <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsPaired}">
             <Button Classes="primary" Content="{x:Static l:Strings.Sync_Now}" Command="{Binding SyncCommand}" IsEnabled="{Binding !IsBusy}" />
             <Button Content="{x:Static l:Strings.Sync_UnpairAction}" Command="{Binding UnpairCommand}" />
+          </StackPanel>
+          <StackPanel Spacing="8" IsVisible="{Binding IsPaired}">
+            <Button Content="{x:Static l:Strings.Client_Start}" Command="{Binding WorkOnHostCommand}" IsEnabled="{Binding !IsBusy}" Margin="0,8,0,0" />
+            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Client_Hint}" />
           </StackPanel>
           <StackPanel IsVisible="{Binding !IsPaired}">
             <WrapPanel>
@@ -75,7 +86,7 @@
           </StackPanel>
         </StackPanel>
       </Border>
-      <Border Classes="card">
+      <Border Classes="card" IsVisible="{Binding !IsOnHost}">
         <StackPanel Spacing="8">
           <TextBlock Classes="section" Text="{x:Static l:Strings.Host_Title}" />
           <TextBlock Classes="muted wrap"

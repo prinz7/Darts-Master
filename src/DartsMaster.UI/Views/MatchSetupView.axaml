@@ -125,6 +125,21 @@
                     Command="{Binding AddGuestCommand}" />
             <TextBox Text="{Binding GuestName}" PlaceholderText="{x:Static l:Strings.MatchSetup_GuestName}" MaxLength="50" />
           </DockPanel>
+          <WrapPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.MatchSetup_BotAverage}" />
+              <NumericUpDown Value="{Binding BotAverage}" Minimum="20" Maximum="120" Increment="5" FormatString="0" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.MatchSetup_BotCheckout}" />
+              <NumericUpDown Value="{Binding BotCheckout}" Minimum="5" Maximum="100" Increment="5" FormatString="0" />
+            </StackPanel>
+            <Button Content="{x:Static l:Strings.MatchSetup_AddBot}"
+                    VerticalAlignment="Bottom"
+                    MinWidth="170"
+                    Margin="0,0,0,12"
+                    Command="{Binding AddBotCommand}" />
+          </WrapPanel>
         </StackPanel>
       </Border>
       <Button Classes="primary" Content="{x:Static l:Strings.MatchSetup_Go}" Command="{Binding StartCommand}" MinWidth="200" />

@@ -31,9 +31,9 @@ public sealed class GameRepository(DartsDatabase database) : IGameRepository
                     id = NewId(),
                     session = id.ToString(),
                     seat.Seat,
-                    kind = seat.ProfileId is null ? "guest" : "profile",
+                    kind = seat.IsBot ? "bot" : seat.ProfileId is null ? "guest" : "profile",
                     profile = seat.ProfileId?.ToString(),
-                    guest = seat.ProfileId is null ? seat.Name : null,
+                    guest = seat.ProfileId is null && !seat.IsBot ? seat.Name : null,
                 });
         }
 

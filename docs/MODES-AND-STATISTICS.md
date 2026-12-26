@@ -40,7 +40,7 @@ In the "in order" modes the player chooses whether to stay on a target until it 
 | `play.x01` | 301, 501, 701 or any start score | M3 |
 | `play.cricket` | Cricket | later |
 
-A simulated opponent with adjustable average and adjustable checkout rate will follow later (D-16).
+The computer can take part as an opponent with adjustable average and adjustable checkout rate (D-16).
 
 **X01 settings:** start score, straight/double in, single/double/master out, sets and legs each as "best of" or "first to", participants and their order; the first one starts. The deciding set can optionally require a margin of two legs, with one last leg deciding at 5:5.
 **Default:** 501, straight in, double out, first to 3 sets, first to 3 legs. This matches the first two rounds of the PDC World Championship 2026/27 (best of 5 sets, best of 5 legs).
@@ -49,7 +49,7 @@ A simulated opponent with adjustable average and adjustable checkout rate will f
 **Rules**
 - The throw alternates with every leg, and the throw in the first leg of a set alternates with every set.
 - Bust: score below 0, with double/master out also a score of 1, or 0 without a valid last dart. The score from the start of the visit applies again.
-- Participants are profiles or guests. Playing alone is possible; then only the player's own values count and no wins.
+- Participants are profiles, guests or the computer. Playing alone is possible; then only the player's own values count and no wins.
 - Every dart is entered individually. Undo takes back dart by dart, even across the end of a visit.
 
 **Entry:** buttons for 1 to 20, bull and miss with toggles for double and triple, plus full keyboard control. A clickable board may follow later.
@@ -68,7 +68,7 @@ The formulas are in `DartsMaster.Domain` and are tested with fixed sample matche
 | High visits | number of 60+, 100+, 140+ and 180 |
 | High finish | highest score checked out in one visit |
 | Best leg | fewest darts for a leg won, separately per start score |
-| Win rate | matches won ÷ matches finished with at least two participants; matches against bots will be separate |
+| Win rate | matches won ÷ matches finished with at least two participants; matches against the computer are shown separately |
 
 Three definitions are a matter of judgement:
 - **Checkout attempt at 50:** The app cannot know whether the player aimed at the bull or set up a double. The field `dart.checkout_attempt` allows a manual correction later.

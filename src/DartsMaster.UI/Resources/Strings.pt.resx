@@ -90,6 +90,27 @@
   <data name="Board_VisitsPerScore" xml:space="preserve">
     <value>Turnos por resto</value>
   </data>
+  <data name="Client_Active" xml:space="preserve">
+    <value>Ligado a {0}. Tudo o que introduz é guardado lá.</value>
+  </data>
+  <data name="Client_Hint" xml:space="preserve">
+    <value>Vários dispositivos podem mostrar e controlar o mesmo jogo. Este dispositivo trabalha então diretamente com os dados do host. Os dados guardados aqui são sincronizados antes e mantêm-se.</value>
+  </data>
+  <data name="Client_Lost" xml:space="preserve">
+    <value>Ligação a {0} interrompida. A ligar novamente …</value>
+  </data>
+  <data name="Client_Menu" xml:space="preserve">
+    <value>A trabalhar em {0}</value>
+  </data>
+  <data name="Client_Offline" xml:space="preserve">
+    <value>{0} não está acessível. Está a trabalhar com os dados deste dispositivo, que serão sincronizados mais tarde.</value>
+  </data>
+  <data name="Client_Start" xml:space="preserve">
+    <value>Trabalhar diretamente no host</value>
+  </data>
+  <data name="Client_Stop" xml:space="preserve">
+    <value>Voltar aos dados deste dispositivo</value>
+  </data>
   <data name="Column_Darts" xml:space="preserve">
     <value>Dardos</value>
   </data>
@@ -284,11 +305,20 @@ Válido até às {2:t}, utilizável uma única vez</value>
   <data name="Main_Ok" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="MatchSetup_AddBot" xml:space="preserve">
+    <value>Adicionar computador</value>
+  </data>
   <data name="MatchSetup_AddGuest" xml:space="preserve">
     <value>Adicionar convidado</value>
   </data>
   <data name="MatchSetup_AddProfile" xml:space="preserve">
     <value>Adicionar perfil</value>
+  </data>
+  <data name="MatchSetup_BotAverage" xml:space="preserve">
+    <value>Computador: média de 3 dardos</value>
+  </data>
+  <data name="MatchSetup_BotCheckout" xml:space="preserve">
+    <value>Acerto nos duplos em %</value>
   </data>
   <data name="MatchSetup_ChooseProfile" xml:space="preserve">
     <value>Escolher perfil</value>
@@ -346,6 +376,9 @@ Válido até às {2:t}, utilizável uma única vez</value>
   </data>
   <data name="Match_Checkout" xml:space="preserve">
     <value>Duplos {0}</value>
+  </data>
+  <data name="Match_ClosedElsewhere" xml:space="preserve">
+    <value>O jogo foi terminado noutro dispositivo.</value>
   </data>
   <data name="Match_Complete" xml:space="preserve">
     <value>Terminar partida</value>
@@ -608,6 +641,9 @@ Tempo por tarefa: {4}</value>
   <data name="Metric_WinRate" xml:space="preserve">
     <value>Taxa de vitórias</value>
   </data>
+  <data name="Metric_WinRateBots" xml:space="preserve">
+    <value>Vitórias contra o computador</value>
+  </data>
   <data name="Mode_board_checkout" xml:space="preserve">
     <value>Treino de fecho</value>
   </data>
@@ -631,6 +667,9 @@ Tempo por tarefa: {4}</value>
   </data>
   <data name="Opponents_All" xml:space="preserve">
     <value>Todas as partidas</value>
+  </data>
+  <data name="Opponents_Bots" xml:space="preserve">
+    <value>Contra o computador</value>
   </data>
   <data name="Opponents_Solo" xml:space="preserve">
     <value>Sozinho</value>
@@ -682,6 +721,12 @@ Tempo por tarefa: {4}</value>
   </data>
   <data name="Pick_Type" xml:space="preserve">
     <value>Base de dados do Darts-Master</value>
+  </data>
+  <data name="Player_BotKind" xml:space="preserve">
+    <value>Adversário simulado, média {0}, acerto nos duplos {1}%</value>
+  </data>
+  <data name="Player_BotName" xml:space="preserve">
+    <value>Computador ({0})</value>
   </data>
   <data name="Player_Guest" xml:space="preserve">
     <value>Convidado, não é guardado</value>
@@ -779,6 +824,9 @@ Tempo por tarefa: {4}</value>
   <data name="Rule_BestOfEven" xml:space="preserve">
     <value>“À melhor de” precisa de um número ímpar.</value>
   </data>
+  <data name="Rule_BotRange" xml:space="preserve">
+    <value>A média do computador deve estar entre 20 e 120 e o acerto nos duplos entre 5 e 100%.</value>
+  </data>
   <data name="Rule_DuplicatePlayer" xml:space="preserve">
     <value>Um perfil só pode participar uma vez.</value>
   </data>
@@ -787,6 +835,9 @@ Tempo por tarefa: {4}</value>
   </data>
   <data name="Rule_GoalRange" xml:space="preserve">
     <value>Os sets e legs devem estar entre 1 e 99.</value>
+  </data>
+  <data name="Rule_HumanRequired" xml:space="preserve">
+    <value>Pelo menos uma pessoa tem de jogar.</value>
   </data>
   <data name="Rule_MergeWithSelf" xml:space="preserve">
     <value>Um perfil não pode ser junto consigo próprio.</value>

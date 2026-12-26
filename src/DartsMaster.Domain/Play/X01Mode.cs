@@ -125,7 +125,7 @@ public sealed class X01Mode : IGameMode<X01Config, X01State, ThrownDart>
         return isWon ? Array.IndexOf(wins, top) + 1 : null;
     }
 
-    private static bool IsBust(int rest, Dart dart, OutRule rule) =>
+    internal static bool IsBust(int rest, Dart dart, OutRule rule) =>
         rest < 0
         || (rest == 1 && rule != OutRule.Single)
         || (rest == 0 && !Checkout.CanFinishWith(dart, rule));

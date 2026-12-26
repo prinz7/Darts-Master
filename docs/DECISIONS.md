@@ -41,7 +41,7 @@ Otherwise switching profiles on the tablet would determine what the PC starts wi
 
 ## D-08 Local mode without HTTP (proposal)
 
-In local mode the UI calls the application layer directly. A permanently running local web server would be more uniform but would bring port conflicts, firewall prompts and longer startup times, and would not be possible on Android. Once the second path exists (M8), a shared test suite will ensure that both behave the same.
+In local mode the UI calls the application layer directly. A permanently running local web server would be more uniform but would bring port conflicts, firewall prompts and longer startup times, and would not be possible on Android. A shared test runs the same steps on both paths to ensure that they behave the same.
 
 ## D-09 No offline sync in the first network version (replaced by D-14)
 
@@ -89,9 +89,15 @@ Requirement: train on the phone while out and sync the data with the desktop lat
 
 When merging, the abandoned profile receives `merged_into_id`. Sessions are not rewritten. Sessions of the old profile that arrive later are therefore attributed correctly as well, and the merge can be reverted. References always point directly to the final profile. If a sync results in a cycle, the profile with the smaller GUID survives.
 
-## D-16 Simulated opponent is prepared (later)
+## D-16 Simulated opponent (requested)
 
-An opponent with adjustable average and adjustable checkout rate is requested for later. `participant.kind` already knows the value `bot`, and its settings will be stored in `session.config_json`. The bot will produce individual darts and go through the same rules as a human. It has no profile, but unlike those of guests, its darts will remain in the history. Wins against bots will be shown separately.
+The computer plays with an adjustable average (20 to 120) and an adjustable checkout rate (5 to 100 %). `participant.kind` is `bot`, and its settings are stored in `session.config_json`. It throws individual darts and goes through the same rules as a human.
+
+- **Average:** The darts scatter around the target. How far is determined before the match by simulated practice legs, so that the average fits the chosen format.
+- **Checkout rate** decides separately whether a dart at a finishing double hits.
+- **History:** It has no profile, but unlike those of guests, its darts remain in the history. Wins against the computer are shown separately from the win rate.
+- **Undo** also takes back its darts, up to the last dart of a human.
+- At least one human has to take part.
 
 ## D-17 Encryption with an automatically generated certificate (encryption fixed, implementation proposal)
 
@@ -114,3 +120,11 @@ Both sides state the range of protocol versions they support and use the highest
 The repository is public, so the standard GitHub runners are free. Development happens on Linux, which makes the Windows run in CI especially important: it is the only regular check there. It does not replace looking at the user interface on a real Windows computer before a release.
 
 The Windows packages are not signed for now because a certificate costs money. Windows will therefore probably show a warning on first start.
+
+## D-20 Client mode calls the application interfaces directly (implementation proposal)
+
+Two devices should show and control the same match. The host therefore offers the existing application interfaces over the network instead of a second, hand-written set of endpoints. New functions become available in client mode automatically, and only methods of the listed interfaces can be called.
+
+- **SignalR** only announces changes. It restores interrupted connections by itself and is part of ASP.NET Core; the client needs one additional package from Microsoft.
+- **Not a second database:** While working on the host, the own file is not changed. Otherwise the same match would exist twice.
+- **Interruptions** are not bridged with offline entries. Anyone who wants to play without a connection uses the own data and syncs later (D-14).

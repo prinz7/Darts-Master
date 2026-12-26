@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../DartsMaster.Application/DartsMaster.Application.csproj" />
   </ItemGroup>
 </Project>

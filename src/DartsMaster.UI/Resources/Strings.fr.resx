@@ -90,6 +90,27 @@
   <data name="Board_VisitsPerScore" xml:space="preserve">
     <value>Volées par reste</value>
   </data>
+  <data name="Client_Active" xml:space="preserve">
+    <value>Connecté à {0}. Tout ce que vous saisissez y est enregistré.</value>
+  </data>
+  <data name="Client_Hint" xml:space="preserve">
+    <value>Plusieurs appareils peuvent afficher et piloter la même partie. Cet appareil travaille alors directement avec les données de l’hôte. Les données enregistrées ici sont d’abord synchronisées et restent ici.</value>
+  </data>
+  <data name="Client_Lost" xml:space="preserve">
+    <value>Connexion à {0} interrompue. Reconnexion …</value>
+  </data>
+  <data name="Client_Menu" xml:space="preserve">
+    <value>Travaille sur {0}</value>
+  </data>
+  <data name="Client_Offline" xml:space="preserve">
+    <value>{0} est injoignable. Vous travaillez avec les données de cet appareil, elles seront synchronisées plus tard.</value>
+  </data>
+  <data name="Client_Start" xml:space="preserve">
+    <value>Travailler directement sur l’hôte</value>
+  </data>
+  <data name="Client_Stop" xml:space="preserve">
+    <value>Revenir aux données de cet appareil</value>
+  </data>
   <data name="Column_Darts" xml:space="preserve">
     <value>Fléchettes</value>
   </data>
@@ -284,11 +305,20 @@ Valable jusqu’à {2:t}, utilisable une seule fois</value>
   <data name="Main_Ok" xml:space="preserve">
     <value>OK</value>
   </data>
+  <data name="MatchSetup_AddBot" xml:space="preserve">
+    <value>Ajouter l’ordinateur</value>
+  </data>
   <data name="MatchSetup_AddGuest" xml:space="preserve">
     <value>Ajouter l’invité</value>
   </data>
   <data name="MatchSetup_AddProfile" xml:space="preserve">
     <value>Ajouter le profil</value>
+  </data>
+  <data name="MatchSetup_BotAverage" xml:space="preserve">
+    <value>Ordinateur : moyenne 3 fléchettes</value>
+  </data>
+  <data name="MatchSetup_BotCheckout" xml:space="preserve">
+    <value>Réussite aux doubles en %</value>
   </data>
   <data name="MatchSetup_ChooseProfile" xml:space="preserve">
     <value>Choisir un profil</value>
@@ -346,6 +376,9 @@ Valable jusqu’à {2:t}, utilisable une seule fois</value>
   </data>
   <data name="Match_Checkout" xml:space="preserve">
     <value>Doubles {0}</value>
+  </data>
+  <data name="Match_ClosedElsewhere" xml:space="preserve">
+    <value>La partie a été terminée sur un autre appareil.</value>
   </data>
   <data name="Match_Complete" xml:space="preserve">
     <value>Terminer la partie</value>
@@ -608,6 +641,9 @@ Temps par exercice : {4}</value>
   <data name="Metric_WinRate" xml:space="preserve">
     <value>Taux de victoire</value>
   </data>
+  <data name="Metric_WinRateBots" xml:space="preserve">
+    <value>Victoires contre l’ordinateur</value>
+  </data>
   <data name="Mode_board_checkout" xml:space="preserve">
     <value>Entraînement au finish</value>
   </data>
@@ -631,6 +667,9 @@ Temps par exercice : {4}</value>
   </data>
   <data name="Opponents_All" xml:space="preserve">
     <value>Toutes les parties</value>
+  </data>
+  <data name="Opponents_Bots" xml:space="preserve">
+    <value>Contre l’ordinateur</value>
   </data>
   <data name="Opponents_Solo" xml:space="preserve">
     <value>En solo</value>
@@ -682,6 +721,12 @@ Temps par exercice : {4}</value>
   </data>
   <data name="Pick_Type" xml:space="preserve">
     <value>Base de données Darts-Master</value>
+  </data>
+  <data name="Player_BotKind" xml:space="preserve">
+    <value>Adversaire simulé, moyenne {0}, réussite aux doubles {1} %</value>
+  </data>
+  <data name="Player_BotName" xml:space="preserve">
+    <value>Ordinateur ({0})</value>
   </data>
   <data name="Player_Guest" xml:space="preserve">
     <value>Invité, non enregistré</value>
@@ -779,6 +824,9 @@ Temps par exercice : {4}</value>
   <data name="Rule_BestOfEven" xml:space="preserve">
     <value>« Au meilleur de » demande un nombre impair.</value>
   </data>
+  <data name="Rule_BotRange" xml:space="preserve">
+    <value>La moyenne de l’ordinateur doit être comprise entre 20 et 120, sa réussite aux doubles entre 5 et 100 %.</value>
+  </data>
   <data name="Rule_DuplicatePlayer" xml:space="preserve">
     <value>Un profil ne peut participer qu’une seule fois.</value>
   </data>
@@ -787,6 +835,9 @@ Temps par exercice : {4}</value>
   </data>
   <data name="Rule_GoalRange" xml:space="preserve">
     <value>Les sets et les legs doivent être compris entre 1 et 99.</value>
+  </data>
+  <data name="Rule_HumanRequired" xml:space="preserve">
+    <value>Au moins une personne doit jouer.</value>
   </data>
   <data name="Rule_MergeWithSelf" xml:space="preserve">
     <value>Un profil ne peut pas être fusionné avec lui-même.</value>

@@ -31,6 +31,9 @@ public sealed record X01Config
 
     public FinalSetRule FinalSet { get; init; } = new();
 
+    /// <summary>Simulated opponents by seat.</summary>
+    public IReadOnlyDictionary<int, BotLevel> Bots { get; init; } = new Dictionary<int, BotLevel>();
+
     /// <summary>Sets to win per round of the PDC World Championship, from round 1 to the final.</summary>
     public static IReadOnlyList<int> WorldChampionshipSets { get; } = [3, 3, 4, 4, 5, 6, 7];
 
@@ -64,6 +67,11 @@ public sealed record X01Config
         if (FinalSet.WinBy is < 1 or > 2 || (FinalSet.WinBy > 1 && FinalSet.SuddenDeathAt < Legs.Target - 1))
         {
             throw new GameRuleException(GameRule.FinalSetInvalid);
+        }
+
+        if (Bots.Values.Any(b => !b.IsValid))
+        {
+            throw new GameRuleException(GameRule.BotRange);
         }
     }
 }

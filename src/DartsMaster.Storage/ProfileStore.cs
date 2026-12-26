@@ -5,7 +5,9 @@ using Microsoft.Data.Sqlite;
 
 namespace DartsMaster.Storage;
 
-public sealed class ProfileStore(DartsDatabase database) : IProfileService
+/// <param name="database">Database with the profiles.</param>
+/// <param name="deviceId">Device whose last profile is remembered; this device if null.</param>
+public sealed class ProfileStore(DartsDatabase database, string? deviceId = null) : IProfileService
 {
     private const string Columns = "id, name, created_at AS CreatedAt, deleted_at AS DeletedAt, merged_into_id AS MergedInto";
 
@@ -80,12 +82,12 @@ public sealed class ProfileStore(DartsDatabase database) : IProfileService
     public Task<ProfileDto?> GetLastAsync() => database.RunAsync(c => c
         .Query<Row>(
             $"SELECT {Columns} FROM profile WHERE id = (SELECT last_profile_id FROM device WHERE id = @id) AND deleted_at IS NULL AND merged_into_id IS NULL",
-            new { id = database.Device.Id })
+            new { id = deviceId ?? database.Device.Id })
         .Select(ToDto)
         .FirstOrDefault());
 
     public Task SetLastAsync(Guid id) => database.RunAsync(c => c.Execute(
-        "UPDATE device SET last_profile_id = @id WHERE id = @device", new { id = id.ToString(), device = database.Device.Id }));
+        "UPDATE device SET last_profile_id = @id WHERE id = @device", new { id = id.ToString(), device = deviceId ?? database.Device.Id }));
 
     /// <summary>Removes a profile and its data. An unnamed guest remains in shared matches.</summary>
     internal static void Purge(SqliteConnection c, DartsDatabase database, string profile)
@@ -169,21 +171,17 @@ public sealed class ProfileStore(DartsDatabase database) : IProfileService
 
 public sealed class SettingsStore(DartsDatabase database) : ISettingsService
 {
-    public Task<T?> GetAsync<T>(SettingScope scope, string key, Guid? profileId = null) => database.RunAsync(c =>
-    {
-        var json = c.ExecuteScalar<string?>(
-            "SELECT value_json FROM setting WHERE scope = @scope AND scope_id = @id AND key = @key",
-            new { scope = Name(scope), id = ScopeId(scope, profileId), key });
-        return json is null ? default : Json.Read<T>(json);
-    });
+    public Task<string?> GetJsonAsync(SettingScope scope, string key, Guid? profileId) => database.RunAsync(c => c.ExecuteScalar<string?>(
+        "SELECT value_json FROM setting WHERE scope = @scope AND scope_id = @id AND key = @key",
+        new { scope = Name(scope), id = ScopeId(scope, profileId), key }));
 
-    public Task SetAsync<T>(SettingScope scope, string key, T value, Guid? profileId = null) => database.RunAsync(c => c.Execute(
+    public Task SetJsonAsync(SettingScope scope, string key, string json, Guid? profileId) => database.RunAsync(c => c.Execute(
         """
         INSERT INTO setting (scope, scope_id, key, value_json, updated_at, updated_by) VALUES (@scope, @id, @key, @json, @now, @by)
         ON CONFLICT (scope, scope_id, key) DO UPDATE
         SET value_json = excluded.value_json, updated_at = max(excluded.updated_at, updated_at + 1), updated_by = excluded.updated_by
         """,
-        new { scope = Name(scope), id = ScopeId(scope, profileId), key, json = Json.Write(value), now = database.Now(), by = database.Device.Id }));
+        new { scope = Name(scope), id = ScopeId(scope, profileId), key, json, now = database.Now(), by = database.Device.Id }));
 
     private static string Name(SettingScope scope) => scope.ToString().ToLowerInvariant();
 

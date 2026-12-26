@@ -52,6 +52,7 @@ try
     await using var host = new HostController(
         () => HostIdentity.LoadOrCreate(paths.HostKeyFile, PrivateFile.Write),
         new SyncStore(database),
+        new LocalServices(database, TimeProvider.System, new SessionNotifier()).Shared,
         new DeviceRegistry(database),
         () => config.Current.DeviceName,
         DartsDatabase.LatestVersion,

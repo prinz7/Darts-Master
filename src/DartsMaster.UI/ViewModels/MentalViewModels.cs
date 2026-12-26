@@ -239,7 +239,7 @@ public sealed partial class MentalPlayViewModel : PageViewModel
             return;
         }
 
-        object answer;
+        MentalAnswer answer;
         if (IsCheckout)
         {
             if (Route.Count == 0)
@@ -247,7 +247,7 @@ public sealed partial class MentalPlayViewModel : PageViewModel
                 return;
             }
 
-            answer = new CheckoutAnswer([.. _route.Select(d => d.ToString())]);
+            answer = new MentalAnswer(Checkout: new CheckoutAnswer([.. _route.Select(d => d.ToString())]));
         }
         else
         {
@@ -259,7 +259,7 @@ public sealed partial class MentalPlayViewModel : PageViewModel
                 return;
             }
 
-            answer = new RemainingAnswer(sum, remaining);
+            answer = new MentalAnswer(new RemainingAnswer(sum, remaining));
         }
 
         await StepAsync(() => Services.Mental.AnswerAsync(_task.SessionId, _task.No, answer, _taskTime.Elapsed));

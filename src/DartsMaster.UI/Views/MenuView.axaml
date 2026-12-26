@@ -9,7 +9,10 @@
   <DockPanel>
     <!-- Bottom left in every language. -->
     <Border DockPanel.Dock="Bottom" FlowDirection="LeftToRight" Padding="16,8">
-      <TextBlock Name="VersionText" Classes="muted" Text="{x:Static vm:MenuViewModel.Version}" HorizontalAlignment="Left" />
+      <DockPanel>
+        <TextBlock Name="VersionText" DockPanel.Dock="Left" Classes="muted" Text="{x:Static vm:MenuViewModel.Version}" />
+        <TextBlock Classes="muted" Text="{Binding HostHint}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="16,0,0,0" />
+      </DockPanel>
     </Border>
     <ScrollViewer>
       <StackPanel Spacing="16" MaxWidth="900" Margin="20">

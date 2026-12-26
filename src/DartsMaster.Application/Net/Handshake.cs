@@ -33,7 +33,7 @@ public static class Protocol
 {
     public const int Min = 1;
 
-    public const int Max = 1;
+    public const int Max = 2;
 
     public static readonly TimeSpan MaxClockSkew = TimeSpan.FromMinutes(5);
 

@@ -17,6 +17,8 @@ public enum GameRule
     MergeWithSelf,
     NameLength,
     UnknownMode,
+    BotRange,
+    HumanRequired,
 }
 
 /// <summary>An input or configuration violates the rules of the mode.</summary>

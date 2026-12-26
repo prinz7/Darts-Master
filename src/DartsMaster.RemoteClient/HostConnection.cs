@@ -7,6 +7,7 @@ using System.Security.Cryptography.X509Certificates;
 using DartsMaster.Application;
 using DartsMaster.Application.Net;
 using DartsMaster.Application.Sync;
+using DartsMaster.Domain;
 
 namespace DartsMaster.RemoteClient;
 
@@ -16,8 +17,11 @@ namespace DartsMaster.RemoteClient;
 /// </summary>
 public sealed class HostConnection : ISyncStore, IDisposable
 {
+    private static readonly TimeSpan CallTimeout = TimeSpan.FromSeconds(20);
+
     private readonly HttpClient _http;
     private readonly AppError _mismatchError;
+    private readonly Func<byte[], bool> _isTrusted;
     private bool _isMismatch;
     private int _protocol = Protocol.Max;
 
@@ -28,37 +32,20 @@ public sealed class HostConnection : ISyncStore, IDisposable
     public HostConnection(string address, int port, Func<byte[], bool> isTrusted, AppError mismatchError)
     {
         _mismatchError = mismatchError;
-        var handler = new SocketsHttpHandler
-        {
-            ConnectTimeout = TimeSpan.FromSeconds(5),
-            UseProxy = false,
-            AllowAutoRedirect = false,
-            SslOptions = new SslClientAuthenticationOptions
-            {
-                EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13,
-                RemoteCertificateValidationCallback = (_, certificate, _, _) =>
-                {
-                    if (certificate is null)
-                    {
-                        return false;
-                    }
-
-                    using var copy = X509CertificateLoader.LoadCertificate(certificate.GetRawCertData());
-                    var fingerprint = Application.Net.Fingerprint.Of(copy);
-                    _isMismatch = !isTrusted(fingerprint);
-                    HostFingerprint = _isMismatch ? null : fingerprint;
-                    return !_isMismatch;
-                },
-            },
-        };
+        _isTrusted = isTrusted;
         var host = IPAddress.TryParse(address, out var ip) && ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6 ? $"[{ip}]" : address;
         if (!Uri.TryCreate($"https://{host}:{port}/", UriKind.Absolute, out var uri))
         {
             throw new AppException(AppError.HostUnreachable, address);
         }
 
-        _http = new HttpClient(handler) { BaseAddress = uri, Timeout = TimeSpan.FromMinutes(2) };
+        _http = new HttpClient(CreateHandler()) { BaseAddress = uri, Timeout = TimeSpan.FromMinutes(2) };
     }
+
+    internal Uri BaseAddress => _http.BaseAddress!;
+
+    /// <summary>Common protocol version, known after the handshake.</summary>
+    internal int ProtocolVersion => _protocol;
 
     /// <summary>Full fingerprint, available once connected.</summary>
     public byte[]? HostFingerprint { get; private set; }
@@ -69,6 +56,49 @@ public sealed class HostConnection : ISyncStore, IDisposable
         var connection = new HostConnection(host.Address, host.Port, f => f.AsSpan().SequenceEqual(expected), AppError.HostIdentityChanged);
         connection._http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", host.Token);
         return connection;
+    }
+
+    internal SocketsHttpHandler CreateHandler() => new()
+    {
+        ConnectTimeout = TimeSpan.FromSeconds(5),
+        UseProxy = false,
+        AllowAutoRedirect = false,
+        SslOptions = new SslClientAuthenticationOptions
+        {
+            EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13,
+            RemoteCertificateValidationCallback = Validate,
+        },
+    };
+
+    internal bool Validate(object sender, X509Certificate? certificate, X509Chain? chain, SslPolicyErrors errors)
+    {
+        if (certificate is null)
+        {
+            return false;
+        }
+
+        using var copy = X509CertificateLoader.LoadCertificate(certificate.GetRawCertData());
+        var fingerprint = Application.Net.Fingerprint.Of(copy);
+        _isMismatch = !_isTrusted(fingerprint);
+        HostFingerprint = _isMismatch ? null : fingerprint;
+        return !_isMismatch;
+    }
+
+    /// <summary>Calls a method of a shared application interface on the host.</summary>
+    public async Task<T> CallAsync<T>(string service, string method, object?[] arguments)
+    {
+        using var timeout = new CancellationTokenSource(CallTimeout);
+        try
+        {
+            using var response = await SendAsync(HttpMethod.Post, $"{RemoteCall.Prefix}/{service}/{method}", arguments, timeout.Token);
+            return response.Content.Headers.ContentLength == 0
+                ? default!
+                : (await response.Content.ReadFromJsonAsync<T>(Json.Options, timeout.Token))!;
+        }
+        catch (OperationCanceledException e)
+        {
+            throw new AppException(AppError.HostUnreachable, null, e);
+        }
     }
 
     /// <summary>Exchanges versions and determines the common protocol.</summary>
@@ -151,6 +181,12 @@ public sealed class HostConnection : ISyncStore, IDisposable
 
         using (response)
         {
+            if (response.StatusCode == HttpStatusCode.Conflict)
+            {
+                var error = await ReadAsync<RemoteError>(response, cancellation);
+                throw error.Rule is { } rule ? new GameRuleException(rule) : new AppException(error.Error ?? AppError.Conflict, error.Detail);
+            }
+
             throw new AppException(response.StatusCode switch
             {
                 HttpStatusCode.Unauthorized => AppError.DeviceUnknown,

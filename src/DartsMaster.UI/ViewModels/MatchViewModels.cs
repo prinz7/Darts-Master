@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using Avalonia.Input;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DartsMaster.Application;
@@ -11,13 +12,16 @@ using DartsMaster.UI.Resources;
 
 namespace DartsMaster.UI.ViewModels;
 
-public sealed partial class PlayerItem(MatchSetupViewModel owner, Guid? profileId, string name) : ObservableObject
+public sealed partial class PlayerItem(MatchSetupViewModel owner, Guid? profileId, string name, BotLevel? bot = null) : ObservableObject
 {
     public Guid? ProfileId { get; } = profileId;
 
     public string Name { get; } = name;
 
-    public string Kind => ProfileId is null ? Strings.Player_Guest : Strings.Player_Profile;
+    public BotLevel? Bot { get; } = bot;
+
+    public string Kind => Bot is not null ? Texts.Format(Strings.Player_BotKind, Bot.Average, Bot.CheckoutPercent)
+        : ProfileId is null ? Strings.Player_Guest : Strings.Player_Profile;
 
     [RelayCommand]
     private void Remove() => owner.Players.Remove(this);
@@ -46,6 +50,8 @@ public sealed partial class ActiveItem(Func<Task> resume, Func<Task> abort, stri
 
 public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewModel(main)
 {
+    private readonly HashSet<Guid> _known = [];
+
     [ObservableProperty]
     private decimal _startScore = 501;
 
@@ -78,6 +84,12 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
 
     [ObservableProperty]
     private string _guestName = "";
+
+    [ObservableProperty]
+    private decimal _botAverage = new BotLevel().Average;
+
+    [ObservableProperty]
+    private decimal _botCheckout = new BotLevel().CheckoutPercent;
 
     [ObservableProperty]
     private bool _hasActive;
@@ -114,12 +126,27 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
     public override async Task LoadAsync()
     {
         Apply(await Services.Settings.GetAsync<X01Config>(SettingScope.Profile, SettingKeys.Setup + ModeKeys.X01, ProfileId) ?? new X01Config());
+        var bot = await Services.Settings.GetAsync<BotLevel>(SettingScope.Profile, SettingKeys.Bot, ProfileId) ?? new BotLevel();
+        BotAverage = bot.Average;
+        BotCheckout = bot.CheckoutPercent;
         Players.Clear();
         Players.Add(new PlayerItem(this, ProfileId, Main.Profile!.Name));
         Players.CollectionChanged += (_, _) => _ = Main.TryAsync(LoadAvailableAsync);
         await LoadAvailableAsync();
         await LoadActiveAsync();
+        Services.Matches.Changed += OnMatchChanged;
     }
+
+    public override void Leave() => Services.Matches.Changed -= OnMatchChanged;
+
+    /// <summary>Another device has started or ended a match.</summary>
+    private void OnMatchChanged(MatchUpdate update) => Dispatcher.UIThread.Post(() =>
+    {
+        if (Main.Page == this && update.Match is null == _known.Contains(update.SessionId))
+        {
+            _ = Main.TryAsync(LoadActiveAsync);
+        }
+    });
 
     private async Task LoadAvailableAsync()
     {
@@ -133,9 +160,12 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
 
     private async Task LoadActiveAsync()
     {
+        var sessions = await Services.Matches.ListActiveAsync(ProfileId);
         Active.Clear();
-        foreach (var session in await Services.Matches.ListActiveAsync(ProfileId))
+        _known.Clear();
+        foreach (var session in sessions)
         {
+            _known.Add(session.SessionId);
             Active.Add(new ActiveItem(
                 () => Main.TryAsync(async () => await Main.GoAsync(new MatchPlayViewModel(Main, await Services.Matches.GetAsync(session.SessionId)))),
                 () => Main.TryAsync(async () =>
@@ -143,7 +173,7 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
                     await Services.Matches.AbortAsync(session.SessionId);
                     await LoadActiveAsync();
                 }),
-                Texts.Format("{0:g}: {1}", session.StartedAt.LocalDateTime, string.Join(" – ", session.Names))));
+                Texts.Format("{0:g}: {1}", session.StartedAt.LocalDateTime, string.Join(" – ", session.Names.Select(Texts.Player)))));
         }
 
         HasActive = Active.Count > 0;
@@ -185,8 +215,15 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
     private void AddGuest()
     {
         var name = GuestName.Trim();
-        Players.Add(new PlayerItem(this, null, name.Length > 0 ? name : Texts.Format(Strings.Player_GuestName, Players.Count(p => p.ProfileId is null) + 1)));
+        Players.Add(new PlayerItem(this, null, name.Length > 0 ? name : Texts.Format(Strings.Player_GuestName, Players.Count(p => p.ProfileId is null && p.Bot is null) + 1)));
         GuestName = "";
+    }
+
+    [RelayCommand]
+    private void AddBot()
+    {
+        var level = new BotLevel((int)BotAverage, (int)BotCheckout);
+        Players.Add(new PlayerItem(this, null, Texts.Player("", level), level));
     }
 
     [RelayCommand]
@@ -202,15 +239,20 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
             Legs = legs,
             FinalSet = new FinalSetRule(TwoClearLegs ? 2 : 1, Math.Max(5, legs.Target + 2)),
         };
-        var view = await Services.Matches.CreateAsync(config, [.. Players.Select(p => new NewPlayer(p.ProfileId, p.Name))]);
+        var view = await Services.Matches.CreateAsync(config, [.. Players.Select(p => new NewPlayer(p.ProfileId, p.Name, p.Bot))]);
         await Services.Settings.SetAsync(SettingScope.Profile, SettingKeys.Setup + ModeKeys.X01, config, ProfileId);
+        if (Players.LastOrDefault(p => p.Bot is not null)?.Bot is { } bot)
+        {
+            await Services.Settings.SetAsync(SettingScope.Profile, SettingKeys.Bot, bot, ProfileId);
+        }
+
         await Main.GoAsync(new MatchPlayViewModel(Main, view));
     });
 }
 
 public sealed record PlayerPanel(PlayerView Player, bool IsCurrent, bool ShowSets, bool IsWinner)
 {
-    public string Name => Player.Name;
+    public string Name => Texts.Player(Player.Name, Player.Bot);
 
     public string Starter => Player.IsStarter ? "●" : "";
 
@@ -230,7 +272,9 @@ public sealed record PlayerPanel(PlayerView Player, bool IsCurrent, bool ShowSet
 public sealed partial class MatchPlayViewModel : PageViewModel
 {
     private readonly SemaphoreSlim _gate = new(1, 1);
+    private readonly IMatchService _matches;
     private MatchView _match;
+    private bool _isLeft;
 
     [ObservableProperty]
     private IReadOnlyList<PlayerPanel> _players = [];
@@ -255,11 +299,17 @@ public sealed partial class MatchPlayViewModel : PageViewModel
         : base(main)
     {
         _match = match;
+        _matches = Services.Matches;
         Pad = new DartPadViewModel(
-            d => _ = ChangeAsync(m => Services.Matches.ThrowAsync(m.SessionId, m.DartIndex, d.ToString())),
-            () => _ = ChangeAsync(m => m.DartIndex == 0 ? Task.FromResult(m) : Services.Matches.UndoAsync(m.SessionId, m.DartIndex)));
-        Show(match);
+            d => _ = ChangeAsync(m => _matches.ThrowAsync(m.SessionId, m.DartIndex, d.ToString())),
+            () => _ = ChangeAsync(m => m.DartIndex == 0 ? Task.FromResult(m) : _matches.UndoAsync(m.SessionId, m.DartIndex)));
+        Refresh();
+        _matches.Changed += OnMatchChanged;
+        Services.Client.Changed += OnConnectionChanged;
     }
+
+    /// <summary>Pause before every dart of a simulated opponent, so that people can follow.</summary>
+    public static TimeSpan BotDelay { get; set; } = TimeSpan.FromMilliseconds(700);
 
     public override string Title => $"{_match.Config.StartScore}, {Choices.Out.First(o => o.Value == _match.Config.Out).Label}";
 
@@ -268,6 +318,13 @@ public sealed partial class MatchPlayViewModel : PageViewModel
     public bool IsFinished => Winner is not null;
 
     public override bool OnKey(Key key, string? symbol) => Pad.OnKey(key, symbol);
+
+    public override void Leave()
+    {
+        _isLeft = true;
+        _matches.Changed -= OnMatchChanged;
+        Services.Client.Changed -= OnConnectionChanged;
+    }
 
     /// <summary>Interrupts the match. It can be resumed later.</summary>
     public override Task GoBackAsync() => Main.GoAsync(new MatchSetupViewModel(Main));
@@ -281,7 +338,8 @@ public sealed partial class MatchPlayViewModel : PageViewModel
         {
             await Main.TryAsync(async () =>
             {
-                await Services.Matches.AbortAsync(_match.SessionId);
+                _matches.Changed -= OnMatchChanged;
+                await _matches.AbortAsync(_match.SessionId);
                 await Main.ShowMenuAsync();
             });
         }
@@ -290,7 +348,8 @@ public sealed partial class MatchPlayViewModel : PageViewModel
     [RelayCommand]
     private Task Complete() => Main.TryAsync(async () =>
     {
-        await Services.Matches.CompleteAsync(_match.SessionId);
+        _matches.Changed -= OnMatchChanged;
+        await _matches.CompleteAsync(_match.SessionId);
         await Main.ShowMenuAsync();
     });
 
@@ -300,7 +359,19 @@ public sealed partial class MatchPlayViewModel : PageViewModel
         await _gate.WaitAsync();
         try
         {
-            await Main.TryAsync(async () => Show(await change(_match)));
+            await Main.TryAsync(async () =>
+            {
+                try
+                {
+                    Show(await change(_match));
+                }
+                catch (AppException e) when (e.Error == AppError.Conflict)
+                {
+                    // Another device was faster.
+                    await ReloadAsync();
+                    throw;
+                }
+            });
         }
         finally
         {
@@ -308,17 +379,87 @@ public sealed partial class MatchPlayViewModel : PageViewModel
         }
     }
 
+    // Changes also come from other devices and therefore from other threads.
+    private void OnMatchChanged(MatchUpdate update)
+    {
+        if (update.SessionId == _match.SessionId)
+        {
+            Dispatcher.UIThread.Post(() => _ = ReceiveAsync(update.Match));
+        }
+    }
+
+    /// <summary>Changes made while the connection was interrupted have not been announced.</summary>
+    private void OnConnectionChanged() => Dispatcher.UIThread.Post(() =>
+    {
+        if (!_isLeft && Services.Client.IsConnected)
+        {
+            _ = Main.TryAsync(ReloadAsync);
+        }
+    });
+
+    private async Task ReloadAsync()
+    {
+        MatchView? match = null;
+        try
+        {
+            match = await _matches.GetAsync(_match.SessionId);
+        }
+        catch (AppException e) when (e.Error == AppError.NotFound)
+        {
+        }
+
+        await ReceiveAsync(match);
+    }
+
+    private async Task ReceiveAsync(MatchView? match)
+    {
+        if (_isLeft)
+        {
+            return;
+        }
+
+        if (match is not null)
+        {
+            Show(match);
+            return;
+        }
+
+        if (await Main.TryAsync(Main.ShowMenuAsync))
+        {
+            Main.Message = Strings.Match_ClosedElsewhere;
+        }
+    }
+
+    /// <summary>Shows a state unless a more recent one is already visible.</summary>
     private void Show(MatchView match)
     {
-        _match = match;
-        Pad.IsEnabled = match.WinnerSeat is null;
+        if (match.Revision > _match.Revision)
+        {
+            _match = match;
+            Refresh();
+        }
+    }
+
+    private async Task PlayBotAsync(MatchView match)
+    {
+        await Task.Delay(BotDelay);
+        if (!_isLeft && _match == match)
+        {
+            await ChangeAsync(m => _matches.ThrowBotAsync(m.SessionId, m.DartIndex));
+        }
+    }
+
+    private void Refresh()
+    {
+        var match = _match;
+        Pad.IsEnabled = match.WinnerSeat is null && !match.IsBotTurn;
         Players = [.. match.Players.Select(p => new PlayerPanel(p, p.Seat == match.CurrentSeat && match.WinnerSeat is null, match.Config.Sets.Target > 1, p.Seat == match.WinnerSeat))];
         Slots = [.. Enumerable.Range(0, 3).Select(i => i < match.CurrentDarts.Count ? Texts.Darts(match.CurrentDarts[i]) : "·")];
         Position = match.Config.Sets.Target > 1
             ? Texts.Format(Strings.Match_PositionSet, match.SetNo, match.LegNo)
             : Texts.Format(Strings.Match_PositionLeg, match.LegNo);
         Hint = match.CheckoutHint.Count == 0 ? null : Texts.Ltr(Texts.Darts(string.Join("   ", match.CheckoutHint)));
-        var names = match.Players.ToDictionary(p => p.Seat, p => p.Name);
+        var names = match.Players.ToDictionary(p => p.Seat, p => Texts.Player(p.Name, p.Bot));
         History =
         [
             .. match.LegVisits.Reverse().Take(30).Select(v =>
@@ -327,5 +468,9 @@ public sealed partial class MatchPlayViewModel : PageViewModel
         Winner = match.WinnerSeat is { } seat
             ? match.Players.Count > 1 ? Texts.Format(Strings.Match_Winner, names[seat]) : Strings.Match_Done
             : null;
+        if (match.IsBotTurn)
+        {
+            _ = PlayBotAsync(match);
+        }
     }
 }

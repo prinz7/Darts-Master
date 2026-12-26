@@ -31,10 +31,10 @@ The user interface is available in Arabic, Chinese, English, French, German, Hin
 
 ## Implementation status
 
-M0 to M6 are implemented. All automated tests pass on Linux. Still open:
+M0 to M6, live operation (M8) and the simulated opponent (D-16) are implemented. All automated tests pass on Linux. Still open:
 
-- The GitHub workflows have never run. Until they do, nothing has been tested on Windows. The Windows package can be built on Linux but has not been started.
-- Syncing has only been tried between instances on the same computer, not between two real devices in a home network.
+- Android (M7) has not been started.
+- Syncing and live operation have only been tried between instances on the same computer, not between two real devices in a home network.
 - Whether the certificate works with Android will be seen in M7.
 
 ## Milestones
@@ -55,11 +55,10 @@ Every milestone ends with a usable app and passing tests on Linux and Windows.
 
 M2 comes before M3 because the mental exercises are small and try out storage, the mode interface and statistics end to end. Since M3, GitHub Actions can build finished packages for Windows and Linux as a release.
 
-Sync comes before Android because it is easier to develop and test between two desktop devices. Live operation comes last because it is not needed for training on the go.
+Sync comes before Android because it is easier to develop and test between two desktop devices. Live operation was planned last because it is not needed for training on the go, but was built before Android.
 
 ## Later
 
-- **Requested:** a simulated opponent with adjustable average and adjustable checkout rate (D-16).
 - **Further ideas:** cricket and other games, access from the internet, automatic dart detection by camera, entering only the visit total, training plans and goals, export.
 
 ## Clarified on 2026-12-26

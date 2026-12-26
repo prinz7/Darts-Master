@@ -37,12 +37,12 @@
 
 | | |
 |---|---|
-| 🎯 **Play** | X01 alone, against other profiles or against guests, with sets, legs and checkout suggestions |
+| 🎯 **Play** | X01 alone, against other profiles, guests or the computer, with sets, legs and checkout suggestions |
 | 🏋️ **Training with a board** | singles, doubles, scoring and checkout practice |
 | 🧠 **Training without a board** | work out remaining scores and find checkout routes against the clock |
 | 📈 **Statistics** | averages, checkout rate, hit patterns and more, with filters, comparisons and trends |
 | 🌍 **Ten languages** | with a language selection in the main menu, including right-to-left layout for Arabic |
-| 🔄 **Several devices** | encrypted sync in your home network, paired with a code |
+| 🔄 **Several devices** | encrypted sync in your home network, paired with a code, or one match shown and controlled on several devices |
 | 🔒 **Private** | one local database file, no account, no cloud |
 
 <div align="center">
@@ -89,7 +89,8 @@ dotnet run --project src/DartsMaster.Desktop
 
 - **Any X01 format:** 301, 501, 701 or any start score, straight or double in, single, double or master out, sets and legs as "first to" or "best of".
 - **World Championship preset:** pick a round of the PDC World Championship and the format is filled in for you.
-- **1 to 8 players:** profiles, guests or just you.
+- **1 to 8 players:** profiles, guests, the computer or just you.
+- **Computer opponent:** you choose its average and its checkout rate. It throws dart by dart like everyone else.
 - **Every dart counts:** each dart is entered individually, by mouse, touch or keyboard.
 - **Checkout suggestions** as soon as the score can be finished with the darts left.
 - **Mistakes are easy to fix:** undo dart by dart, even the winning one until you end the match.
@@ -151,7 +152,7 @@ You choose the score range and either a number of tasks or a time limit. The app
 </picture>
 </div>
 
-- **Matches:** 3-dart average, first 9 average, checkout rate with hits and attempts such as 3/4, visits without a triple, high finish, highest visit, 60+/100+/140+/180, win rate and best legs.
+- **Matches:** 3-dart average, first 9 average, checkout rate with hits and attempts such as 3/4, visits without a triple, high finish, highest visit, 60+/100+/140+/180, win rate, separately against the computer, and best legs.
 - **Board training:** hit rate overall and per target, where your misses land most often, darts per run and scoring average.
 - **Mental training:** share correct at the first attempt, errors and time per task, results by score range and the tasks you get wrong most often.
 - **Filters** for the period, start score, exercise, and playing alone or against others.
@@ -199,6 +200,10 @@ From then on, the devices sync automatically at startup and after every session.
 </div>
 
 You can also import the data from another `darts.db` file, for example from a USB stick.
+
+### One match on several devices
+
+A paired device can also work directly on the host: open the settings and choose **Work directly on the host**. All devices then show the same match, and darts can be entered or undone on any of them. If the connection drops, the app restores it and catches up. **Use this device’s data again** switches back.
 
 > [!IMPORTANT]
 > Syncing is intended for your home network. Do not make the host reachable from the internet.
@@ -248,7 +253,7 @@ dotnet test
 | `src/DartsMaster.Application` | use cases and interfaces |
 | `src/DartsMaster.Storage` | SQLite, migrations, sync |
 | `src/DartsMaster.UI`, `src/DartsMaster.Desktop` | user interface and desktop app |
-| `src/DartsMaster.Server`, `src/DartsMaster.Server.Host`, `src/DartsMaster.RemoteClient` | encrypted sync and dedicated server |
+| `src/DartsMaster.Server`, `src/DartsMaster.Server.Host`, `src/DartsMaster.RemoteClient` | encrypted sync, live operation and dedicated server |
 | `tests` | tests for rules, storage, network and user interface |
 
 The screenshots on this page are created from invented data by a test:

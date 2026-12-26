@@ -90,6 +90,27 @@
   <data name="Board_VisitsPerScore" xml:space="preserve">
     <value>الجولات لكل نتيجة</value>
   </data>
+  <data name="Client_Active" xml:space="preserve">
+    <value>متصل بـ {0}. يُحفظ كل ما تدخله هناك.</value>
+  </data>
+  <data name="Client_Hint" xml:space="preserve">
+    <value>يمكن لعدة أجهزة عرض المباراة نفسها والتحكم بها. عندها يعمل هذا الجهاز مباشرة على بيانات المضيف. تتم مزامنة البيانات المحفوظة هنا أولًا وتبقى هنا.</value>
+  </data>
+  <data name="Client_Lost" xml:space="preserve">
+    <value>انقطع الاتصال بـ {0}. جارٍ إعادة الاتصال …</value>
+  </data>
+  <data name="Client_Menu" xml:space="preserve">
+    <value>يعمل على {0}</value>
+  </data>
+  <data name="Client_Offline" xml:space="preserve">
+    <value>تعذّر الوصول إلى {0}. أنت تعمل على بيانات هذا الجهاز، وستتم مزامنتها لاحقًا.</value>
+  </data>
+  <data name="Client_Start" xml:space="preserve">
+    <value>العمل مباشرة على المضيف</value>
+  </data>
+  <data name="Client_Stop" xml:space="preserve">
+    <value>العودة إلى بيانات هذا الجهاز</value>
+  </data>
   <data name="Column_Darts" xml:space="preserve">
     <value>السهام</value>
   </data>
@@ -284,11 +305,20 @@
   <data name="Main_Ok" xml:space="preserve">
     <value>حسنًا</value>
   </data>
+  <data name="MatchSetup_AddBot" xml:space="preserve">
+    <value>إضافة الكمبيوتر</value>
+  </data>
   <data name="MatchSetup_AddGuest" xml:space="preserve">
     <value>إضافة ضيف</value>
   </data>
   <data name="MatchSetup_AddProfile" xml:space="preserve">
     <value>إضافة ملف</value>
+  </data>
+  <data name="MatchSetup_BotAverage" xml:space="preserve">
+    <value>الكمبيوتر: متوسط 3 سهام</value>
+  </data>
+  <data name="MatchSetup_BotCheckout" xml:space="preserve">
+    <value>نسبة إصابة المزدوج (%)</value>
   </data>
   <data name="MatchSetup_ChooseProfile" xml:space="preserve">
     <value>اختر ملفًا شخصيًا</value>
@@ -346,6 +376,9 @@
   </data>
   <data name="Match_Checkout" xml:space="preserve">
     <value>المزدوجات {0}</value>
+  </data>
+  <data name="Match_ClosedElsewhere" xml:space="preserve">
+    <value>تم إنهاء المباراة على جهاز آخر.</value>
   </data>
   <data name="Match_Complete" xml:space="preserve">
     <value>إنهاء المباراة</value>
@@ -608,6 +641,9 @@
   <data name="Metric_WinRate" xml:space="preserve">
     <value>نسبة الفوز</value>
   </data>
+  <data name="Metric_WinRateBots" xml:space="preserve">
+    <value>نسبة الفوز على الكمبيوتر</value>
+  </data>
   <data name="Mode_board_checkout" xml:space="preserve">
     <value>تدريب الإنهاء</value>
   </data>
@@ -631,6 +667,9 @@
   </data>
   <data name="Opponents_All" xml:space="preserve">
     <value>كل المباريات</value>
+  </data>
+  <data name="Opponents_Bots" xml:space="preserve">
+    <value>ضد الكمبيوتر</value>
   </data>
   <data name="Opponents_Solo" xml:space="preserve">
     <value>بمفردك</value>
@@ -682,6 +721,12 @@
   </data>
   <data name="Pick_Type" xml:space="preserve">
     <value>قاعدة بيانات Darts-Master</value>
+  </data>
+  <data name="Player_BotKind" xml:space="preserve">
+    <value>خصم محاكى، المتوسط {0}، نسبة إصابة المزدوج {1}%</value>
+  </data>
+  <data name="Player_BotName" xml:space="preserve">
+    <value>الكمبيوتر ({0})</value>
   </data>
   <data name="Player_Guest" xml:space="preserve">
     <value>ضيف، لا يُحفظ</value>
@@ -779,6 +824,9 @@
   <data name="Rule_BestOfEven" xml:space="preserve">
     <value>يحتاج «الأفضل من» إلى عدد فردي.</value>
   </data>
+  <data name="Rule_BotRange" xml:space="preserve">
+    <value>يجب أن يكون متوسط الكمبيوتر بين 20 و120 ونسبة إصابة المزدوج بين 5 و100%.</value>
+  </data>
   <data name="Rule_DuplicatePlayer" xml:space="preserve">
     <value>لا يمكن للملف الشخصي المشاركة إلا مرة واحدة.</value>
   </data>
@@ -787,6 +835,9 @@
   </data>
   <data name="Rule_GoalRange" xml:space="preserve">
     <value>يجب أن يكون عدد المجموعات والأشواط بين 1 و99.</value>
+  </data>
+  <data name="Rule_HumanRequired" xml:space="preserve">
+    <value>يجب أن يشارك شخص واحد على الأقل.</value>
   </data>
   <data name="Rule_MergeWithSelf" xml:space="preserve">
     <value>لا يمكن دمج الملف الشخصي مع نفسه.</value>

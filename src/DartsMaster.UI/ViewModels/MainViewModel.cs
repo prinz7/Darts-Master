@@ -1,5 +1,6 @@
 using Avalonia.Input;
 using Avalonia.Media;
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DartsMaster.Application;
@@ -59,8 +60,10 @@ public sealed partial class ConfirmViewModel(string text, string action, Action<
 }
 
 /// <summary>Shell of the app: active profile, navigation, error messages and confirmations.</summary>
-public sealed partial class MainViewModel(DartsServices services) : ObservableObject
+public sealed partial class MainViewModel : ObservableObject
 {
+    private readonly DartsServices _local;
+
     [ObservableProperty]
     private PageViewModel? _page;
 
@@ -77,7 +80,21 @@ public sealed partial class MainViewModel(DartsServices services) : ObservableOb
     [ObservableProperty]
     private ConfirmViewModel? _confirm;
 
-    public DartsServices Services { get; } = services;
+    /// <summary>State of the connection to the host while it needs attention.</summary>
+    [ObservableProperty]
+    private string? _connection;
+
+    public MainViewModel(DartsServices services)
+    {
+        _local = services;
+        Services = services;
+        services.Client.Changed += () => Dispatcher.UIThread.Post(ShowConnection);
+    }
+
+    /// <summary>Works on this device or, in client mode, on the host.</summary>
+    public DartsServices Services { get; private set; }
+
+    public string HostName => Services.Config.Current.Remote?.Name ?? "";
 
     public IReadOnlyList<Language> Languages => Language.All;
 
@@ -104,15 +121,72 @@ public sealed partial class MainViewModel(DartsServices services) : ObservableOb
     public Task StartAsync() => TryAsync(async () =>
     {
         ApplyTheme?.Invoke(await Services.Settings.GetAsync<ThemeChoice>(SettingScope.Device, SettingKeys.Theme));
-        if (await Services.Profiles.GetLastAsync() is { } last)
+        var problem = Services.Config.Current is { WorkOnHost: true, Remote: not null } ? await TryConnectAsync() : null;
+        await OpenLastAsync();
+        Message = problem;
+    });
+
+    /// <summary>Switches between the data of this device and client mode.</summary>
+    public async Task SwitchAsync(bool toHost)
+    {
+        if (toHost)
         {
-            await OpenProfileAsync(last);
+            await ConnectAsync();
         }
         else
         {
+            Services = _local;
+            await Task.Run(_local.Client.DisconnectAsync);
+        }
+
+        await OpenLastAsync();
+    }
+
+    /// <summary>At startup the app remains usable without the host. Returns the reason if it does.</summary>
+    private async Task<string?> TryConnectAsync()
+    {
+        try
+        {
+            await ConnectAsync();
+            return null;
+        }
+        catch (AppException e)
+        {
+            return e.Error == AppError.HostUnreachable ? Texts.Format(Strings.Client_Offline, HostName) : Texts.Error(e);
+        }
+    }
+
+    private async Task ConnectAsync()
+    {
+        Connection = Strings.Sync_Running;
+        try
+        {
+            Services = await Task.Run(() => _local.Client.ConnectAsync(_local));
+        }
+        finally
+        {
+            ShowConnection();
+        }
+    }
+
+    private void ShowConnection() =>
+        Connection = _local.Client is { IsActive: true, IsConnected: false } ? Texts.Format(Strings.Client_Lost, HostName) : null;
+
+    /// <summary>Opens the active profile again or the last one, otherwise the profile selection.</summary>
+    private async Task OpenLastAsync()
+    {
+        var current = Profile is null ? null : (await Services.Profiles.ListAsync()).FirstOrDefault(p => p.Id == Profile.Id);
+        current ??= await Services.Profiles.GetLastAsync();
+        if (current is not null)
+        {
+            await OpenProfileAsync(current);
+        }
+        else
+        {
+            Profile = null;
             await GoAsync(new ProfilesViewModel(this));
         }
-    });
+    }
 
     public async Task OpenProfileAsync(ProfileDto profile)
     {
@@ -210,6 +284,7 @@ public static class SettingKeys
 {
     public const string Theme = "ui.theme";
     public const string Setup = "setup.";
+    public const string Bot = "setup.bot";
 }
 
 public sealed partial class MenuViewModel(MainViewModel main) : PageViewModel(main)
@@ -224,6 +299,8 @@ public sealed partial class MenuViewModel(MainViewModel main) : PageViewModel(ma
     private string? _playHint;
 
     public static string Version => Protocol.AppVersion;
+
+    public string? HostHint => Services.Client.IsActive ? Texts.Format(Strings.Client_Menu, Main.HostName) : null;
 
     public override async Task LoadAsync()
     {

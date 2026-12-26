@@ -1,8 +1,15 @@
 using System.Net;
 using System.Net.Http.Json;
 using DartsMaster.Application;
+using DartsMaster.Application.Games;
 using DartsMaster.Application.Net;
+using DartsMaster.Application.Statistics;
 using DartsMaster.Application.Sync;
+using DartsMaster.Domain;
+using DartsMaster.Domain.Board;
+using DartsMaster.Domain.Mental;
+using DartsMaster.Domain.Play;
+using DartsMaster.Domain.Statistics;
 using DartsMaster.RemoteClient;
 using DartsMaster.Server;
 using DartsMaster.Storage;
@@ -109,11 +116,8 @@ public sealed class ConnectionTests : IAsyncLifetime
     public async Task Unknown_callers_get_nothing()
     {
         await _host.Profiles.CreateAsync("Geheim");
-        using var http = new HttpClient(new HttpClientHandler { ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator })
-        {
-            BaseAddress = new Uri($"https://127.0.0.1:{_host.Host.Port}"),
-        };
-        foreach (var path in new[] { "/", "/api/v1/sync/manifest", "/api/v1/sync/export" })
+        using var http = Trusting();
+        foreach (var path in new[] { "/", "/api/v1/sync/manifest", "/api/v1/sync/export", "/api/v2/sync/manifest", RemoteCall.LivePath, $"{RemoteCall.Prefix}/IProfileService/ListAsync" })
         {
             Assert.Equal(HttpStatusCode.Unauthorized, (await http.GetAsync(path)).StatusCode);
         }
@@ -159,6 +163,147 @@ public sealed class ConnectionTests : IAsyncLifetime
         Assert.Equal(AppError.NotADatabase, await ErrorAsync(() => _host.Sync.ImportFileAsync(_phone.Paths.ConfigFile)));
     }
 
+    /// <summary>The same steps give the same results on the device itself and through the network (D-08).</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Services_behave_the_same_locally_and_remotely(bool remote)
+    {
+        var services = _host.CreateServices();
+        if (remote)
+        {
+            await PairAsync();
+            services = await _phone.Client.ConnectAsync(_phone.CreateServices());
+        }
+
+        var max = await services.Profiles.CreateAsync("Max");
+        await services.Profiles.SetLastAsync(max.Id);
+        Assert.Equal(max, await services.Profiles.GetLastAsync());
+        Assert.Equal(GameRule.NameLength, (await Assert.ThrowsAsync<GameRuleException>(() => services.Profiles.CreateAsync(" "))).Rule);
+        Assert.Equal(AppError.NotFound, await ErrorAsync(() => services.Profiles.RenameAsync(Guid.NewGuid(), "x")));
+
+        await services.Settings.SetAsync(SettingScope.Profile, "x", new BotLevel(70, 40), max.Id);
+        Assert.Equal(new BotLevel(70, 40), await services.Settings.GetAsync<BotLevel>(SettingScope.Profile, "x", max.Id));
+        Assert.Null(await services.Settings.GetAsync<BotLevel>(SettingScope.Profile, "y", max.Id));
+
+        var config = new X01Config { StartScore = 40, Sets = new(GoalType.FirstTo, 1), Legs = new(GoalType.FirstTo, 1) };
+        var match = await services.Matches.CreateAsync(config, [new(max.Id, null), new(null, null, new BotLevel(60, 50)), new(null, "Tom")]);
+        Assert.Equal(["Max", "", "Tom"], Assert.Single(await services.Matches.ListActiveAsync(max.Id)).Names.Select(n => n.Name));
+        Assert.Equal(AppError.Conflict, await ErrorAsync(() => services.Matches.ThrowAsync(match.SessionId, 5, "D20")));
+        foreach (var dart in new[] { "0", "0", "0" })
+        {
+            match = await services.Matches.ThrowAsync(match.SessionId, match.DartIndex, dart);
+        }
+
+        Assert.True(match.IsBotTurn);
+        match = await services.Matches.ThrowBotAsync(match.SessionId, match.DartIndex);
+        match = await services.Matches.UndoAsync(match.SessionId, match.DartIndex);
+        Assert.Equal((2, new BotLevel(60, 50)), (match.DartIndex, match.Players[1].Bot));
+        match = await services.Matches.ThrowAsync(match.SessionId, 2, "D20");
+        Assert.Equal(1, match.WinnerSeat);
+        await services.Matches.CompleteAsync(match.SessionId);
+        Assert.Equal(AppError.NotFound, await ErrorAsync(() => services.Matches.GetAsync(match.SessionId)));
+
+        var board = await services.Board.StartAsync(max.Id, ModeKeys.BoardCheckout, new BoardConfig(), new CheckoutRange(2, 40, 60));
+        board = await services.Board.ThrowAsync(board.SessionId, 0, "S1");
+        Assert.Equal(1, (await services.Board.GetAsync(board.SessionId)).DartIndex);
+        Assert.Single(await services.Board.ListActiveAsync(max.Id));
+        await services.Board.AbortAsync(board.SessionId);
+
+        var task = await services.Mental.StartAsync(max.Id, ModeKeys.MentalCheckout, new MentalConfig { Tasks = 2 });
+        var route = Checkout.Recommend(task.Checkout!.Score, task.Checkout.MaxDarts, task.Checkout.Out)!;
+        var step = await services.Mental.AnswerAsync(
+            task.SessionId, 1, new MentalAnswer(Checkout: new CheckoutAnswer([.. route.Select(d => d.ToString())])), TimeSpan.FromSeconds(3));
+        Assert.True(step.IsCorrect);
+        Assert.Equal(1, (await services.Mental.SkipAsync(task.SessionId, 2, TimeSpan.FromSeconds(1))).Summary!.Solved);
+
+        var report = await services.Statistics.GetPlayAsync(max.Id, new StatisticsFilter(30));
+        Assert.Equal(new Ratio(1, 3), report.Metrics.Single(m => m.Key == "CheckoutRate").Ratio);
+        Assert.Single(report.Trends[0].Points);
+        Assert.Equal("40", report.Tables[0].Rows[0][0].Text);
+        var history = await services.Statistics.GetHistoryAsync(max.Id, new StatisticsFilter());
+        Assert.Equal([ModeKeys.MentalCheckout, ModeKeys.BoardCheckout, ModeKeys.X01], history.Select(h => h.ModeKey));
+        await services.Statistics.DeleteSessionAsync(history[0].SessionId);
+        Assert.Equal(2, (await services.Statistics.GetHistoryAsync(max.Id, new StatisticsFilter())).Count);
+    }
+
+    [Fact]
+    public async Task Changes_arrive_live_until_the_device_is_removed()
+    {
+        await PairAsync();
+        var eva = await _phone.Profiles.CreateAsync("Eva");
+        var remote = await _phone.Client.ConnectAsync(_phone.CreateServices());
+        Assert.True(_phone.Client.IsConnected);
+        Assert.True(_phone.Config.Current.WorkOnHost);
+
+        // The own profile was synced beforehand. The last profile and the theme remain separate for each device.
+        await _host.Profiles.CreateAsync("Max");
+        await remote.Profiles.SetLastAsync(eva.Id);
+        Assert.Null(await _host.Profiles.GetLastAsync());
+        await remote.Settings.SetAsync(SettingScope.Device, "x", 1);
+        Assert.Equal(0, await _host.Services.Shared.Settings.GetAsync<int>(SettingScope.Device, "x"));
+
+        var received = new System.Collections.Concurrent.ConcurrentQueue<MatchUpdate>();
+        remote.Matches.Changed += received.Enqueue;
+        var match = await _host.Services.Shared.Matches.CreateAsync(new X01Config(), [new(eva.Id, null)]);
+        match = await _host.Services.Shared.Matches.ThrowAsync(match.SessionId, 0, "T20");
+        await UntilAsync(() => received.Count == 2);
+        Assert.Equal((match.Revision, "T20"), (received.Last().Match!.Revision, received.Last().Match!.CurrentDarts[0]));
+
+        // Restarting the host interrupts the connection only for a moment.
+        var port = _host.Host.Port;
+        await _host.Host.StopAsync();
+        await UntilAsync(() => !_phone.Client.IsConnected);
+        Assert.Equal(AppError.HostUnreachable, await ErrorAsync(() => remote.Matches.GetAsync(match.SessionId)));
+        await _host.Host.StartAsync(port);
+        await UntilAsync(() => _phone.Client.IsConnected);
+        Assert.Equal(1, (await remote.Matches.GetAsync(match.SessionId)).DartIndex);
+
+        await _host.Host.RemoveDeviceAsync(_phone.Config.Current.DeviceId);
+        await UntilAsync(() => !_phone.Client.IsConnected);
+        Assert.Equal(AppError.DeviceUnknown, await ErrorAsync(() => remote.Matches.GetAsync(match.SessionId)));
+        await _phone.Client.DisconnectAsync();
+        Assert.False(_phone.Config.Current.WorkOnHost);
+        Assert.Equal(AppError.DeviceUnknown, await ErrorAsync(() => _phone.Client.ConnectAsync(_phone.CreateServices())));
+        Assert.False(_phone.Client.IsActive);
+    }
+
+    [Fact]
+    public async Task Only_shared_methods_can_be_called()
+    {
+        await PairAsync();
+        using var http = Trusting();
+        http.DefaultRequestHeaders.Authorization = new("Bearer", _phone.Config.Current.Remote!.Token);
+        foreach (var (call, body) in new[]
+        {
+            ("IMaintenanceService/BackupAsync", "[]"), ("IHostControl/StopAsync", "[]"), ("IMatchService/add_Changed", "[null]"),
+            ("IMatchService/GetType", "[]"), ("IProfileService/ListAsync", "[1]"), ("IProfileService/ListAsync", "{}"),
+        })
+        {
+            using var response = await http.PostAsync($"{RemoteCall.Prefix}/{call}", new StringContent(body, null, "application/json"));
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        using var invalid = await http.PostAsync($"{RemoteCall.Prefix}/IProfileService/DeleteAsync", new StringContent("[\"x\"]", null, "application/json"));
+        Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
+    }
+
+    private static async Task UntilAsync(Func<bool> condition)
+    {
+        for (var i = 0; i < 1000 && !condition(); i++)
+        {
+            await Task.Delay(10);
+        }
+
+        Assert.True(condition(), "Timed out");
+    }
+
+    private HttpClient Trusting() =>
+        new(new HttpClientHandler { ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator })
+        {
+            BaseAddress = new Uri($"https://127.0.0.1:{_host.Host.Port}"),
+        };
+
     [Theory]
     [InlineData(1, 1, 1, 1, 1)]
     [InlineData(1, 3, 2, 5, 3)]
@@ -201,9 +346,11 @@ public sealed class ConnectionTests : IAsyncLifetime
             Config.Update(c => c with { DeviceName = name });
             Database = DartsDatabase.Open(Paths.DefaultDatabase, Config.Device);
             Profiles = new ProfileStore(Database);
+            Services = new LocalServices(Database, Clock, new SessionNotifier());
             Host = CreateHost();
             Sync = new SyncController(
                 Config, new SyncStore(Database), new FileSync(Database, Config.Device).ImportAsync, "test", DartsDatabase.LatestVersion, Clock);
+            Client = new ClientController(Config, Sync);
         }
 
         public AppPaths Paths { get; }
@@ -214,15 +361,33 @@ public sealed class ConnectionTests : IAsyncLifetime
 
         public ProfileStore Profiles { get; }
 
+        public LocalServices Services { get; }
+
         public SyncController Sync { get; }
+
+        public ClientController Client { get; }
 
         public HostController Host { get; set; }
 
         public ShiftedClock Clock { get; } = new();
 
+        public DartsServices CreateServices() => new(
+            Services.Shared.Profiles(Config.Device.Id),
+            Services.Shared.Settings,
+            new MaintenanceStore(Database),
+            Services.Shared.Matches,
+            Services.Shared.Board,
+            Services.Shared.Mental,
+            Services.Shared.Statistics,
+            Host,
+            Sync,
+            Client,
+            Config);
+
         public HostController CreateHost() => new(
             () => HostIdentity.LoadOrCreate(Paths.HostKeyFile, PrivateFile.Write),
             new SyncStore(Database),
+            Services.Shared,
             new DeviceRegistry(Database),
             () => Config.Current.DeviceName,
             DartsDatabase.LatestVersion,
@@ -230,6 +395,7 @@ public sealed class ConnectionTests : IAsyncLifetime
 
         public async ValueTask DisposeAsync()
         {
+            await Client.DisposeAsync();
             await Host.DisposeAsync();
             Database.Dispose();
             Directory.Delete(Paths.DataFolder, true);

@@ -112,7 +112,7 @@ public sealed class SyncController(
         }
     }
 
-    private HandshakeInfo OwnHandshake() => new()
+    internal HandshakeInfo OwnHandshake() => new()
     {
         Product = HandshakeInfo.ProductName,
         AppVersion = Protocol.AppVersion,

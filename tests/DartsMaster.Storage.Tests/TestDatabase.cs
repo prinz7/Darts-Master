@@ -89,7 +89,7 @@ internal sealed class TestDatabase : IDisposable
         var notifier = new SessionNotifier();
         Profiles = new ProfileStore(Database);
         Games = new GameRepository(Database);
-        Matches = new MatchService(Games, Clock, notifier);
+        Matches = new MatchService(Games, Clock, notifier, new Random(1));
         Board = new BoardService(Games, Clock, notifier, new Random(1));
         Mental = new MentalService(Games, notifier, new Random(1));
         Statistics = new StatisticsService(Games, Clock, notifier);

@@ -245,6 +245,38 @@ public sealed class PageTests
     }
 
     [AvaloniaFact]
+    public async Task Simulated_opponent_takes_its_turn()
+    {
+        MatchPlayViewModel.BotDelay = TimeSpan.FromMilliseconds(1);
+        await using var app = await TestApp.StartAsync();
+        await app.Main.GoAsync(new MatchSetupViewModel(app.Main));
+        var setup = app.Page<MatchSetupViewModel>();
+        setup.BotAverage = 65;
+        setup.BotCheckout = 30;
+        setup.AddBotCommand.Execute(null);
+        Assert.Equal("Simulierter Gegner, Average 65, Doppelquote 30 %", setup.Players[1].Kind);
+        app.Capture("spiel-einrichten-computer");
+        await setup.StartCommand.ExecuteAsync(null);
+        var play = app.Page<MatchPlayViewModel>();
+        Assert.Equal("Computer (65)", play.Players[1].Name);
+        await ThrowAsync(app, play, "t20", "t20", "20");
+        await TestApp.UntilAsync(() => play.Players[0].IsCurrent);
+        Assert.Equal(3, play.Players[1].Player.DartsInLeg);
+        Assert.Contains(app.VisibleTexts(), t => t.StartsWith("Computer (65):", StringComparison.Ordinal));
+        app.Capture("spiel-computer");
+
+        // Undo leads back to the own last dart.
+        app.Window.KeyPressQwerty(PhysicalKey.Backspace, RawInputModifiers.None);
+        await TestApp.UntilAsync(() => play.Slots[1] == "T20" && play.Slots[2] == "·");
+        Assert.Equal("501", play.Players[1].Remaining);
+
+        // The level is suggested again for the next match.
+        await app.Main.GoAsync(new MatchSetupViewModel(app.Main));
+        Assert.Equal((65, 30), (app.Page<MatchSetupViewModel>().BotAverage, app.Page<MatchSetupViewModel>().BotCheckout));
+        Assert.EndsWith("Anna – Computer (65)", Assert.Single(app.Page<MatchSetupViewModel>().Active).Label);
+    }
+
+    [AvaloniaFact]
     public async Task Pad_clicks_count_and_an_interrupted_match_resumes()
     {
         await using var app = await TestApp.StartAsync();
@@ -493,6 +525,76 @@ public sealed class PageTests
         Assert.True(client.Page<SettingsViewModel>().IsPaired);
         client.Capture("einstellungen-gekoppelt");
         Assert.Equal(SyncState.Idle, client.Services.Sync.State);
+    }
+
+    [AvaloniaFact]
+    public async Task Two_devices_show_and_control_the_same_match()
+    {
+        await using var host = await TestApp.StartAsync("Anna");
+        await using var client = await TestApp.StartAsync("Ben");
+        await host.Services.Host.StartAsync(FreePort());
+        var offer = host.Services.Host.CreateOffer();
+        await client.Services.Sync.PairAsync("127.0.0.1", offer.Port, offer.Code);
+        await client.Main.GoAsync(new SettingsViewModel(client.Main));
+        client.Capture("einstellungen-direkt");
+        await client.Page<SettingsViewModel>().WorkOnHostCommand.ExecuteAsync(null);
+        Assert.Null(client.Main.Message);
+        Assert.Equal("Ben", client.Main.Profile!.Name);
+        Assert.Contains(client.VisibleTexts(), t => t.StartsWith("Arbeitet auf ", StringComparison.Ordinal));
+        client.Capture("menue-auf-host");
+
+        // The match started on the host appears on the other device without reloading.
+        await client.Main.GoAsync(new MatchSetupViewModel(client.Main));
+        Assert.False(client.Page<MatchSetupViewModel>().HasActive);
+        var ben = (await host.Services.Profiles.ListAsync()).Single(p => p.Name == "Ben");
+        await host.Main.GoAsync(new MatchSetupViewModel(host.Main));
+        var setup = host.Page<MatchSetupViewModel>();
+        setup.ProfileToAdd = new Option<Guid>(ben.Id, ben.Name);
+        setup.AddProfileCommand.Execute(null);
+        await setup.StartCommand.ExecuteAsync(null);
+        await TestApp.UntilAsync(() => client.Page<MatchSetupViewModel>().HasActive);
+        await client.Page<MatchSetupViewModel>().Active.Single().ResumeCommand.ExecuteAsync(null);
+
+        // Both can enter darts and take them back.
+        var hostPlay = host.Page<MatchPlayViewModel>();
+        var clientPlay = client.Page<MatchPlayViewModel>();
+        await ThrowAsync(host, hostPlay, "t20", "t20", "t20");
+        await TestApp.UntilAsync(() => clientPlay.Players[0].Remaining == "321" && clientPlay.Players[1].IsCurrent);
+        await ThrowAsync(client, clientPlay, "20");
+        await TestApp.UntilAsync(() => hostPlay.Slots[0] == "20");
+        client.Capture("spiel-auf-host");
+        host.Window.KeyPressQwerty(PhysicalKey.Backspace, RawInputModifiers.None);
+        await TestApp.UntilAsync(() => clientPlay.Slots[0] == "·");
+
+        // An interruption is shown and catches up on its own.
+        var port = offer.Port;
+        await host.Services.Host.StopAsync();
+        await TestApp.UntilAsync(() => client.Main.Connection is not null);
+        client.Capture("verbindung-unterbrochen");
+        await ThrowAsync(host, hostPlay, "t19");
+        await host.Services.Host.StartAsync(port);
+        await TestApp.UntilAsync(() => client.Main.Connection is null && clientPlay.Slots[0] == "T19");
+
+        var abort = hostPlay.AbortCommand.ExecuteAsync(null);
+        host.Main.Confirm!.AcceptCommand.Execute(null);
+        await abort;
+        await TestApp.UntilAsync(() => client.Main.Page is MenuViewModel && client.Main.Message is not null);
+        Assert.Equal("Das Spiel wurde auf einem anderen Gerät beendet.", client.Main.Message);
+        Assert.Null(host.Main.Message);
+
+        // Back to the own data, which has the match by then.
+        await client.Main.GoAsync(new SettingsViewModel(client.Main));
+        client.Capture("einstellungen-auf-host");
+        await client.Page<SettingsViewModel>().WorkHereCommand.ExecuteAsync(null);
+        Assert.False(client.Services.Client.IsActive);
+        Assert.Single(await client.Services.Statistics.GetHistoryAsync(ben.Id, new()));
+
+        // Without the host, the app starts with its own data and says so.
+        client.Services.Config.Update(c => c with { WorkOnHost = true });
+        await host.Services.Host.StopAsync();
+        await client.Main.StartAsync();
+        Assert.Contains("ist nicht erreichbar", client.Main.Message, StringComparison.Ordinal);
+        Assert.IsType<MenuViewModel>(client.Main.Page);
     }
 
     private static int FreePort()

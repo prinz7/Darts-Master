@@ -41,9 +41,19 @@ public enum SettingScope
 
 public interface ISettingsService
 {
-    Task<T?> GetAsync<T>(SettingScope scope, string key, Guid? profileId = null);
+    /// <summary>Stored value as JSON, null if there is none.</summary>
+    Task<string?> GetJsonAsync(SettingScope scope, string key, Guid? profileId);
 
-    Task SetAsync<T>(SettingScope scope, string key, T value, Guid? profileId = null);
+    Task SetJsonAsync(SettingScope scope, string key, string json, Guid? profileId);
+}
+
+public static class SettingsExtensions
+{
+    public static async Task<T?> GetAsync<T>(this ISettingsService settings, SettingScope scope, string key, Guid? profileId = null) =>
+        await settings.GetJsonAsync(scope, key, profileId) is { } json ? Json.Read<T>(json) : default;
+
+    public static Task SetAsync<T>(this ISettingsService settings, SettingScope scope, string key, T value, Guid? profileId = null) =>
+        settings.SetJsonAsync(scope, key, Json.Write(value), profileId);
 }
 
 public interface IMaintenanceService

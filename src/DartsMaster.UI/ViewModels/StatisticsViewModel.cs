@@ -44,7 +44,7 @@ public sealed record HistoryItem(
 
     public static HistoryItem From(HistoryEntry entry)
     {
-        var opponents = entry.Opponents.Select(o => o.Length > 0 ? o : Strings.History_Guest).ToList();
+        var opponents = entry.Opponents.Select(o => Texts.Player(o) is { Length: > 0 } name ? name : Strings.History_Guest).ToList();
         var result = entry.Result switch
         {
             SessionResult.Won => Strings.History_Won,
@@ -61,7 +61,7 @@ public sealed record HistoryItem(
             Texts.Format("{0:g}", entry.StartedAt.LocalDateTime),
             string.Join("   ", entry.Metrics.Where(m => m.Value is not null).Select(m => $"{Texts.Metric(m.Key)} {Texts.Number(m.Value, m.Format, m.Ratio)}")),
             [.. entry.Details.Select(d => Texts.Ltr(Texts.Darts(d)))],
-            string.Join(", ", entry.Opponents.Where(o => o.Length > 0)));
+            string.Join(", ", entry.Opponents.Select(o => o.Name).Where(n => n.Length > 0)));
     }
 }
 
@@ -121,6 +121,7 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
         new(OpponentFilter.All, Strings.Opponents_All),
         new(OpponentFilter.Solo, Strings.Opponents_Solo),
         new(OpponentFilter.Versus, Strings.Opponents_Versus),
+        new(OpponentFilter.Bots, Strings.Opponents_Bots),
     ];
 
     public static IReadOnlyList<Option<string?>> BoardList =>

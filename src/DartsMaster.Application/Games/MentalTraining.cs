@@ -7,6 +7,9 @@ namespace DartsMaster.Application.Games;
 /// <summary>A task shown to the player. Either Remaining or Checkout is set, depending on the exercise.</summary>
 public sealed record MentalTask(Guid SessionId, int No, RemainingPrompt? Remaining, CheckoutPrompt? Checkout);
 
+/// <summary>Answer to a task. Only the part belonging to the exercise is set.</summary>
+public sealed record MentalAnswer(RemainingAnswer? Remaining = null, CheckoutAnswer? Checkout = null);
+
 public sealed record MentalSummary(int Tasks, int Solved, double? FirstTryRate, int Errors, double? MeanSeconds);
 
 /// <param name="IsCorrect">Whether the answer is correct. False for skipped tasks.</param>
@@ -23,7 +26,7 @@ public interface IMentalService
     /// <param name="taskNo">Number of the task shown.</param>
     /// <param name="answer">Answer matching the exercise.</param>
     /// <param name="elapsed">Active time since the task was shown, excluding pauses.</param>
-    Task<MentalStep> AnswerAsync(Guid sessionId, int taskNo, object answer, TimeSpan elapsed);
+    Task<MentalStep> AnswerAsync(Guid sessionId, int taskNo, MentalAnswer answer, TimeSpan elapsed);
 
     Task<MentalStep> SkipAsync(Guid sessionId, int taskNo, TimeSpan elapsed);
 
@@ -50,19 +53,19 @@ public sealed class MentalService(IGameRepository repository, SessionNotifier no
         return await NextAsync(id, modeKey, config, 1);
     }
 
-    public async Task<MentalStep> AnswerAsync(Guid sessionId, int taskNo, object answer, TimeSpan elapsed)
+    public async Task<MentalStep> AnswerAsync(Guid sessionId, int taskNo, MentalAnswer answer, TimeSpan elapsed)
     {
         var (header, config, task) = await LoadOpenAsync(sessionId, taskNo);
         var isCorrect = (header.ModeKey, answer) switch
         {
-            (ModeKeys.MentalRemaining, RemainingAnswer a) =>
+            (ModeKeys.MentalRemaining, { Remaining: { } a }) =>
                 Domain.Mental.MentalTraining.IsCorrect(Json.Read<RemainingPrompt>(task.PromptJson), a, config.Ask),
-            (ModeKeys.MentalCheckout, CheckoutAnswer a) =>
+            (ModeKeys.MentalCheckout, { Checkout: { } a }) =>
                 Domain.Mental.MentalTraining.IsCorrect(Json.Read<CheckoutPrompt>(task.PromptJson), a),
             _ => throw new ArgumentException("The answer does not match the exercise.", nameof(answer)),
         };
 
-        var stored = new StoredAnswer(task.Answers.Count + 1, Json.Write(answer), isCorrect, (long)elapsed.TotalMilliseconds);
+        var stored = new StoredAnswer(task.Answers.Count + 1, answer.Remaining is { } remaining ? Json.Write(remaining) : Json.Write(answer.Checkout), isCorrect, (long)elapsed.TotalMilliseconds);
         await repository.AddAnswerAsync(sessionId, taskNo, stored, isCorrect ? TaskOutcome.Solved : null);
         return isCorrect
             ? await ContinueAsync(header, config, task, true)
