@@ -28,18 +28,7 @@ jobs:
       - name: Build packages
         env:
           RID: ${{ matrix.rid }}
-        run: |
-          version="${GITHUB_REF_NAME#v}"
-          mkdir -p dist
-          for item in Desktop:darts-master Server.Host:darts-master-server; do
-            project="${item%%:*}"; name="${item##*:}-$version-$RID"
-            dotnet publish "src/DartsMaster.$project" -c Release -r "$RID" --self-contained -p:Version="$version" -o "publish/$name"
-            if [ "$RID" = win-x64 ]; then
-              (cd publish && 7z a "../dist/$name.zip" "$name")
-            else
-              tar -czf "dist/$name.tar.gz" -C publish "$name"
-            fi
-          done
+        run: tools/package/package.sh "${GITHUB_REF_NAME#v}" "$RID"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-${{ matrix.rid }}

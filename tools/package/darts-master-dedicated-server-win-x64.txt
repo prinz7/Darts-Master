@@ -1,0 +1,48 @@
+DARTS-MASTER DEDICATED SERVER
+https://github.com/prinz7/Darts-Master
+
+ENGLISH
+
+This is the optional dedicated server for syncing several devices. It has no window.
+To play, you need the app "darts-master" instead.
+
+Start:   Open a terminal in this folder and run
+
+             .\darts-master-dedicated-server.exe --pair
+
+         It shows an address and a pairing code. Enter both in the app under
+         Settings > Sync with a host.
+
+Input:   pair         show a new pairing code
+         devices      list the paired devices
+         remove 1     revoke the access of device 1
+         quit         stop the server
+
+More:    .\darts-master-dedicated-server.exe --help
+
+Do not run the server and the app under the same user account at the same
+time without giving the server its own folder with --data-dir.
+
+
+DEUTSCH
+
+Das ist der optionale Dedicated Server zum Abgleich mehrerer Geräte, also ein
+eigenständiger Server ohne Fenster.
+Zum Spielen brauchst du stattdessen die App "darts-master".
+
+Starten: Öffne in diesem Ordner ein Terminal und führe aus
+
+             .\darts-master-dedicated-server.exe --pair
+
+         Es erscheinen eine Adresse und ein Kopplungscode. Gib beides in der App
+         ein unter Einstellungen > Mit einem Host synchronisieren.
+
+Eingaben: pair        neuen Kopplungscode anzeigen
+          devices     gekoppelte Geräte auflisten
+          remove 1    Gerät 1 den Zugriff entziehen
+          quit        Server beenden
+
+Mehr:    .\darts-master-dedicated-server.exe --help
+
+Server und App nicht gleichzeitig unter demselben Benutzerkonto betreiben, ohne
+dem Server mit --data-dir einen eigenen Ordner zu geben.

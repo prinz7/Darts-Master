@@ -430,3 +430,4 @@ darts.db*
 client.json
 host.key
 /publish/
+/dist/

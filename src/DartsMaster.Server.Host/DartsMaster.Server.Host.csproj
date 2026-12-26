@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <AssemblyName>darts-master-server</AssemblyName>
+    <AssemblyName>darts-master-dedicated-server</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Update="Resources/Strings.resx">
@@ -15,4 +15,5 @@
     <ProjectReference Include="../DartsMaster.Server/DartsMaster.Server.csproj" />
     <ProjectReference Include="../DartsMaster.Storage/DartsMaster.Storage.csproj" />
   </ItemGroup>
+  <Import Project="../Package.targets" />
 </Project>

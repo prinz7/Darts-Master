@@ -49,7 +49,7 @@ Every milestone ends with a usable app and passing tests on Linux and Windows.
 | **M3 Play (X01)** | rules, dart entry, undo, resume, several profiles, guests | the default format can be played through with a profile and a guest, and resumed after a crash |
 | **M4 Statistics** | complete view with filters and trends | all defined metrics match the sample matches |
 | **M5 Training with a board** | singles, doubles, scoring, checkout | exercises are playable and visible in the statistics |
-| **M6 Host and sync** | syncing two databases, encrypted server, handshake, pairing by code, merging profiles, headless server | two desktop devices used separately hold the same data after a sync, incompatible versions are rejected with a clear message |
+| **M6 Host and sync** | syncing two databases, encrypted server, handshake, pairing by code, merging profiles, dedicated server | two desktop devices used separately hold the same data after a sync, incompatible versions are rejected with a clear message |
 | **M7 Android** | app with its own file and sync, pairing by QR code | mental training on the go shows up in the desktop statistics at home |
 | **M8 Live operation** | client mode, SignalR | two devices show and control the same match in progress |
 

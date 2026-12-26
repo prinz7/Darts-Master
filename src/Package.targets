@@ -1,0 +1,29 @@
+<Project>
+  <!-- Shared by the two programs. Only takes effect in release packages, see tools/package/package.sh. -->
+  <PropertyGroup>
+    <!-- Trimming would turn this off, but the app's JSON relies on it. -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(ReleasePackage)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+    <!--
+      Leaves out the unused parts of .NET. "partial" keeps the app's own code, Dapper and other
+      libraries that are not prepared for trimming complete, so their warnings do not apply.
+    -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+  </PropertyGroup>
+  <!-- The web framework contains large parts that the sync server never uses, such as MVC and Blazor. -->
+  <Target Name="TrimUnusedWebFramework" BeforeTargets="PrepareForILLink">
+    <ItemGroup>
+      <ManagedAssemblyToLink Condition="$([System.String]::new('%(Filename)').StartsWith('Microsoft.AspNetCore.')) Or $([System.String]::new('%(Filename)').StartsWith('Microsoft.Extensions.')) Or '%(Filename)' == 'Microsoft.JSInterop' Or '%(Filename)' == 'System.Drawing.Common'">
+        <IsTrimmable>true</IsTrimmable>
+      </ManagedAssemblyToLink>
+    </ItemGroup>
+  </Target>
+</Project>

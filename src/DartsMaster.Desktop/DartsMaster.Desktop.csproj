@@ -13,4 +13,5 @@
     <ProjectReference Include="../DartsMaster.RemoteClient/DartsMaster.RemoteClient.csproj" />
     <ProjectReference Include="../DartsMaster.Storage/DartsMaster.Storage.csproj" />
   </ItemGroup>
+  <Import Project="../Package.targets" />
 </Project>

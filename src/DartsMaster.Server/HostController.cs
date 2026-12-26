@@ -12,11 +12,12 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using QRCoder;
 
 namespace DartsMaster.Server;
 
-/// <summary>Encrypted sync server. Runs inside the desktop app or in the headless server.</summary>
+/// <summary>Encrypted sync server. Runs inside the desktop app or in the dedicated server.</summary>
 public sealed class HostController(
     Func<HostIdentity> loadIdentity,
     ISyncStore store,
@@ -59,6 +60,7 @@ public sealed class HostController(
                 listen.UseHttps(_identity.Certificate, https => https.SslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13);
             });
         });
+        builder.Services.AddSingleton<IHostLifetime, ExternalLifetime>();
         builder.Services.AddRoutingCore();
         builder.Services.ConfigureHttpJsonOptions(o => Json.Configure(o.SerializerOptions));
         var app = builder.Build();
@@ -116,6 +118,17 @@ public sealed class HostController(
     {
         await devices.RevokeAsync(id).ConfigureAwait(false);
         Changed?.Invoke();
+    }
+
+    /// <summary>
+    /// The program decides when it ends. By default, the web host would intercept the signal to
+    /// terminate and only stop itself, so that the app would stay open, for example when logging out.
+    /// </summary>
+    private sealed class ExternalLifetime : IHostLifetime
+    {
+        public Task WaitForStartAsync(CancellationToken cancellationToken) => Task.CompletedTask;
+
+        public Task StopAsync(CancellationToken cancellationToken) => Task.CompletedTask;
     }
 
     public async ValueTask DisposeAsync()

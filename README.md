@@ -56,7 +56,20 @@ The app follows the light or dark theme of your system, or the one you choose in
 
 ## Getting started
 
-There is no published release yet, so for now you run Darts-Master from source. You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+Download the package for your system from the [releases page](https://github.com/prinz7/Darts-Master/releases) and extract it. Nothing has to be installed.
+
+| System | Package | Start |
+|---|---|---|
+| Windows | `darts-master-<version>-win-x64.zip` | double-click `darts-master.exe` |
+| Linux | `darts-master-<version>-linux-x64.tar.gz` | run `./darts-master` in the extracted folder |
+
+Windows may show a warning because the program is not signed. "More info" and then "Run anyway" starts it. You do not need the packages named `darts-master-dedicated-server` to play: they contain the optional [dedicated server](#dedicated-server) for syncing several devices.
+
+On the first start you create a profile. After that, the app always opens the profile you used last.
+
+### Run from source
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```bash
 git clone https://github.com/prinz7/Darts-Master.git
@@ -69,8 +82,6 @@ cd Darts-Master
 ```bash
 dotnet run --project src/DartsMaster.Desktop
 ```
-
-On the first start you create a profile. After that, the app always opens the profile you used last.
 
 ## Play
 
@@ -192,13 +203,15 @@ You can also import the data from another `darts.db` file, for example from a US
 > [!IMPORTANT]
 > Syncing is intended for your home network. Do not make the host reachable from the internet.
 
-### Headless server
+### Dedicated server
 
-A computer that is always on can act as the host without a user interface:
+A computer that is always on can act as the host without a user interface. Extract the package `darts-master-dedicated-server` from the [releases page](https://github.com/prinz7/Darts-Master/releases) and start it:
 
 ```bash
-dotnet run --project src/DartsMaster.Server.Host -- --pair
+./darts-master-dedicated-server --pair
 ```
+
+From source, use `dotnet run --project src/DartsMaster.Server.Host -- --pair`.
 
 | Option | Meaning |
 |---|---|
@@ -235,7 +248,7 @@ dotnet test
 | `src/DartsMaster.Application` | use cases and interfaces |
 | `src/DartsMaster.Storage` | SQLite, migrations, sync |
 | `src/DartsMaster.UI`, `src/DartsMaster.Desktop` | user interface and desktop app |
-| `src/DartsMaster.Server`, `src/DartsMaster.Server.Host`, `src/DartsMaster.RemoteClient` | encrypted sync and headless server |
+| `src/DartsMaster.Server`, `src/DartsMaster.Server.Host`, `src/DartsMaster.RemoteClient` | encrypted sync and dedicated server |
 | `tests` | tests for rules, storage, network and user interface |
 
 The screenshots on this page are created from invented data by a test:

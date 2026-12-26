@@ -19,7 +19,7 @@
     <value>The database comes from a newer version: {0}</value>
   </data>
   <data name="Help" xml:space="preserve">
-    <value>Darts-Master server: holds the shared database for paired devices.
+    <value>Darts-Master dedicated server: holds the shared database for paired devices.
 
   --data-dir &lt;folder&gt;  folder for database and key
   --port &lt;number&gt;      port, 47180 by default

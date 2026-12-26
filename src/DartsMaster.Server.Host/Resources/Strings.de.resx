@@ -19,7 +19,7 @@
     <value>Die Datenbank stammt von einer neueren Version: {0}</value>
   </data>
   <data name="Help" xml:space="preserve">
-    <value>Darts-Master-Server: hält die gemeinsame Datenbank für gekoppelte Geräte.
+    <value>Darts-Master Dedicated Server: hält die gemeinsame Datenbank für gekoppelte Geräte.
 
   --data-dir &lt;Ordner&gt;  Ordner für Datenbank und Schlüssel
   --port &lt;Nummer&gt;      Port, Standard 47180

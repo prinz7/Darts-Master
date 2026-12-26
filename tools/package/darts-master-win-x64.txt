@@ -1,0 +1,32 @@
+DARTS-MASTER
+https://github.com/prinz7/Darts-Master
+
+
+ENGLISH
+
+Start:   Extract the ZIP file first, then double-click "darts-master.exe".
+         Nothing has to be installed.
+
+         Windows may show a warning because the program is not signed.
+         Choose "More info" and then "Run anyway" to start it.
+
+Data:    %LOCALAPPDATA%\DartsMaster   database with all profiles and matches
+         %APPDATA%\DartsMaster        settings
+
+Update:  Close the app and replace this folder with the new version.
+         Your data is stored elsewhere and is kept.
+
+
+DEUTSCH
+
+Starten: Entpacke zuerst die ZIP-Datei und doppelklicke dann auf
+         "darts-master.exe". Es muss nichts installiert werden.
+
+         Windows zeigt eventuell eine Warnung, weil das Programm nicht signiert
+         ist. Mit "Weitere Informationen" und "Trotzdem ausführen" startet es.
+
+Daten:   %LOCALAPPDATA%\DartsMaster   Datenbank mit allen Profilen und Spielen
+         %APPDATA%\DartsMaster        Einstellungen
+
+Update:  Schließe die App und ersetze diesen Ordner durch die neue Version.
+         Deine Daten liegen woanders und bleiben erhalten.

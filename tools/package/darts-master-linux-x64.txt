@@ -1,0 +1,34 @@
+DARTS-MASTER
+https://github.com/prinz7/Darts-Master
+
+
+ENGLISH
+
+Start:   Open a terminal in this folder and run
+
+             ./darts-master
+
+         In many file managers a double-click on "darts-master" works as well.
+         Nothing has to be installed.
+
+Data:    ~/.local/share/DartsMaster   database with all profiles and matches
+         ~/.config/DartsMaster        settings
+
+Update:  Close the app and replace this folder with the new version.
+         Your data is stored elsewhere and is kept.
+
+
+DEUTSCH
+
+Starten: Öffne in diesem Ordner ein Terminal und führe aus
+
+             ./darts-master
+
+         In vielen Dateimanagern klappt auch ein Doppelklick auf "darts-master".
+         Es muss nichts installiert werden.
+
+Daten:   ~/.local/share/DartsMaster   Datenbank mit allen Profilen und Spielen
+         ~/.config/DartsMaster        Einstellungen
+
+Update:  Schließe die App und ersetze diesen Ordner durch die neue Version.
+         Deine Daten liegen woanders und bleiben erhalten.
