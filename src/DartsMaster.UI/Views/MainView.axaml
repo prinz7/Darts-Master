@@ -1,11 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:DartsMaster.UI"
              xmlns:vm="using:DartsMaster.UI.ViewModels"
              xmlns:v="using:DartsMaster.UI.Views"
              xmlns:c="using:DartsMaster.UI.Controls"
              xmlns:l="using:DartsMaster.UI.Resources"
              x:Class="DartsMaster.UI.Views.MainView"
              x:DataType="vm:MainViewModel"
+             FlowDirection="{Binding FlowDirection}"
+             FontFamily="{Binding FontFamily}"
              Background="{DynamicResource PageBrush}">
   <Panel>
     <DockPanel>
@@ -16,7 +19,7 @@
               Padding="12,8">
         <DockPanel MinHeight="40">
           <Button DockPanel.Dock="Left"
-                  Content="{x:Static l:Strings.Main_Back}"
+                  Content="{Binding BackText}"
                   Command="{Binding BackCommand}"
                   IsVisible="{Binding Page.CanGoBack, FallbackValue=False}"
                   Margin="0,0,12,0" />
@@ -27,6 +30,23 @@
                      Margin="12,0"
                      MaxWidth="260"
                      TextTrimming="CharacterEllipsis" />
+          <ComboBox DockPanel.Dock="Right"
+                    Name="LanguageBox"
+                    ItemsSource="{Binding Languages}"
+                    SelectedItem="{Binding Language}"
+                    IsVisible="{Binding Page.CanChooseLanguage, FallbackValue=False}"
+                    AutomationProperties.Name="{Binding LanguageText}"
+                    ToolTip.Tip="{Binding LanguageText}"
+                    MinWidth="150">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="ui:Language">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <c:FlagIcon Code="{Binding Code}" VerticalAlignment="Center" />
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                </StackPanel>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
           <TextBlock Text="{Binding Page.Title, FallbackValue=''}"
                      FontSize="20"
                      FontWeight="SemiBold"
@@ -52,7 +72,7 @@
         <StackPanel Spacing="20" DataContext="{Binding Confirm}" x:DataType="vm:ConfirmViewModel">
           <TextBlock Classes="wrap" FontSize="16" Text="{Binding Text}" />
           <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-            <Button Content="{x:Static l:Strings.Main_Cancel}" Command="{Binding CancelCommand}" />
+            <Button Content="{Binding CancelText}" Command="{Binding CancelCommand}" />
             <Button Classes="primary" Content="{Binding Action}" Command="{Binding AcceptCommand}" />
           </StackPanel>
         </StackPanel>

@@ -31,6 +31,9 @@ public sealed class TrendChart : Control
 
     static TrendChart() => AffectsRender<TrendChart>(TrendProperty, LineProperty, SurfaceProperty, TextProperty, MutedProperty, GridLineProperty);
 
+    /// <summary>Time runs from left to right in every language.</summary>
+    public TrendChart() => FlowDirection = FlowDirection.LeftToRight;
+
     public Trend? Trend
     {
         get => GetValue(TrendProperty);
@@ -113,7 +116,7 @@ public sealed class TrendChart : Control
         }
 
         var shown = _hover is { } h && h < points.Count ? h : points.Count - 1;
-        var text = Label($"{trend.Points[shown].Day:d}:  {Texts.Number(trend.Points[shown].Value, trend.Format)}", Text, 13);
+        var text = Label(Texts.Format("{0:d}:  {1}", trend.Points[shown].Day, Texts.Number(trend.Points[shown].Value, trend.Format)), Text, 13);
         var x = Math.Clamp(points[shown].X - (text.Width / 2), Left, Math.Max(Left, Bounds.Width - Right - text.Width));
         context.DrawText(text, new Point(x, 2));
     }
@@ -158,7 +161,7 @@ public sealed class TrendChart : Control
     }
 
     private FormattedText Label(string text, IBrush? brush, double size) =>
-        new(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface(TextElement.GetFontFamily(this)), size, brush);
+        new(text, Texts.Culture, FlowDirection.LeftToRight, new Typeface(TextElement.GetFontFamily(this)), size, brush);
 
     private double X(int index)
     {
@@ -173,7 +176,7 @@ public sealed class TrendChart : Control
 
     private void DrawDate(DrawingContext context, int index)
     {
-        var label = Label($"{Trend!.Points[index].Day:d}", Muted, 11);
+        var label = Label(Texts.Format("{0:d}", Trend!.Points[index].Day), Muted, 11);
         var x = Math.Clamp(X(index) - (label.Width / 2), Left, Math.Max(Left, Bounds.Width - Right - label.Width));
         context.DrawText(label, new Point(x, Bounds.Height - Bottom + 6));
     }

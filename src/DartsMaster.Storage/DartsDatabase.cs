@@ -138,7 +138,7 @@ public sealed class DartsDatabase : IDisposable
         await _gate.WaitAsync().ConfigureAwait(false);
         try
         {
-            return await Task.Run(() => WriteBackup("manuell")).ConfigureAwait(false);
+            return await Task.Run(() => WriteBackup("manual")).ConfigureAwait(false);
         }
         finally
         {
@@ -233,7 +233,7 @@ public sealed class DartsDatabase : IDisposable
         var pending = Migrations.Where(m => m.Version > version).ToList();
         if (pending.Count > 0 && !isEmpty)
         {
-            WriteBackup($"vor-v{pending[^1].Version}");
+            WriteBackup($"before-v{pending[^1].Version}");
         }
 
         foreach (var migration in pending)

@@ -168,7 +168,7 @@ It runs on the first and on every later connection, because either side may have
 |---|---|---|---|
 | `darts.db` | `~/.local/share/DartsMaster/` | `%LOCALAPPDATA%\DartsMaster\` | all user data |
 | `backups/` | as above | as above | automatic copies before migrations and manual backups |
-| `client.json` | `~/.config/DartsMaster/` | `%APPDATA%\DartsMaster\` | database path, device ID and name, host settings, address, token and fingerprint of the paired host |
+| `client.json` | `~/.config/DartsMaster/` | `%APPDATA%\DartsMaster\` | database path, language, device ID and name, host settings, address, token and fingerprint of the paired host |
 | `host.key` | same as `client.json` | same as `client.json` | host only: private key and certificate, on Linux readable only by the user |
 
 `client.json` and `host.key` are the only exceptions to "everything in one file". `client.json` tells the app *where* the data is. `host.key` is kept out of the database so that the private key does not travel along when the file is copied or passed on. If both are lost, no game data is affected; the devices only have to be paired again.

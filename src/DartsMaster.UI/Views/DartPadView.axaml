@@ -7,9 +7,9 @@
              x:Class="DartsMaster.UI.Views.DartPadView"
              x:DataType="vm:DartPadViewModel">
   <StackPanel>
-    <UniformGrid Columns="3">
-      <ToggleButton Classes="pad" Content="Double" IsChecked="{Binding IsDouble}" />
-      <ToggleButton Classes="pad" Content="Triple" IsChecked="{Binding IsTriple}" />
+    <UniformGrid FlowDirection="LeftToRight" Columns="3">
+      <ToggleButton Classes="pad" Content="{x:Static l:Strings.Pad_Double}" IsChecked="{Binding IsDouble}" />
+      <ToggleButton Classes="pad" Content="{x:Static l:Strings.Pad_Triple}" IsChecked="{Binding IsTriple}" />
       <Border CornerRadius="6" Margin="3" Background="{DynamicResource PageBrush}">
         <TextBlock Text="{Binding Typed}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" />
       </Border>
@@ -17,7 +17,7 @@
     <ItemsControl ItemsSource="{Binding Keys}">
       <ItemsControl.ItemsPanel>
         <ItemsPanelTemplate>
-          <UniformGrid Columns="5" />
+          <UniformGrid FlowDirection="LeftToRight" Columns="5" />
         </ItemsPanelTemplate>
       </ItemsControl.ItemsPanel>
       <ItemsControl.ItemTemplate>
@@ -26,7 +26,7 @@
         </DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>
-    <UniformGrid Columns="4">
+    <UniformGrid FlowDirection="LeftToRight" Columns="4">
       <Button Classes="pad" Content="25" Command="{Binding OuterBullCommand}" />
       <Button Classes="pad" Content="Bull" Command="{Binding BullCommand}" />
       <Button Classes="pad" Content="{x:Static l:Strings.Pad_Miss}" FontSize="15" Command="{Binding MissCommand}" />

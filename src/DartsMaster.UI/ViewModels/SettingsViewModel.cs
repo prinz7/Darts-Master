@@ -80,7 +80,7 @@ public sealed partial class SettingsViewModel : PageViewModel
 
     public override string Title => Strings.Settings_Title;
 
-    public static IReadOnlyList<Option<ThemeChoice>> ThemeList { get; } =
+    public static IReadOnlyList<Option<ThemeChoice>> ThemeList =>
     [
         new(ThemeChoice.System, Strings.Theme_System),
         new(ThemeChoice.Light, Strings.Theme_Light),
@@ -179,7 +179,7 @@ public sealed partial class SettingsViewModel : PageViewModel
     });
 
     [RelayCommand]
-    private Task Backup() => Main.TryAsync(async () => Info = Texts.Format(Strings.Settings_BackupDone, await Services.Maintenance.BackupAsync()));
+    private Task Backup() => Main.TryAsync(async () => Info = Texts.Format(Strings.Settings_BackupDone, Texts.Ltr(await Services.Maintenance.BackupAsync())));
 
     [RelayCommand]
     private Task ImportFile() => Main.TryAsync(async () =>
@@ -201,7 +201,7 @@ public sealed partial class SettingsViewModel : PageViewModel
         {
             await Main.GoAsync(new ProfilesViewModel(
                 Main,
-                Strings.Profiles_MergeHint));
+                showMergeHint: true));
         }
     });
 

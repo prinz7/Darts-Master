@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>数据库已被占用：{0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>数据库来自更新的版本：{0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Darts-Master 服务器：为已配对的设备保存共享数据库。
+
+  --data-dir &lt;文件夹&gt;  数据库和密钥所在的文件夹
+  --port &lt;端口号&gt;      端口，默认为 47180
+  --name &lt;名称&gt;        其他设备看到的名称
+  --pair               启动时立即显示配对码
+  --help               显示此帮助
+
+运行期间：“pair”显示新的配对码，“devices”列出已配对的设备，
+“remove &lt;编号&gt;”取消某台设备的访问权限，“quit”停止服务器。</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>无效参数：{0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>没有已配对的设备。</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>不是 Darts-Master 数据库：{0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>配对码：{0}
+地址：{1}，端口 {2}
+有效期至 {3:HH:mm}，仅可使用一次。</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> 或 </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>端口 {0} 已被占用。</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0} 已无法访问。</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>“{0}”正在端口 {1} 上运行。数据库：{2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>启动失败：{0} {1}</value>
+  </data>
+</root>

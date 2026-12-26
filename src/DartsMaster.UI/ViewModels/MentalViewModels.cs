@@ -42,7 +42,7 @@ public sealed partial class MentalSetupViewModel(MainViewModel main) : PageViewM
 
     public override string Title => Strings.MentalSetup_Title;
 
-    public static IReadOnlyList<Option<AskFor>> AskOptions { get; } =
+    public static IReadOnlyList<Option<AskFor>> AskOptions =>
     [
         new(AskFor.Remaining, Strings.Ask_Remaining),
         new(AskFor.Sum, Strings.Ask_Sum),
@@ -295,7 +295,7 @@ public sealed partial class MentalPlayViewModel : PageViewModel
 
         var solution = IsRemaining
             ? Texts.Format(Strings.Mental_SolutionRemaining, step.Solution[0], step.Solution[1])
-            : Texts.Format(Strings.Mental_SolutionCheckout, _task.Checkout!.Score, Texts.Darts(string.Join("  ", step.Solution)));
+            : Texts.Format(Strings.Mental_SolutionCheckout, _task.Checkout!.Score, Texts.Ltr(Texts.Darts(string.Join("  ", step.Solution))));
         Feedback = $"{(step.IsCorrect ? Strings.Mental_Right : Strings.Mental_Skipped)} {solution}";
         if (step.Summary is { } summary)
         {
@@ -376,14 +376,14 @@ public sealed partial class MentalPlayViewModel : PageViewModel
         }
     }
 
-    private static int? Parse(string text) => int.TryParse(text, NumberStyles.Integer, CultureInfo.CurrentCulture, out var value) ? value : null;
+    private static int? Parse(string text) => int.TryParse(text, NumberStyles.Integer, Texts.Culture, out var value) ? value : null;
 }
 
 /// <summary>Option lists used by several pages.</summary>
 public static class Choices
 {
-    public static IReadOnlyList<Option<OutRule>> Out { get; } =
-        [new(OutRule.Single, "Single Out"), new(OutRule.Double, "Double Out"), new(OutRule.Master, "Master Out")];
+    public static IReadOnlyList<Option<OutRule>> Out =>
+        [new(OutRule.Single, Strings.Out_Single), new(OutRule.Double, Strings.Out_Double), new(OutRule.Master, Strings.Out_Master)];
 
-    public static IReadOnlyList<Option<InRule>> In { get; } = [new(InRule.Straight, "Straight In"), new(InRule.Double, "Double In")];
+    public static IReadOnlyList<Option<InRule>> In => [new(InRule.Straight, Strings.In_Straight), new(InRule.Double, Strings.In_Double)];
 }

@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active_Abort" xml:space="preserve">
+    <value>छोड़ें</value>
+  </data>
+  <data name="Active_Resume" xml:space="preserve">
+    <value>जारी रखें</value>
+  </data>
+  <data name="Active_Title" xml:space="preserve">
+    <value>जारी रखें</value>
+  </data>
+  <data name="Advance_ThreeDarts" xml:space="preserve">
+    <value>हर लक्ष्य पर तीन डार्ट</value>
+  </data>
+  <data name="Advance_UntilHit" xml:space="preserve">
+    <value>लगने तक</value>
+  </data>
+  <data name="Ask_Both" xml:space="preserve">
+    <value>जोड़ और शेष स्कोर</value>
+  </data>
+  <data name="Ask_Remaining" xml:space="preserve">
+    <value>नया शेष स्कोर</value>
+  </data>
+  <data name="Ask_Sum" xml:space="preserve">
+    <value>डार्ट का जोड़</value>
+  </data>
+  <data name="BoardSetup_Title" xml:space="preserve">
+    <value>डार्टबोर्ड के साथ अभ्यास</value>
+  </data>
+  <data name="Board_AbortAction" xml:space="preserve">
+    <value>अभ्यास छोड़ें</value>
+  </data>
+  <data name="Board_AbortConfirm" xml:space="preserve">
+    <value>अभ्यास छोड़ें? अब तक फेंके गए डार्ट आपके आँकड़ों में गिने जाते रहेंगे।</value>
+  </data>
+  <data name="Board_Advance" xml:space="preserve">
+    <value>अगले लक्ष्य पर जाना</value>
+  </data>
+  <data name="Board_All" xml:space="preserve">
+    <value>सभी अभ्यास</value>
+  </data>
+  <data name="Board_AnyRing" xml:space="preserve">
+    <value>डबल और ट्रिपल भी गिने जाएँगे</value>
+  </data>
+  <data name="Board_Complete" xml:space="preserve">
+    <value>अभ्यास समाप्त करें</value>
+  </data>
+  <data name="Board_Count" xml:space="preserve">
+    <value>शेष स्कोर की संख्या</value>
+  </data>
+  <data name="Board_Done" xml:space="preserve">
+    <value>हो गया!</value>
+  </data>
+  <data name="Board_Hit" xml:space="preserve">
+    <value>लगा (Enter)</value>
+  </data>
+  <data name="Board_IncludeBull" xml:space="preserve">
+    <value>अंत में बुल</value>
+  </data>
+  <data name="Board_Rest" xml:space="preserve">
+    <value>शेष स्कोर</value>
+  </data>
+  <data name="Board_ScoreCheckout" xml:space="preserve">
+    <value>चेकआउट {0}   डार्ट {1}</value>
+  </data>
+  <data name="Board_ScoreHits" xml:space="preserve">
+    <value>निशाने {0}   डार्ट {1}   सफलता दर {2}</value>
+  </data>
+  <data name="Board_ScoreScoring" xml:space="preserve">
+    <value>अंक {0}   औसत {1}   सफलता दर {2}</value>
+  </data>
+  <data name="Board_Target" xml:space="preserve">
+    <value>लक्ष्य</value>
+  </data>
+  <data name="Board_Visits" xml:space="preserve">
+    <value>बारियाँ</value>
+  </data>
+  <data name="Board_VisitsPerScore" xml:space="preserve">
+    <value>हर शेष स्कोर पर बारियाँ</value>
+  </data>
+  <data name="Column_Darts" xml:space="preserve">
+    <value>डार्ट</value>
+  </data>
+  <data name="Column_Errors" xml:space="preserve">
+    <value>गलतियाँ</value>
+  </data>
+  <data name="Column_FirstTry" xml:space="preserve">
+    <value>पहली बार में सही</value>
+  </data>
+  <data name="Column_FrequentMiss" xml:space="preserve">
+    <value>सबसे आम चूक</value>
+  </data>
+  <data name="Column_HitRate" xml:space="preserve">
+    <value>दर</value>
+  </data>
+  <data name="Column_Hits" xml:space="preserve">
+    <value>निशाने</value>
+  </data>
+  <data name="Column_MedianTime" xml:space="preserve">
+    <value>समय (माध्यिका)</value>
+  </data>
+  <data name="Column_Range" xml:space="preserve">
+    <value>सीमा</value>
+  </data>
+  <data name="Column_StartScore" xml:space="preserve">
+    <value>शुरुआती स्कोर</value>
+  </data>
+  <data name="Column_Target" xml:space="preserve">
+    <value>लक्ष्य</value>
+  </data>
+  <data name="Column_Task" xml:space="preserve">
+    <value>प्रश्न</value>
+  </data>
+  <data name="Column_Tasks" xml:space="preserve">
+    <value>प्रश्न</value>
+  </data>
+  <data name="Description_board_checkout" xml:space="preserve">
+    <value>चुनी गई सीमा से यादृच्छिक शेष स्कोर चेकआउट करें।</value>
+  </data>
+  <data name="Description_board_doubles" xml:space="preserve">
+    <value>डबल D1 से D20 पर क्रम से निशाना लगाएँ।</value>
+  </data>
+  <data name="Description_board_scoring" xml:space="preserve">
+    <value>एक लक्ष्य पर तय संख्या में बारियाँ फेंकें और अंक जुटाएँ।</value>
+  </data>
+  <data name="Description_board_singles" xml:space="preserve">
+    <value>1 से 20 तक के अंकों पर क्रम से निशाना लगाएँ।</value>
+  </data>
+  <data name="Device_LastSync" xml:space="preserve">
+    <value>{0}, पिछला सिंक {1:g}</value>
+  </data>
+  <data name="Device_NeverSynced" xml:space="preserve">
+    <value>{0}, अभी तक सिंक नहीं हुआ</value>
+  </data>
+  <data name="Device_RemoveAction" xml:space="preserve">
+    <value>हटाएँ</value>
+  </data>
+  <data name="Device_RemoveConfirm" xml:space="preserve">
+    <value>“{0}” की पहुँच हटाएँ? पहले से भेजा गया डेटा दोनों डिवाइस पर बना रहेगा।</value>
+  </data>
+  <data name="Edit_Copy" xml:space="preserve">
+    <value>कॉपी करें</value>
+  </data>
+  <data name="Edit_Cut" xml:space="preserve">
+    <value>काटें</value>
+  </data>
+  <data name="Edit_Paste" xml:space="preserve">
+    <value>चिपकाएँ</value>
+  </data>
+  <data name="Error_ClientOutdated" xml:space="preserve">
+    <value>कृपया इस डिवाइस पर Darts-Master अपडेट करें। संस्करण (यह डिवाइस / होस्ट): {0}</value>
+  </data>
+  <data name="Error_ClockSkew" xml:space="preserve">
+    <value>दोनों डिवाइस की घड़ियों में {0} का अंतर है। सिंक करते समय कोई पुराना बदलाव हावी हो सकता है।</value>
+  </data>
+  <data name="Error_Conflict" xml:space="preserve">
+    <value>इस बीच डेटा बदल गया है। कृपया फिर से प्रयास करें।</value>
+  </data>
+  <data name="Error_DatabaseInUse" xml:space="preserve">
+    <value>डेटाबेस का उपयोग Darts-Master का दूसरा इंस्टेंस पहले से कर रहा है:
+{0}</value>
+  </data>
+  <data name="Error_DatabaseTooNew" xml:space="preserve">
+    <value>डेटाबेस एक नए संस्करण का है। कृपया Darts-Master अपडेट करें।
+{0}</value>
+  </data>
+  <data name="Error_DeviceUnknown" xml:space="preserve">
+    <value>होस्ट अब इस डिवाइस को नहीं पहचानता। जोड़ हटाएँ और फिर से जोड़ें।</value>
+  </data>
+  <data name="Error_HostIdentityChanged" xml:space="preserve">
+    <value>होस्ट जोड़ते समय की कुंजी से अलग कुंजी इस्तेमाल कर रहा है। सुरक्षा के लिए कुछ भी नहीं भेजा गया। यदि उसे दोबारा इंस्टॉल किया गया है, तो जोड़ हटाएँ और फिर से जोड़ें।</value>
+  </data>
+  <data name="Error_HostOutdated" xml:space="preserve">
+    <value>कृपया होस्ट पर Darts-Master अपडेट करें। संस्करण (यह डिवाइस / होस्ट): {0}</value>
+  </data>
+  <data name="Error_HostUnreachable" xml:space="preserve">
+    <value>होस्ट तक नहीं पहुँचा जा सका। क्या वह चालू है और उसी नेटवर्क में है?</value>
+  </data>
+  <data name="Error_NotADartsMasterHost" xml:space="preserve">
+    <value>इस पते पर कोई Darts-Master होस्ट नहीं है।</value>
+  </data>
+  <data name="Error_NotADatabase" xml:space="preserve">
+    <value>यह फ़ाइल Darts-Master का डेटाबेस नहीं है:
+{0}</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>रिकॉर्ड नहीं मिला।</value>
+  </data>
+  <data name="Error_PairingCodeInvalid" xml:space="preserve">
+    <value>यह जोड़ने का कोड इस होस्ट का नहीं है। कृपया पता और कोड जाँचें।</value>
+  </data>
+  <data name="Error_PairingRejected" xml:space="preserve">
+    <value>जोड़ने का कोड गलत है, समाप्त हो चुका है या पहले ही इस्तेमाल हो चुका है। कृपया होस्ट पर नया कोड दिखाएँ।</value>
+  </data>
+  <data name="Error_PortInUse" xml:space="preserve">
+    <value>पोर्ट {0} पहले से उपयोग में है। कृपया दूसरा चुनें।</value>
+  </data>
+  <data name="Filter_Opponents" xml:space="preserve">
+    <value>प्रतिद्वंद्वी</value>
+  </data>
+  <data name="Filter_Period" xml:space="preserve">
+    <value>अवधि</value>
+  </data>
+  <data name="Goal_BestOf" xml:space="preserve">
+    <value>बेस्ट ऑफ़</value>
+  </data>
+  <data name="Goal_FirstTo" xml:space="preserve">
+    <value>पहले जीतें</value>
+  </data>
+  <data name="History_Aborted" xml:space="preserve">
+    <value>छोड़ा गया</value>
+  </data>
+  <data name="History_Against" xml:space="preserve">
+    <value> बनाम {0}</value>
+  </data>
+  <data name="History_Details" xml:space="preserve">
+    <value>मेरे डार्ट</value>
+  </data>
+  <data name="History_Guest" xml:space="preserve">
+    <value>मेहमान</value>
+  </data>
+  <data name="History_Lost" xml:space="preserve">
+    <value>हार</value>
+  </data>
+  <data name="History_Won" xml:space="preserve">
+    <value>जीत</value>
+  </data>
+  <data name="Host_Add" xml:space="preserve">
+    <value>डिवाइस जोड़ें</value>
+  </data>
+  <data name="Host_Hint" xml:space="preserve">
+    <value>आपके घरेलू नेटवर्क के अन्य डिवाइस एन्क्रिप्टेड कनेक्शन से इस डिवाइस के साथ डेटा सिंक कर सकते हैं। पहली बार चालू करने पर फ़ायरवॉल अनुमति माँग सकता है।</value>
+  </data>
+  <data name="Host_Offer" xml:space="preserve">
+    <value>पता: {0}
+पोर्ट: {1}
+{2:t} तक मान्य, केवल एक बार उपयोग योग्य</value>
+  </data>
+  <data name="Host_Or" xml:space="preserve">
+    <value> या </value>
+  </data>
+  <data name="Host_Start" xml:space="preserve">
+    <value>चालू करें</value>
+  </data>
+  <data name="Host_Stop" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="Host_Title" xml:space="preserve">
+    <value>अन्य डिवाइस के लिए होस्ट</value>
+  </data>
+  <data name="In_Double" xml:space="preserve">
+    <value>डबल इन</value>
+  </data>
+  <data name="In_Straight" xml:space="preserve">
+    <value>स्ट्रेट इन</value>
+  </data>
+  <data name="Main_Back" xml:space="preserve">
+    <value>‹ वापस</value>
+  </data>
+  <data name="Main_Cancel" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="Main_Language" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Main_Ok" xml:space="preserve">
+    <value>ठीक है</value>
+  </data>
+  <data name="MatchSetup_AddGuest" xml:space="preserve">
+    <value>मेहमान जोड़ें</value>
+  </data>
+  <data name="MatchSetup_AddProfile" xml:space="preserve">
+    <value>प्रोफ़ाइल जोड़ें</value>
+  </data>
+  <data name="MatchSetup_ChooseProfile" xml:space="preserve">
+    <value>प्रोफ़ाइल चुनें</value>
+  </data>
+  <data name="MatchSetup_Format" xml:space="preserve">
+    <value>प्रारूप</value>
+  </data>
+  <data name="MatchSetup_Go" xml:space="preserve">
+    <value>मैच शुरू करें</value>
+  </data>
+  <data name="MatchSetup_GuestName" xml:space="preserve">
+    <value>मेहमान का नाम (वैकल्पिक)</value>
+  </data>
+  <data name="MatchSetup_In" xml:space="preserve">
+    <value>शुरुआत</value>
+  </data>
+  <data name="MatchSetup_Legs" xml:space="preserve">
+    <value>हर सेट में लेग</value>
+  </data>
+  <data name="MatchSetup_Players" xml:space="preserve">
+    <value>खिलाड़ी</value>
+  </data>
+  <data name="MatchSetup_PlayersHint" xml:space="preserve">
+    <value>पहला खिलाड़ी शुरू करता है। आप अकेले भी खेल सकते हैं।</value>
+  </data>
+  <data name="MatchSetup_Preset" xml:space="preserve">
+    <value>PDC विश्व चैंपियनशिप प्रीसेट</value>
+  </data>
+  <data name="MatchSetup_PresetNone" xml:space="preserve">
+    <value>अपनी सेटिंग</value>
+  </data>
+  <data name="MatchSetup_Sets" xml:space="preserve">
+    <value>सेट</value>
+  </data>
+  <data name="MatchSetup_Start" xml:space="preserve">
+    <value>शुरुआती स्कोर</value>
+  </data>
+  <data name="MatchSetup_Title" xml:space="preserve">
+    <value>मैच की तैयारी</value>
+  </data>
+  <data name="MatchSetup_TwoClear" xml:space="preserve">
+    <value>निर्णायक सेट में दो लेग की बढ़त ज़रूरी, 5–5 पर एक आख़िरी लेग फ़ैसला करता है</value>
+  </data>
+  <data name="Match_AbortAction" xml:space="preserve">
+    <value>मैच छोड़ें</value>
+  </data>
+  <data name="Match_AbortConfirm" xml:space="preserve">
+    <value>मैच छोड़ें? अब तक फेंके गए डार्ट आपके आँकड़ों में गिने जाते रहेंगे, लेकिन मैच फिर से जारी नहीं किया जा सकेगा।</value>
+  </data>
+  <data name="Match_Average" xml:space="preserve">
+    <value>औसत {0}</value>
+  </data>
+  <data name="Match_Bust" xml:space="preserve">
+    <value>बस्ट</value>
+  </data>
+  <data name="Match_Checkout" xml:space="preserve">
+    <value>डबल {0}</value>
+  </data>
+  <data name="Match_Complete" xml:space="preserve">
+    <value>मैच समाप्त करें</value>
+  </data>
+  <data name="Match_CompleteHint" xml:space="preserve">
+    <value>गलत दर्ज हुआ? “वापस लें” आख़िरी डार्ट हटा देता है।</value>
+  </data>
+  <data name="Match_Done" xml:space="preserve">
+    <value>हो गया!</value>
+  </data>
+  <data name="Match_Hint" xml:space="preserve">
+    <value>चेकआउट</value>
+  </data>
+  <data name="Match_History" xml:space="preserve">
+    <value>इस लेग की बारियाँ</value>
+  </data>
+  <data name="Match_Last" xml:space="preserve">
+    <value>पिछली बारी {0}   डार्ट {1}</value>
+  </data>
+  <data name="Match_Legs" xml:space="preserve">
+    <value>लेग {0}</value>
+  </data>
+  <data name="Match_PauseHint" xml:space="preserve">
+    <value>ऊपर “वापस” दबाने से मैच केवल रुकता है। आप उसे बाद में जारी रख सकते हैं।</value>
+  </data>
+  <data name="Match_PositionLeg" xml:space="preserve">
+    <value>लेग {0}</value>
+  </data>
+  <data name="Match_PositionSet" xml:space="preserve">
+    <value>सेट {0}, लेग {1}</value>
+  </data>
+  <data name="Match_SetsLegs" xml:space="preserve">
+    <value>सेट {0}   लेग {1}</value>
+  </data>
+  <data name="Match_Starter" xml:space="preserve">
+    <value>लेग इन्होंने शुरू किया</value>
+  </data>
+  <data name="Match_Winner" xml:space="preserve">
+    <value>{0} की जीत!</value>
+  </data>
+  <data name="MentalSetup_Title" xml:space="preserve">
+    <value>डार्टबोर्ड के बिना अभ्यास</value>
+  </data>
+  <data name="Mental_Again" xml:space="preserve">
+    <value>फिर से</value>
+  </data>
+  <data name="Mental_Ask" xml:space="preserve">
+    <value>क्या पूछा जाए</value>
+  </data>
+  <data name="Mental_Done" xml:space="preserve">
+    <value>दौर समाप्त</value>
+  </data>
+  <data name="Mental_Max" xml:space="preserve">
+    <value>सबसे बड़ा शेष स्कोर</value>
+  </data>
+  <data name="Mental_MaxDarts" xml:space="preserve">
+    <value>उपलब्ध डार्ट</value>
+  </data>
+  <data name="Mental_Min" xml:space="preserve">
+    <value>सबसे छोटा शेष स्कोर</value>
+  </data>
+  <data name="Mental_Minutes" xml:space="preserve">
+    <value>समय सीमा मिनटों में (0 = कोई नहीं)</value>
+  </data>
+  <data name="Mental_Pause" xml:space="preserve">
+    <value>रोकें</value>
+  </data>
+  <data name="Mental_Paused" xml:space="preserve">
+    <value>रुका हुआ है। समय नहीं चल रहा।</value>
+  </data>
+  <data name="Mental_Progress" xml:space="preserve">
+    <value>प्रश्न {0} / {1}</value>
+  </data>
+  <data name="Mental_ProgressOpen" xml:space="preserve">
+    <value>प्रश्न {0}</value>
+  </data>
+  <data name="Mental_Right" xml:space="preserve">
+    <value>सही!</value>
+  </data>
+  <data name="Mental_Score" xml:space="preserve">
+    <value>शेष स्कोर</value>
+  </data>
+  <data name="Mental_Skip" xml:space="preserve">
+    <value>छोड़ें</value>
+  </data>
+  <data name="Mental_Skipped" xml:space="preserve">
+    <value>छोड़ा गया।</value>
+  </data>
+  <data name="Mental_SolutionCheckout" xml:space="preserve">
+    <value>{0} के लिए सुझाव: {1}</value>
+  </data>
+  <data name="Mental_SolutionRemaining" xml:space="preserve">
+    <value>जोड़ {0}, शेष स्कोर {1}</value>
+  </data>
+  <data name="Mental_Submit" xml:space="preserve">
+    <value>जाँचें (Enter)</value>
+  </data>
+  <data name="Mental_Summary" xml:space="preserve">
+    <value>{1} में से {0} प्रश्न हल हुए
+पहली बार में सही: {2}
+गलतियाँ: {3}
+हर प्रश्न का समय: {4}</value>
+  </data>
+  <data name="Mental_Tasks" xml:space="preserve">
+    <value>प्रश्न (0 = असीमित)</value>
+  </data>
+  <data name="Mental_Wrong" xml:space="preserve">
+    <value>यह सही नहीं है, फिर से कोशिश करें।</value>
+  </data>
+  <data name="Menu_Board" xml:space="preserve">
+    <value>डार्टबोर्ड के साथ अभ्यास</value>
+  </data>
+  <data name="Menu_BoardHint" xml:space="preserve">
+    <value>सिंगल, डबल, स्कोरिंग, चेकआउट</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>बाहर निकलें</value>
+  </data>
+  <data name="Menu_Mental" xml:space="preserve">
+    <value>डार्टबोर्ड के बिना अभ्यास</value>
+  </data>
+  <data name="Menu_MentalHint" xml:space="preserve">
+    <value>गणना और चेकआउट के रास्ते</value>
+  </data>
+  <data name="Menu_Play" xml:space="preserve">
+    <value>खेलें</value>
+  </data>
+  <data name="Menu_PlayHint" xml:space="preserve">
+    <value>X01 दूसरों के साथ या अकेले</value>
+  </data>
+  <data name="Menu_PlayResume" xml:space="preserve">
+    <value>चल रहा मैच जारी रखें</value>
+  </data>
+  <data name="Menu_Profiles" xml:space="preserve">
+    <value>प्रोफ़ाइल बदलें</value>
+  </data>
+  <data name="Menu_ProfilesHint" xml:space="preserve">
+    <value>चुनें, बनाएँ, संपादित करें</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="Menu_SettingsHint" xml:space="preserve">
+    <value>ऐप, डेटाबेस और सिंक</value>
+  </data>
+  <data name="Menu_Statistics" xml:space="preserve">
+    <value>आँकड़े</value>
+  </data>
+  <data name="Menu_StatisticsHint" xml:space="preserve">
+    <value>मापदंड, इतिहास और प्रगति</value>
+  </data>
+  <data name="Menu_Title" xml:space="preserve">
+    <value>मुख्य मेनू</value>
+  </data>
+  <data name="Metric_Average" xml:space="preserve">
+    <value>3-डार्ट औसत</value>
+  </data>
+  <data name="Metric_AverageRunDarts" xml:space="preserve">
+    <value>हर दौर में डार्ट</value>
+  </data>
+  <data name="Metric_BestRunDarts" xml:space="preserve">
+    <value>सर्वश्रेष्ठ दौर (डार्ट)</value>
+  </data>
+  <data name="Metric_BestScoringVisit" xml:space="preserve">
+    <value>सर्वश्रेष्ठ स्कोरिंग बारी</value>
+  </data>
+  <data name="Metric_BoardHitRate" xml:space="preserve">
+    <value>बोर्ड पर सफलता दर</value>
+  </data>
+  <data name="Metric_CheckoutAttempts" xml:space="preserve">
+    <value>चेकआउट प्रयास</value>
+  </data>
+  <data name="Metric_CheckoutFirstTry" xml:space="preserve">
+    <value>चेकआउट: पहली बार में सही</value>
+  </data>
+  <data name="Metric_CheckoutMedian" xml:space="preserve">
+    <value>चेकआउट: समय (माध्यिका)</value>
+  </data>
+  <data name="Metric_CheckoutRate" xml:space="preserve">
+    <value>डबल सफलता दर</value>
+  </data>
+  <data name="Metric_CheckoutSuccess" xml:space="preserve">
+    <value>सफल चेकआउट</value>
+  </data>
+  <data name="Metric_Count100" xml:space="preserve">
+    <value>100+</value>
+  </data>
+  <data name="Metric_Count140" xml:space="preserve">
+    <value>140+</value>
+  </data>
+  <data name="Metric_Count180" xml:space="preserve">
+    <value>180</value>
+  </data>
+  <data name="Metric_Count60" xml:space="preserve">
+    <value>60+</value>
+  </data>
+  <data name="Metric_Darts" xml:space="preserve">
+    <value>फेंके गए डार्ट</value>
+  </data>
+  <data name="Metric_ErrorsPerTask" xml:space="preserve">
+    <value>हर प्रश्न पर गलतियाँ</value>
+  </data>
+  <data name="Metric_FirstNine" xml:space="preserve">
+    <value>पहले 9 डार्ट का औसत</value>
+  </data>
+  <data name="Metric_FirstTry" xml:space="preserve">
+    <value>पहली बार में सही</value>
+  </data>
+  <data name="Metric_HighFinish" xml:space="preserve">
+    <value>सबसे ऊँचा चेकआउट</value>
+  </data>
+  <data name="Metric_HighestVisit" xml:space="preserve">
+    <value>सबसे ऊँची बारी</value>
+  </data>
+  <data name="Metric_Legs" xml:space="preserve">
+    <value>लेग</value>
+  </data>
+  <data name="Metric_LegsWon" xml:space="preserve">
+    <value>जीते गए लेग</value>
+  </data>
+  <data name="Metric_Matches" xml:space="preserve">
+    <value>मैच</value>
+  </data>
+  <data name="Metric_MeanTime" xml:space="preserve">
+    <value>हर प्रश्न का समय (औसत)</value>
+  </data>
+  <data name="Metric_MedianTime" xml:space="preserve">
+    <value>हर प्रश्न का समय (माध्यिका)</value>
+  </data>
+  <data name="Metric_RemainingFirstTry" xml:space="preserve">
+    <value>गणना: पहली बार में सही</value>
+  </data>
+  <data name="Metric_RemainingMedian" xml:space="preserve">
+    <value>गणना: समय (माध्यिका)</value>
+  </data>
+  <data name="Metric_Runs" xml:space="preserve">
+    <value>दौर</value>
+  </data>
+  <data name="Metric_ScoringAverage" xml:space="preserve">
+    <value>स्कोरिंग औसत</value>
+  </data>
+  <data name="Metric_Sessions" xml:space="preserve">
+    <value>सत्र</value>
+  </data>
+  <data name="Metric_SessionsPerDay" xml:space="preserve">
+    <value>प्रतिदिन सत्र</value>
+  </data>
+  <data name="Metric_Solved" xml:space="preserve">
+    <value>हल किए गए</value>
+  </data>
+  <data name="Metric_Tasks" xml:space="preserve">
+    <value>प्रश्न</value>
+  </data>
+  <data name="Metric_Tripleless" xml:space="preserve">
+    <value>बिना ट्रिपल की बारियाँ</value>
+  </data>
+  <data name="Metric_Unchanged" xml:space="preserve">
+    <value>कोई बदलाव नहीं</value>
+  </data>
+  <data name="Metric_WinRate" xml:space="preserve">
+    <value>जीत की दर</value>
+  </data>
+  <data name="Mode_board_checkout" xml:space="preserve">
+    <value>चेकआउट अभ्यास</value>
+  </data>
+  <data name="Mode_board_doubles" xml:space="preserve">
+    <value>क्रम से डबल</value>
+  </data>
+  <data name="Mode_board_scoring" xml:space="preserve">
+    <value>स्कोरिंग</value>
+  </data>
+  <data name="Mode_board_singles" xml:space="preserve">
+    <value>क्रम से सिंगल</value>
+  </data>
+  <data name="Mode_mental_checkout" xml:space="preserve">
+    <value>चेकआउट खोजें</value>
+  </data>
+  <data name="Mode_mental_remaining" xml:space="preserve">
+    <value>शेष स्कोर निकालें</value>
+  </data>
+  <data name="Mode_play_x01" xml:space="preserve">
+    <value>X01</value>
+  </data>
+  <data name="Opponents_All" xml:space="preserve">
+    <value>सभी मैच</value>
+  </data>
+  <data name="Opponents_Solo" xml:space="preserve">
+    <value>अकेले</value>
+  </data>
+  <data name="Opponents_Versus" xml:space="preserve">
+    <value>दूसरों के साथ</value>
+  </data>
+  <data name="Out_Double" xml:space="preserve">
+    <value>डबल आउट</value>
+  </data>
+  <data name="Out_Master" xml:space="preserve">
+    <value>मास्टर आउट (डबल या ट्रिपल)</value>
+  </data>
+  <data name="Out_Single" xml:space="preserve">
+    <value>सिंगल आउट</value>
+  </data>
+  <data name="Pad_Double" xml:space="preserve">
+    <value>डबल</value>
+  </data>
+  <data name="Pad_Keys" xml:space="preserve">
+    <value>कीबोर्ड: D या T, फिर अंक और Enter। B = बुल, 0 = चूक, Backspace = वापस लें।</value>
+  </data>
+  <data name="Pad_Miss" xml:space="preserve">
+    <value>चूक</value>
+  </data>
+  <data name="Pad_Triple" xml:space="preserve">
+    <value>ट्रिपल</value>
+  </data>
+  <data name="Pad_Undo" xml:space="preserve">
+    <value>वापस लें</value>
+  </data>
+  <data name="Period_All" xml:space="preserve">
+    <value>पूरी अवधि</value>
+  </data>
+  <data name="Period_Month" xml:space="preserve">
+    <value>पिछले 30 दिन</value>
+  </data>
+  <data name="Period_Quarter" xml:space="preserve">
+    <value>पिछले 90 दिन</value>
+  </data>
+  <data name="Period_Week" xml:space="preserve">
+    <value>पिछले 7 दिन</value>
+  </data>
+  <data name="Period_Year" xml:space="preserve">
+    <value>पिछले 365 दिन</value>
+  </data>
+  <data name="Pick_Title" xml:space="preserve">
+    <value>डेटाबेस फ़ाइल चुनें</value>
+  </data>
+  <data name="Pick_Type" xml:space="preserve">
+    <value>Darts-Master डेटाबेस</value>
+  </data>
+  <data name="Player_Guest" xml:space="preserve">
+    <value>मेहमान, सहेजा नहीं जाता</value>
+  </data>
+  <data name="Player_GuestName" xml:space="preserve">
+    <value>मेहमान {0}</value>
+  </data>
+  <data name="Player_Profile" xml:space="preserve">
+    <value>प्रोफ़ाइल</value>
+  </data>
+  <data name="Player_Remove" xml:space="preserve">
+    <value>हटाएँ</value>
+  </data>
+  <data name="Player_Up" xml:space="preserve">
+    <value>ऊपर ले जाएँ</value>
+  </data>
+  <data name="Preset_Final" xml:space="preserve">
+    <value>फ़ाइनल</value>
+  </data>
+  <data name="Preset_Label" xml:space="preserve">
+    <value>{0} (पहले {1} सेट जीतें)</value>
+  </data>
+  <data name="Preset_Quarter" xml:space="preserve">
+    <value>क्वार्टर फ़ाइनल</value>
+  </data>
+  <data name="Preset_Round" xml:space="preserve">
+    <value>राउंड {0}</value>
+  </data>
+  <data name="Preset_Semi" xml:space="preserve">
+    <value>सेमी फ़ाइनल</value>
+  </data>
+  <data name="Profile_Created" xml:space="preserve">
+    <value>{0:g} को बनाया गया</value>
+  </data>
+  <data name="Profile_Delete" xml:space="preserve">
+    <value>मिटाएँ</value>
+  </data>
+  <data name="Profile_Deleted" xml:space="preserve">
+    <value>मिटाया गया</value>
+  </data>
+  <data name="Profile_Edit" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
+  <data name="Profile_Merge" xml:space="preserve">
+    <value>मिलाएँ</value>
+  </data>
+  <data name="Profile_MergeAction" xml:space="preserve">
+    <value>मिलाएँ</value>
+  </data>
+  <data name="Profile_MergeConfirm" xml:space="preserve">
+    <value>क्या अब से “{0}” का सारा डेटा “{1}” में गिना जाए? बाद में इन्हें फिर से अलग किया जा सकता है।</value>
+  </data>
+  <data name="Profile_MergeWith" xml:space="preserve">
+    <value>डेटा किसी दूसरी प्रोफ़ाइल को दें…</value>
+  </data>
+  <data name="Profile_Merged" xml:space="preserve">
+    <value>मिलाया गया</value>
+  </data>
+  <data name="Profile_Open" xml:space="preserve">
+    <value>खोलें</value>
+  </data>
+  <data name="Profile_PurgeAction" xml:space="preserve">
+    <value>हमेशा के लिए मिटाएँ</value>
+  </data>
+  <data name="Profile_PurgeConfirm" xml:space="preserve">
+    <value>“{0}” और इस प्रोफ़ाइल के सभी मैच, अभ्यास और आँकड़े हमेशा के लिए मिटाएँ? अगले सिंक में ये अन्य डिवाइस से भी हट जाएँगे। इसे वापस नहीं लिया जा सकता।</value>
+  </data>
+  <data name="Profile_Rename" xml:space="preserve">
+    <value>नाम बदलें</value>
+  </data>
+  <data name="Profile_Restore" xml:space="preserve">
+    <value>बहाल करें</value>
+  </data>
+  <data name="Profiles_Create" xml:space="preserve">
+    <value>बनाएँ</value>
+  </data>
+  <data name="Profiles_Inactive" xml:space="preserve">
+    <value>मिटाई और मिलाई गई प्रोफ़ाइलें</value>
+  </data>
+  <data name="Profiles_MergeHint" xml:space="preserve">
+    <value>डिवाइस जुड़ गए हैं। क्या दो प्रोफ़ाइलें एक ही व्यक्ति की हैं? तो “संपादित करें” खोलें और उन्हें मिलाएँ।</value>
+  </data>
+  <data name="Profiles_Name" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="Profiles_New" xml:space="preserve">
+    <value>नई प्रोफ़ाइल</value>
+  </data>
+  <data name="Profiles_Title" xml:space="preserve">
+    <value>प्रोफ़ाइल चुनें</value>
+  </data>
+  <data name="Rule_AlreadyFinished" xml:space="preserve">
+    <value>मैच या अभ्यास पहले ही समाप्त हो चुका है।</value>
+  </data>
+  <data name="Rule_BestOfEven" xml:space="preserve">
+    <value>“बेस्ट ऑफ़” के लिए विषम संख्या चाहिए।</value>
+  </data>
+  <data name="Rule_DuplicatePlayer" xml:space="preserve">
+    <value>एक प्रोफ़ाइल केवल एक बार भाग ले सकती है।</value>
+  </data>
+  <data name="Rule_FinalSetInvalid" xml:space="preserve">
+    <value>निर्णायक सेट का नियम मान्य नहीं है।</value>
+  </data>
+  <data name="Rule_GoalRange" xml:space="preserve">
+    <value>सेट और लेग 1 से 99 के बीच होने चाहिए।</value>
+  </data>
+  <data name="Rule_MergeWithSelf" xml:space="preserve">
+    <value>किसी प्रोफ़ाइल को उसी के साथ नहीं मिलाया जा सकता।</value>
+  </data>
+  <data name="Rule_NameLength" xml:space="preserve">
+    <value>नाम 1 से 50 अक्षरों का होना चाहिए।</value>
+  </data>
+  <data name="Rule_NoCheckoutInRange" xml:space="preserve">
+    <value>इस सीमा में कोई भी स्कोर चेकआउट नहीं किया जा सकता।</value>
+  </data>
+  <data name="Rule_NoTaskLimit" xml:space="preserve">
+    <value>कृपया प्रश्नों की संख्या या समय सीमा दें।</value>
+  </data>
+  <data name="Rule_PlayerCount" xml:space="preserve">
+    <value>1 से 8 खिलाड़ी भाग ले सकते हैं।</value>
+  </data>
+  <data name="Rule_RangeInvalid" xml:space="preserve">
+    <value>स्कोर की सीमा मान्य नहीं है।</value>
+  </data>
+  <data name="Rule_StartScoreRange" xml:space="preserve">
+    <value>शुरुआती स्कोर 2 से 10001 के बीच होना चाहिए।</value>
+  </data>
+  <data name="Rule_TargetInvalid" xml:space="preserve">
+    <value>लक्ष्य या बारियों की संख्या मान्य नहीं है।</value>
+  </data>
+  <data name="Rule_UnknownMode" xml:space="preserve">
+    <value>ऐप का यह संस्करण इस अभ्यास को नहीं जानता।</value>
+  </data>
+  <data name="Score_All" xml:space="preserve">
+    <value>सभी शुरुआती स्कोर</value>
+  </data>
+  <data name="Settings_App" xml:space="preserve">
+    <value>ऐप</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>बैकअप बनाएँ</value>
+  </data>
+  <data name="Settings_BackupDone" xml:space="preserve">
+    <value>बैकअप बनाया गया: {0}</value>
+  </data>
+  <data name="Settings_Database" xml:space="preserve">
+    <value>डेटाबेस</value>
+  </data>
+  <data name="Settings_Device" xml:space="preserve">
+    <value>इस डिवाइस का नाम (अगली बार शुरू होने पर लागू)</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>दूसरी फ़ाइल से डेटा लाएँ…</value>
+  </data>
+  <data name="Settings_ImportHint" xml:space="preserve">
+    <value>आयात से छूटा हुआ डेटा जुड़ जाता है। मौजूदा डेटा बना रहता है और दूसरी फ़ाइल नहीं बदलती।</value>
+  </data>
+  <data name="Settings_Imported" xml:space="preserve">
+    <value>लाए गए रिकॉर्ड: {0}</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>सहेजें</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>सहेजा गया।</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>दिखावट</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>सेटिंग</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Darts-Master {0}</value>
+  </data>
+  <data name="Setup_Exercise" xml:space="preserve">
+    <value>अभ्यास</value>
+  </data>
+  <data name="Setup_Out" xml:space="preserve">
+    <value>चेकआउट नियम</value>
+  </data>
+  <data name="Setup_Start" xml:space="preserve">
+    <value>शुरू करें</value>
+  </data>
+  <data name="Statistics_Empty" xml:space="preserve">
+    <value>इस चयन के लिए अभी कोई डेटा नहीं है।</value>
+  </data>
+  <data name="Statistics_Title" xml:space="preserve">
+    <value>आँकड़े</value>
+  </data>
+  <data name="Sync_Address" xml:space="preserve">
+    <value>पता</value>
+  </data>
+  <data name="Sync_Anyway" xml:space="preserve">
+    <value>फिर भी सिंक करें</value>
+  </data>
+  <data name="Sync_Code" xml:space="preserve">
+    <value>जोड़ने का कोड</value>
+  </data>
+  <data name="Sync_Hint" xml:space="preserve">
+    <value>होस्ट वह डिवाइस है जिस पर “अन्य डिवाइस के लिए होस्ट” चालू है। वहाँ “डिवाइस जोड़ें” पता और कोड दिखाता है।</value>
+  </data>
+  <data name="Sync_Last" xml:space="preserve">
+    <value>{0} ({1}) से जुड़ा है, पिछला सिंक {2:g}</value>
+  </data>
+  <data name="Sync_Never" xml:space="preserve">
+    <value>{0} ({1}) से जुड़ा है, अभी तक सिंक नहीं हुआ</value>
+  </data>
+  <data name="Sync_Now" xml:space="preserve">
+    <value>अभी सिंक करें</value>
+  </data>
+  <data name="Sync_Pair" xml:space="preserve">
+    <value>जोड़ें</value>
+  </data>
+  <data name="Sync_Port" xml:space="preserve">
+    <value>पोर्ट</value>
+  </data>
+  <data name="Sync_Result" xml:space="preserve">
+    <value>सिंक पूरा हुआ: {0} मिले, {1} भेजे गए।</value>
+  </data>
+  <data name="Sync_Running" xml:space="preserve">
+    <value>सिंक हो रहा है…</value>
+  </data>
+  <data name="Sync_Title" xml:space="preserve">
+    <value>होस्ट के साथ सिंक करें</value>
+  </data>
+  <data name="Sync_UnpairAction" xml:space="preserve">
+    <value>जोड़ हटाएँ</value>
+  </data>
+  <data name="Sync_UnpairConfirm" xml:space="preserve">
+    <value>जोड़ हटाएँ? इस डिवाइस का डेटा बना रहेगा।</value>
+  </data>
+  <data name="Tab_Board" xml:space="preserve">
+    <value>डार्टबोर्ड के साथ</value>
+  </data>
+  <data name="Tab_History" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="Tab_Mental" xml:space="preserve">
+    <value>डार्टबोर्ड के बिना</value>
+  </data>
+  <data name="Tab_Overview" xml:space="preserve">
+    <value>सारांश</value>
+  </data>
+  <data name="Tab_Play" xml:space="preserve">
+    <value>मैच</value>
+  </data>
+  <data name="Table_BestLegs" xml:space="preserve">
+    <value>सर्वश्रेष्ठ लेग</value>
+  </data>
+  <data name="Table_Hardest" xml:space="preserve">
+    <value>सबसे ज़्यादा गलत</value>
+  </data>
+  <data name="Table_Ranges" xml:space="preserve">
+    <value>स्कोर की सीमा के अनुसार</value>
+  </data>
+  <data name="Table_Targets" xml:space="preserve">
+    <value>हर लक्ष्य पर निशाने</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>गहरा</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>हल्का</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>सिस्टम के अनुसार</value>
+  </data>
+</root>

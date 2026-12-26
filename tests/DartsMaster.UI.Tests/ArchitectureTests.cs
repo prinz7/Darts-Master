@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Globalization;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using DartsMaster.Application;
@@ -31,6 +33,28 @@ public sealed class ArchitectureTests
             .Concat(StatisticsKeys());
         var missing = keys.Where(k => Strings.ResourceManager.GetString(k) is null).ToList();
         Assert.True(missing.Count == 0, string.Join(", ", missing));
+    }
+
+    /// <summary>A missing text would silently appear in English, a wrong placeholder would crash the page.</summary>
+    [Fact]
+    public void Every_language_is_complete_and_uses_the_same_placeholders()
+    {
+        Assert.Equal(["ar", "de", "en", "es", "fr", "hi", "it", "ja", "pt", "zh"], Language.All.Select(l => l.Code).Order());
+        var english = Entries("en");
+        Assert.NotEmpty(english);
+        foreach (var language in Language.All)
+        {
+            var texts = Entries(language.Code);
+            Assert.Equal(english.Keys.Order(), texts.Keys.Order());
+            var different = english.Keys.Where(k => !Placeholders(english[k]).SequenceEqual(Placeholders(texts[k])));
+            Assert.True(!different.Any(), $"{language.Code}: {string.Join(", ", different)}");
+        }
+
+        static Dictionary<string, string> Entries(string code) =>
+            Strings.ResourceManager.GetResourceSet(CultureInfo.GetCultureInfo(code == "en" ? "" : code), true, false)!
+                .Cast<DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
+
+        static IEnumerable<string> Placeholders(string text) => Regex.Matches(text, @"\{\d[^}]*\}").Select(m => m.Value).Distinct().Order();
     }
 
     /// <summary>Reads the keys from the source code so that new metrics do not end up without a text.</summary>

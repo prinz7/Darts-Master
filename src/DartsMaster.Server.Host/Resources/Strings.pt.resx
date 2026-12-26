@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>A base de dados já está a ser usada: {0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>A base de dados é de uma versão mais recente: {0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Servidor do Darts-Master: contém a base de dados comum dos dispositivos emparelhados.
+
+  --data-dir &lt;pasta&gt;  pasta da base de dados e da chave
+  --port &lt;número&gt;     porta, 47180 por predefinição
+  --name &lt;nome&gt;       nome mostrado aos outros dispositivos
+  --pair              mostrar um código de emparelhamento logo no arranque
+  --help              esta ajuda
+
+Em funcionamento: “pair” mostra um novo código, “devices” os dispositivos
+emparelhados, “remove &lt;número&gt;” retira o acesso a um deles, “quit” termina.</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>Argumento inválido: {0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>Não há dispositivos emparelhados.</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>Não é uma base de dados do Darts-Master: {0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>Código de emparelhamento: {0}
+Endereço: {1}, porta {2}
+Válido até às {3:HH:mm}, utilizável uma única vez.</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> ou </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>A porta {0} já está a ser usada.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0} já não tem acesso.</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>“{0}” está a funcionar na porta {1}. Base de dados: {2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>Não foi possível iniciar: {0} {1}</value>
+  </data>
+</root>

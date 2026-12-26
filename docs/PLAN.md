@@ -17,17 +17,17 @@ An application that supports playing darts: keep score, offer training and show 
 
 On start, the app opens the profile last used on this device. If there is none, it shows the profile selection, where a new profile can be created. The active profile is always visible in the menu.
 
-The user interface is currently in German. The labels are listed with their meaning.
+The user interface is available in Arabic, Chinese, English, French, German, Hindi, Italian, Japanese, Portuguese and Spanish. The language is selected by flag and name in the main menu and the profile selection.
 
 | Menu item | Leads to |
 |---|---|
-| Spielen (play) | set up a match, resume a match in progress |
-| Training mit Dartboard (training with a board) | selection of board exercises |
-| Training ohne Dartboard (training without a board) | selection of mental exercises |
-| Statistiken (statistics) | evaluation of the active profile |
-| Einstellungen (settings) | app, database, host and sync |
-| Profil wechseln (switch profile) | select, create, rename, delete |
-| Beenden (exit) | close the app (not on Android) |
+| Play | set up a match, resume a match in progress |
+| Training with a board | selection of board exercises |
+| Training without a board | selection of mental exercises |
+| Statistics | evaluation of the active profile |
+| Settings | app, database, host and sync |
+| Switch profile | select, create, rename, delete |
+| Exit | close the app (not on Android) |
 
 ## Implementation status
 

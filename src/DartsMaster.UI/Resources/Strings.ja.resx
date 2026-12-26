@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active_Abort" xml:space="preserve">
+    <value>中止</value>
+  </data>
+  <data name="Active_Resume" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="Active_Title" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="Advance_ThreeDarts" xml:space="preserve">
+    <value>ターゲットごとに3本</value>
+  </data>
+  <data name="Advance_UntilHit" xml:space="preserve">
+    <value>当たるまで</value>
+  </data>
+  <data name="Ask_Both" xml:space="preserve">
+    <value>合計と残り</value>
+  </data>
+  <data name="Ask_Remaining" xml:space="preserve">
+    <value>新しい残り</value>
+  </data>
+  <data name="Ask_Sum" xml:space="preserve">
+    <value>ダーツの合計</value>
+  </data>
+  <data name="BoardSetup_Title" xml:space="preserve">
+    <value>ボードを使う練習</value>
+  </data>
+  <data name="Board_AbortAction" xml:space="preserve">
+    <value>練習を中止</value>
+  </data>
+  <data name="Board_AbortConfirm" xml:space="preserve">
+    <value>練習を中止しますか？これまでに投げたダーツは統計に残ります。</value>
+  </data>
+  <data name="Board_Advance" xml:space="preserve">
+    <value>次のターゲットへ進む条件</value>
+  </data>
+  <data name="Board_All" xml:space="preserve">
+    <value>すべての練習</value>
+  </data>
+  <data name="Board_AnyRing" xml:space="preserve">
+    <value>ダブルとトリプルも有効</value>
+  </data>
+  <data name="Board_Complete" xml:space="preserve">
+    <value>練習を終了</value>
+  </data>
+  <data name="Board_Count" xml:space="preserve">
+    <value>出題する残りの数</value>
+  </data>
+  <data name="Board_Done" xml:space="preserve">
+    <value>達成！</value>
+  </data>
+  <data name="Board_Hit" xml:space="preserve">
+    <value>命中 (Enter)</value>
+  </data>
+  <data name="Board_IncludeBull" xml:space="preserve">
+    <value>最後にブルを狙う</value>
+  </data>
+  <data name="Board_Rest" xml:space="preserve">
+    <value>残り</value>
+  </data>
+  <data name="Board_ScoreCheckout" xml:space="preserve">
+    <value>チェックアウト {0}   ダーツ {1}</value>
+  </data>
+  <data name="Board_ScoreHits" xml:space="preserve">
+    <value>命中 {0}   ダーツ {1}   命中率 {2}</value>
+  </data>
+  <data name="Board_ScoreScoring" xml:space="preserve">
+    <value>得点 {0}   平均 {1}   命中率 {2}</value>
+  </data>
+  <data name="Board_Target" xml:space="preserve">
+    <value>ターゲット</value>
+  </data>
+  <data name="Board_Visits" xml:space="preserve">
+    <value>ラウンド数</value>
+  </data>
+  <data name="Board_VisitsPerScore" xml:space="preserve">
+    <value>残りごとのラウンド数</value>
+  </data>
+  <data name="Column_Darts" xml:space="preserve">
+    <value>ダーツ</value>
+  </data>
+  <data name="Column_Errors" xml:space="preserve">
+    <value>誤答</value>
+  </data>
+  <data name="Column_FirstTry" xml:space="preserve">
+    <value>一回で正解</value>
+  </data>
+  <data name="Column_FrequentMiss" xml:space="preserve">
+    <value>最も多いミス</value>
+  </data>
+  <data name="Column_HitRate" xml:space="preserve">
+    <value>命中率</value>
+  </data>
+  <data name="Column_Hits" xml:space="preserve">
+    <value>命中</value>
+  </data>
+  <data name="Column_MedianTime" xml:space="preserve">
+    <value>時間（中央値）</value>
+  </data>
+  <data name="Column_Range" xml:space="preserve">
+    <value>範囲</value>
+  </data>
+  <data name="Column_StartScore" xml:space="preserve">
+    <value>開始スコア</value>
+  </data>
+  <data name="Column_Target" xml:space="preserve">
+    <value>ターゲット</value>
+  </data>
+  <data name="Column_Task" xml:space="preserve">
+    <value>問題</value>
+  </data>
+  <data name="Column_Tasks" xml:space="preserve">
+    <value>問題数</value>
+  </data>
+  <data name="Description_board_checkout" xml:space="preserve">
+    <value>選んだ範囲からランダムに出る残りをチェックアウトします。</value>
+  </data>
+  <data name="Description_board_doubles" xml:space="preserve">
+    <value>ダブルのD1からD20まで順番に当てます。</value>
+  </data>
+  <data name="Description_board_scoring" xml:space="preserve">
+    <value>一つのターゲットに決まったラウンド数を投げて得点を重ねます。</value>
+  </data>
+  <data name="Description_board_singles" xml:space="preserve">
+    <value>1から20まで順番に当てます。</value>
+  </data>
+  <data name="Device_LastSync" xml:space="preserve">
+    <value>{0}、最終同期 {1:g}</value>
+  </data>
+  <data name="Device_NeverSynced" xml:space="preserve">
+    <value>{0}、未同期</value>
+  </data>
+  <data name="Device_RemoveAction" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Device_RemoveConfirm" xml:space="preserve">
+    <value>「{0}」のアクセスを取り消しますか？転送済みのデータは両方の端末に残ります。</value>
+  </data>
+  <data name="Edit_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Edit_Cut" xml:space="preserve">
+    <value>切り取り</value>
+  </data>
+  <data name="Edit_Paste" xml:space="preserve">
+    <value>貼り付け</value>
+  </data>
+  <data name="Error_ClientOutdated" xml:space="preserve">
+    <value>この端末のDarts-Masterを更新してください。バージョン（この端末 / ホスト）：{0}</value>
+  </data>
+  <data name="Error_ClockSkew" xml:space="preserve">
+    <value>2台の端末の時計が{0}ずれています。同期すると古い変更が優先されるおそれがあります。</value>
+  </data>
+  <data name="Error_Conflict" xml:space="preserve">
+    <value>その間にデータが変更されました。もう一度お試しください。</value>
+  </data>
+  <data name="Error_DatabaseInUse" xml:space="preserve">
+    <value>データベースは別のDarts-Masterが使用中です：
+{0}</value>
+  </data>
+  <data name="Error_DatabaseTooNew" xml:space="preserve">
+    <value>データベースは新しいバージョンのものです。Darts-Masterを更新してください。
+{0}</value>
+  </data>
+  <data name="Error_DeviceUnknown" xml:space="preserve">
+    <value>ホストがこの端末を認識しなくなりました。ペアリングを解除して、もう一度ペアリングしてください。</value>
+  </data>
+  <data name="Error_HostIdentityChanged" xml:space="preserve">
+    <value>ホストがペアリング時とは異なる鍵を使っています。安全のため何も転送していません。再インストールした場合は、ペアリングを解除してもう一度ペアリングしてください。</value>
+  </data>
+  <data name="Error_HostOutdated" xml:space="preserve">
+    <value>ホストのDarts-Masterを更新してください。バージョン（この端末 / ホスト）：{0}</value>
+  </data>
+  <data name="Error_HostUnreachable" xml:space="preserve">
+    <value>ホストに接続できません。電源が入っていて同じネットワークにありますか？</value>
+  </data>
+  <data name="Error_NotADartsMasterHost" xml:space="preserve">
+    <value>このアドレスにDarts-Masterのホストはありません。</value>
+  </data>
+  <data name="Error_NotADatabase" xml:space="preserve">
+    <value>このファイルはDarts-Masterのデータベースではありません：
+{0}</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>記録が見つかりません。</value>
+  </data>
+  <data name="Error_PairingCodeInvalid" xml:space="preserve">
+    <value>ペアリングコードがこのホストのものではありません。アドレスとコードを確認してください。</value>
+  </data>
+  <data name="Error_PairingRejected" xml:space="preserve">
+    <value>ペアリングコードが間違っているか、期限切れか、使用済みです。ホストで新しいコードを表示してください。</value>
+  </data>
+  <data name="Error_PortInUse" xml:space="preserve">
+    <value>ポート{0}は使用中です。別のポートを選んでください。</value>
+  </data>
+  <data name="Filter_Opponents" xml:space="preserve">
+    <value>対戦相手</value>
+  </data>
+  <data name="Filter_Period" xml:space="preserve">
+    <value>期間</value>
+  </data>
+  <data name="Goal_BestOf" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="Goal_FirstTo" xml:space="preserve">
+    <value>先取</value>
+  </data>
+  <data name="History_Aborted" xml:space="preserve">
+    <value>中止</value>
+  </data>
+  <data name="History_Against" xml:space="preserve">
+    <value> 対 {0}</value>
+  </data>
+  <data name="History_Details" xml:space="preserve">
+    <value>自分のダーツ</value>
+  </data>
+  <data name="History_Guest" xml:space="preserve">
+    <value>ゲスト</value>
+  </data>
+  <data name="History_Lost" xml:space="preserve">
+    <value>負け</value>
+  </data>
+  <data name="History_Won" xml:space="preserve">
+    <value>勝ち</value>
+  </data>
+  <data name="Host_Add" xml:space="preserve">
+    <value>端末を追加</value>
+  </data>
+  <data name="Host_Hint" xml:space="preserve">
+    <value>ホームネットワーク内の他の端末は、暗号化された接続でこの端末とデータを同期できます。初めてオンにするとき、ファイアウォールが許可を求めることがあります。</value>
+  </data>
+  <data name="Host_Offer" xml:space="preserve">
+    <value>アドレス：{0}
+ポート：{1}
+{2:t}まで有効、1回のみ使用可能</value>
+  </data>
+  <data name="Host_Or" xml:space="preserve">
+    <value> または </value>
+  </data>
+  <data name="Host_Start" xml:space="preserve">
+    <value>オンにする</value>
+  </data>
+  <data name="Host_Stop" xml:space="preserve">
+    <value>オフにする</value>
+  </data>
+  <data name="Host_Title" xml:space="preserve">
+    <value>他の端末のホスト</value>
+  </data>
+  <data name="In_Double" xml:space="preserve">
+    <value>ダブルイン</value>
+  </data>
+  <data name="In_Straight" xml:space="preserve">
+    <value>ストレートイン</value>
+  </data>
+  <data name="Main_Back" xml:space="preserve">
+    <value>‹ 戻る</value>
+  </data>
+  <data name="Main_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Main_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Main_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="MatchSetup_AddGuest" xml:space="preserve">
+    <value>ゲストを追加</value>
+  </data>
+  <data name="MatchSetup_AddProfile" xml:space="preserve">
+    <value>プロフィールを追加</value>
+  </data>
+  <data name="MatchSetup_ChooseProfile" xml:space="preserve">
+    <value>プロフィールを選択</value>
+  </data>
+  <data name="MatchSetup_Format" xml:space="preserve">
+    <value>形式</value>
+  </data>
+  <data name="MatchSetup_Go" xml:space="preserve">
+    <value>試合を開始</value>
+  </data>
+  <data name="MatchSetup_GuestName" xml:space="preserve">
+    <value>ゲストの名前（任意）</value>
+  </data>
+  <data name="MatchSetup_In" xml:space="preserve">
+    <value>イン</value>
+  </data>
+  <data name="MatchSetup_Legs" xml:space="preserve">
+    <value>1セットのレッグ数</value>
+  </data>
+  <data name="MatchSetup_Players" xml:space="preserve">
+    <value>プレーヤー</value>
+  </data>
+  <data name="MatchSetup_PlayersHint" xml:space="preserve">
+    <value>最初のプレーヤーが先攻です。一人でもプレーできます。</value>
+  </data>
+  <data name="MatchSetup_Preset" xml:space="preserve">
+    <value>PDC世界選手権のプリセット</value>
+  </data>
+  <data name="MatchSetup_PresetNone" xml:space="preserve">
+    <value>自分で設定</value>
+  </data>
+  <data name="MatchSetup_Sets" xml:space="preserve">
+    <value>セット数</value>
+  </data>
+  <data name="MatchSetup_Start" xml:space="preserve">
+    <value>開始スコア</value>
+  </data>
+  <data name="MatchSetup_Title" xml:space="preserve">
+    <value>試合の設定</value>
+  </data>
+  <data name="MatchSetup_TwoClear" xml:space="preserve">
+    <value>最終セットは2レッグ差が必要、5–5では最後の1レッグで決着</value>
+  </data>
+  <data name="Match_AbortAction" xml:space="preserve">
+    <value>試合を中止</value>
+  </data>
+  <data name="Match_AbortConfirm" xml:space="preserve">
+    <value>試合を中止しますか？これまでに投げたダーツは統計に残りますが、試合は再開できません。</value>
+  </data>
+  <data name="Match_Average" xml:space="preserve">
+    <value>平均 {0}</value>
+  </data>
+  <data name="Match_Bust" xml:space="preserve">
+    <value>バースト</value>
+  </data>
+  <data name="Match_Checkout" xml:space="preserve">
+    <value>ダブル {0}</value>
+  </data>
+  <data name="Match_Complete" xml:space="preserve">
+    <value>試合を終了</value>
+  </data>
+  <data name="Match_CompleteHint" xml:space="preserve">
+    <value>入力を間違えましたか？「元に戻す」で最後の1本を取り消せます。</value>
+  </data>
+  <data name="Match_Done" xml:space="preserve">
+    <value>達成！</value>
+  </data>
+  <data name="Match_Hint" xml:space="preserve">
+    <value>チェックアウト</value>
+  </data>
+  <data name="Match_History" xml:space="preserve">
+    <value>このレッグのラウンド</value>
+  </data>
+  <data name="Match_Last" xml:space="preserve">
+    <value>前回 {0}   ダーツ {1}</value>
+  </data>
+  <data name="Match_Legs" xml:space="preserve">
+    <value>レッグ {0}</value>
+  </data>
+  <data name="Match_PauseHint" xml:space="preserve">
+    <value>上の「戻る」は試合を中断するだけです。あとで再開できます。</value>
+  </data>
+  <data name="Match_PositionLeg" xml:space="preserve">
+    <value>第{0}レッグ</value>
+  </data>
+  <data name="Match_PositionSet" xml:space="preserve">
+    <value>第{0}セット、第{1}レッグ</value>
+  </data>
+  <data name="Match_SetsLegs" xml:space="preserve">
+    <value>セット {0}   レッグ {1}</value>
+  </data>
+  <data name="Match_Starter" xml:space="preserve">
+    <value>このレッグの先攻</value>
+  </data>
+  <data name="Match_Winner" xml:space="preserve">
+    <value>{0}の勝ち！</value>
+  </data>
+  <data name="MentalSetup_Title" xml:space="preserve">
+    <value>ボードを使わない練習</value>
+  </data>
+  <data name="Mental_Again" xml:space="preserve">
+    <value>もう一度</value>
+  </data>
+  <data name="Mental_Ask" xml:space="preserve">
+    <value>出題内容</value>
+  </data>
+  <data name="Mental_Done" xml:space="preserve">
+    <value>練習終了</value>
+  </data>
+  <data name="Mental_Max" xml:space="preserve">
+    <value>残りの最大値</value>
+  </data>
+  <data name="Mental_MaxDarts" xml:space="preserve">
+    <value>使えるダーツの数</value>
+  </data>
+  <data name="Mental_Min" xml:space="preserve">
+    <value>残りの最小値</value>
+  </data>
+  <data name="Mental_Minutes" xml:space="preserve">
+    <value>制限時間（分、0 = なし）</value>
+  </data>
+  <data name="Mental_Pause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="Mental_Paused" xml:space="preserve">
+    <value>一時停止中です。時間は止まっています。</value>
+  </data>
+  <data name="Mental_Progress" xml:space="preserve">
+    <value>問題 {0} / {1}</value>
+  </data>
+  <data name="Mental_ProgressOpen" xml:space="preserve">
+    <value>問題 {0}</value>
+  </data>
+  <data name="Mental_Right" xml:space="preserve">
+    <value>正解！</value>
+  </data>
+  <data name="Mental_Score" xml:space="preserve">
+    <value>残り</value>
+  </data>
+  <data name="Mental_Skip" xml:space="preserve">
+    <value>スキップ</value>
+  </data>
+  <data name="Mental_Skipped" xml:space="preserve">
+    <value>スキップしました。</value>
+  </data>
+  <data name="Mental_SolutionCheckout" xml:space="preserve">
+    <value>{0}のおすすめ：{1}</value>
+  </data>
+  <data name="Mental_SolutionRemaining" xml:space="preserve">
+    <value>合計 {0}、残り {1}</value>
+  </data>
+  <data name="Mental_Submit" xml:space="preserve">
+    <value>確認 (Enter)</value>
+  </data>
+  <data name="Mental_Summary" xml:space="preserve">
+    <value>{1}問中{0}問正解
+一回で正解：{2}
+誤答：{3}
+1問あたりの時間：{4}</value>
+  </data>
+  <data name="Mental_Tasks" xml:space="preserve">
+    <value>問題数（0 = 無制限）</value>
+  </data>
+  <data name="Mental_Wrong" xml:space="preserve">
+    <value>不正解です。もう一度どうぞ。</value>
+  </data>
+  <data name="Menu_Board" xml:space="preserve">
+    <value>ボードを使う練習</value>
+  </data>
+  <data name="Menu_BoardHint" xml:space="preserve">
+    <value>シングル、ダブル、スコアリング、チェックアウト</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="Menu_Mental" xml:space="preserve">
+    <value>ボードを使わない練習</value>
+  </data>
+  <data name="Menu_MentalHint" xml:space="preserve">
+    <value>計算とチェックアウトの練習</value>
+  </data>
+  <data name="Menu_Play" xml:space="preserve">
+    <value>プレー</value>
+  </data>
+  <data name="Menu_PlayHint" xml:space="preserve">
+    <value>X01を対戦または一人で</value>
+  </data>
+  <data name="Menu_PlayResume" xml:space="preserve">
+    <value>進行中の試合を再開</value>
+  </data>
+  <data name="Menu_Profiles" xml:space="preserve">
+    <value>プロフィールを切り替え</value>
+  </data>
+  <data name="Menu_ProfilesHint" xml:space="preserve">
+    <value>選択、作成、編集</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Menu_SettingsHint" xml:space="preserve">
+    <value>アプリ、データベース、同期</value>
+  </data>
+  <data name="Menu_Statistics" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Menu_StatisticsHint" xml:space="preserve">
+    <value>指標、履歴、上達度</value>
+  </data>
+  <data name="Menu_Title" xml:space="preserve">
+    <value>メインメニュー</value>
+  </data>
+  <data name="Metric_Average" xml:space="preserve">
+    <value>3ダーツ平均</value>
+  </data>
+  <data name="Metric_AverageRunDarts" xml:space="preserve">
+    <value>1回の練習のダーツ数</value>
+  </data>
+  <data name="Metric_BestRunDarts" xml:space="preserve">
+    <value>最高記録（ダーツ数）</value>
+  </data>
+  <data name="Metric_BestScoringVisit" xml:space="preserve">
+    <value>最高スコアリングラウンド</value>
+  </data>
+  <data name="Metric_BoardHitRate" xml:space="preserve">
+    <value>ボードでの命中率</value>
+  </data>
+  <data name="Metric_CheckoutAttempts" xml:space="preserve">
+    <value>チェックアウト試行</value>
+  </data>
+  <data name="Metric_CheckoutFirstTry" xml:space="preserve">
+    <value>チェックアウト：一回で正解</value>
+  </data>
+  <data name="Metric_CheckoutMedian" xml:space="preserve">
+    <value>チェックアウト：時間（中央値）</value>
+  </data>
+  <data name="Metric_CheckoutRate" xml:space="preserve">
+    <value>ダブル成功率</value>
+  </data>
+  <data name="Metric_CheckoutSuccess" xml:space="preserve">
+    <value>チェックアウト成功</value>
+  </data>
+  <data name="Metric_Count100" xml:space="preserve">
+    <value>100+</value>
+  </data>
+  <data name="Metric_Count140" xml:space="preserve">
+    <value>140+</value>
+  </data>
+  <data name="Metric_Count180" xml:space="preserve">
+    <value>180</value>
+  </data>
+  <data name="Metric_Count60" xml:space="preserve">
+    <value>60+</value>
+  </data>
+  <data name="Metric_Darts" xml:space="preserve">
+    <value>投げたダーツ</value>
+  </data>
+  <data name="Metric_ErrorsPerTask" xml:space="preserve">
+    <value>1問あたりの誤答</value>
+  </data>
+  <data name="Metric_FirstNine" xml:space="preserve">
+    <value>最初の9本の平均</value>
+  </data>
+  <data name="Metric_FirstTry" xml:space="preserve">
+    <value>一回で正解</value>
+  </data>
+  <data name="Metric_HighFinish" xml:space="preserve">
+    <value>最高チェックアウト</value>
+  </data>
+  <data name="Metric_HighestVisit" xml:space="preserve">
+    <value>最高ラウンド</value>
+  </data>
+  <data name="Metric_Legs" xml:space="preserve">
+    <value>レッグ</value>
+  </data>
+  <data name="Metric_LegsWon" xml:space="preserve">
+    <value>勝利レッグ</value>
+  </data>
+  <data name="Metric_Matches" xml:space="preserve">
+    <value>試合</value>
+  </data>
+  <data name="Metric_MeanTime" xml:space="preserve">
+    <value>1問の時間（平均）</value>
+  </data>
+  <data name="Metric_MedianTime" xml:space="preserve">
+    <value>1問の時間（中央値）</value>
+  </data>
+  <data name="Metric_RemainingFirstTry" xml:space="preserve">
+    <value>計算：一回で正解</value>
+  </data>
+  <data name="Metric_RemainingMedian" xml:space="preserve">
+    <value>計算：時間（中央値）</value>
+  </data>
+  <data name="Metric_Runs" xml:space="preserve">
+    <value>練習回数</value>
+  </data>
+  <data name="Metric_ScoringAverage" xml:space="preserve">
+    <value>スコアリング平均</value>
+  </data>
+  <data name="Metric_Sessions" xml:space="preserve">
+    <value>セッション</value>
+  </data>
+  <data name="Metric_SessionsPerDay" xml:space="preserve">
+    <value>1日のセッション数</value>
+  </data>
+  <data name="Metric_Solved" xml:space="preserve">
+    <value>正解数</value>
+  </data>
+  <data name="Metric_Tasks" xml:space="preserve">
+    <value>問題</value>
+  </data>
+  <data name="Metric_Tripleless" xml:space="preserve">
+    <value>トリプルなしのラウンド</value>
+  </data>
+  <data name="Metric_Unchanged" xml:space="preserve">
+    <value>変化なし</value>
+  </data>
+  <data name="Metric_WinRate" xml:space="preserve">
+    <value>勝率</value>
+  </data>
+  <data name="Mode_board_checkout" xml:space="preserve">
+    <value>チェックアウト練習</value>
+  </data>
+  <data name="Mode_board_doubles" xml:space="preserve">
+    <value>ダブルを順番に</value>
+  </data>
+  <data name="Mode_board_scoring" xml:space="preserve">
+    <value>スコアリング</value>
+  </data>
+  <data name="Mode_board_singles" xml:space="preserve">
+    <value>シングルを順番に</value>
+  </data>
+  <data name="Mode_mental_checkout" xml:space="preserve">
+    <value>チェックアウトを見つける</value>
+  </data>
+  <data name="Mode_mental_remaining" xml:space="preserve">
+    <value>残りを計算する</value>
+  </data>
+  <data name="Mode_play_x01" xml:space="preserve">
+    <value>X01</value>
+  </data>
+  <data name="Opponents_All" xml:space="preserve">
+    <value>すべての試合</value>
+  </data>
+  <data name="Opponents_Solo" xml:space="preserve">
+    <value>一人</value>
+  </data>
+  <data name="Opponents_Versus" xml:space="preserve">
+    <value>対戦</value>
+  </data>
+  <data name="Out_Double" xml:space="preserve">
+    <value>ダブルアウト</value>
+  </data>
+  <data name="Out_Master" xml:space="preserve">
+    <value>マスターアウト（ダブルまたはトリプル）</value>
+  </data>
+  <data name="Out_Single" xml:space="preserve">
+    <value>シングルアウト</value>
+  </data>
+  <data name="Pad_Double" xml:space="preserve">
+    <value>ダブル</value>
+  </data>
+  <data name="Pad_Keys" xml:space="preserve">
+    <value>キーボード：DまたはT、続けて数字とEnter。B = ブル、0 = ミス、Backspace = 元に戻す。</value>
+  </data>
+  <data name="Pad_Miss" xml:space="preserve">
+    <value>ミス</value>
+  </data>
+  <data name="Pad_Triple" xml:space="preserve">
+    <value>トリプル</value>
+  </data>
+  <data name="Pad_Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Period_All" xml:space="preserve">
+    <value>全期間</value>
+  </data>
+  <data name="Period_Month" xml:space="preserve">
+    <value>過去30日</value>
+  </data>
+  <data name="Period_Quarter" xml:space="preserve">
+    <value>過去90日</value>
+  </data>
+  <data name="Period_Week" xml:space="preserve">
+    <value>過去7日</value>
+  </data>
+  <data name="Period_Year" xml:space="preserve">
+    <value>過去365日</value>
+  </data>
+  <data name="Pick_Title" xml:space="preserve">
+    <value>データベースファイルを選択</value>
+  </data>
+  <data name="Pick_Type" xml:space="preserve">
+    <value>Darts-Masterデータベース</value>
+  </data>
+  <data name="Player_Guest" xml:space="preserve">
+    <value>ゲスト（保存されません）</value>
+  </data>
+  <data name="Player_GuestName" xml:space="preserve">
+    <value>ゲスト{0}</value>
+  </data>
+  <data name="Player_Profile" xml:space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="Player_Remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Player_Up" xml:space="preserve">
+    <value>上へ移動</value>
+  </data>
+  <data name="Preset_Final" xml:space="preserve">
+    <value>決勝</value>
+  </data>
+  <data name="Preset_Label" xml:space="preserve">
+    <value>{0}（{1}セット先取）</value>
+  </data>
+  <data name="Preset_Quarter" xml:space="preserve">
+    <value>準々決勝</value>
+  </data>
+  <data name="Preset_Round" xml:space="preserve">
+    <value>{0}回戦</value>
+  </data>
+  <data name="Preset_Semi" xml:space="preserve">
+    <value>準決勝</value>
+  </data>
+  <data name="Profile_Created" xml:space="preserve">
+    <value>{0:g}に作成</value>
+  </data>
+  <data name="Profile_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Profile_Deleted" xml:space="preserve">
+    <value>削除済み</value>
+  </data>
+  <data name="Profile_Edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Profile_Merge" xml:space="preserve">
+    <value>統合</value>
+  </data>
+  <data name="Profile_MergeAction" xml:space="preserve">
+    <value>統合</value>
+  </data>
+  <data name="Profile_MergeConfirm" xml:space="preserve">
+    <value>今後「{0}」のすべてのデータを「{1}」のものとして扱いますか？あとで元に分けられます。</value>
+  </data>
+  <data name="Profile_MergeWith" xml:space="preserve">
+    <value>データを別のプロフィールに移す…</value>
+  </data>
+  <data name="Profile_Merged" xml:space="preserve">
+    <value>統合済み</value>
+  </data>
+  <data name="Profile_Open" xml:space="preserve">
+    <value>開く</value>
+  </data>
+  <data name="Profile_PurgeAction" xml:space="preserve">
+    <value>完全に削除</value>
+  </data>
+  <data name="Profile_PurgeConfirm" xml:space="preserve">
+    <value>「{0}」と、このプロフィールのすべての試合、練習、統計を完全に削除しますか？次の同期で他の端末からも消えます。この操作は取り消せません。</value>
+  </data>
+  <data name="Profile_Rename" xml:space="preserve">
+    <value>名前を変更</value>
+  </data>
+  <data name="Profile_Restore" xml:space="preserve">
+    <value>復元</value>
+  </data>
+  <data name="Profiles_Create" xml:space="preserve">
+    <value>作成</value>
+  </data>
+  <data name="Profiles_Inactive" xml:space="preserve">
+    <value>削除・統合したプロフィール</value>
+  </data>
+  <data name="Profiles_MergeHint" xml:space="preserve">
+    <value>端末をペアリングしました。同じ人のプロフィールが2つありますか？「編集」を開いて統合してください。</value>
+  </data>
+  <data name="Profiles_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Profiles_New" xml:space="preserve">
+    <value>新しいプロフィール</value>
+  </data>
+  <data name="Profiles_Title" xml:space="preserve">
+    <value>プロフィールを選択</value>
+  </data>
+  <data name="Rule_AlreadyFinished" xml:space="preserve">
+    <value>試合または練習はすでに終了しています。</value>
+  </data>
+  <data name="Rule_BestOfEven" xml:space="preserve">
+    <value>「最大」には奇数を指定してください。</value>
+  </data>
+  <data name="Rule_DuplicatePlayer" xml:space="preserve">
+    <value>同じプロフィールは1回しか参加できません。</value>
+  </data>
+  <data name="Rule_FinalSetInvalid" xml:space="preserve">
+    <value>最終セットのルールが無効です。</value>
+  </data>
+  <data name="Rule_GoalRange" xml:space="preserve">
+    <value>セット数とレッグ数は1から99の間で指定してください。</value>
+  </data>
+  <data name="Rule_MergeWithSelf" xml:space="preserve">
+    <value>プロフィールを自分自身と統合することはできません。</value>
+  </data>
+  <data name="Rule_NameLength" xml:space="preserve">
+    <value>名前は1文字以上50文字以内で入力してください。</value>
+  </data>
+  <data name="Rule_NoCheckoutInRange" xml:space="preserve">
+    <value>この範囲にチェックアウトできる残りはありません。</value>
+  </data>
+  <data name="Rule_NoTaskLimit" xml:space="preserve">
+    <value>問題数または制限時間を指定してください。</value>
+  </data>
+  <data name="Rule_PlayerCount" xml:space="preserve">
+    <value>参加できるのは1人から8人です。</value>
+  </data>
+  <data name="Rule_RangeInvalid" xml:space="preserve">
+    <value>スコアの範囲が無効です。</value>
+  </data>
+  <data name="Rule_StartScoreRange" xml:space="preserve">
+    <value>開始スコアは2から10001の間で指定してください。</value>
+  </data>
+  <data name="Rule_TargetInvalid" xml:space="preserve">
+    <value>ターゲットまたはラウンド数が無効です。</value>
+  </data>
+  <data name="Rule_UnknownMode" xml:space="preserve">
+    <value>このバージョンのアプリはこの練習に対応していません。</value>
+  </data>
+  <data name="Score_All" xml:space="preserve">
+    <value>すべての開始スコア</value>
+  </data>
+  <data name="Settings_App" xml:space="preserve">
+    <value>アプリ</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>バックアップを作成</value>
+  </data>
+  <data name="Settings_BackupDone" xml:space="preserve">
+    <value>バックアップを作成しました：{0}</value>
+  </data>
+  <data name="Settings_Database" xml:space="preserve">
+    <value>データベース</value>
+  </data>
+  <data name="Settings_Device" xml:space="preserve">
+    <value>この端末の名前（次回起動後に有効）</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>別のファイルからデータを取り込む…</value>
+  </data>
+  <data name="Settings_ImportHint" xml:space="preserve">
+    <value>取り込むと不足しているデータが追加されます。既存のデータは残り、元のファイルは変更されません。</value>
+  </data>
+  <data name="Settings_Imported" xml:space="preserve">
+    <value>取り込んだ記録：{0}</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>保存しました。</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Darts-Master {0}</value>
+  </data>
+  <data name="Setup_Exercise" xml:space="preserve">
+    <value>練習</value>
+  </data>
+  <data name="Setup_Out" xml:space="preserve">
+    <value>アウト</value>
+  </data>
+  <data name="Setup_Start" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="Statistics_Empty" xml:space="preserve">
+    <value>この条件のデータはまだありません。</value>
+  </data>
+  <data name="Statistics_Title" xml:space="preserve">
+    <value>統計</value>
+  </data>
+  <data name="Sync_Address" xml:space="preserve">
+    <value>アドレス</value>
+  </data>
+  <data name="Sync_Anyway" xml:space="preserve">
+    <value>それでも同期する</value>
+  </data>
+  <data name="Sync_Code" xml:space="preserve">
+    <value>ペアリングコード</value>
+  </data>
+  <data name="Sync_Hint" xml:space="preserve">
+    <value>ホストとは「他の端末のホスト」をオンにした端末です。その端末で「端末を追加」を押すと、アドレスとコードが表示されます。</value>
+  </data>
+  <data name="Sync_Last" xml:space="preserve">
+    <value>{0} ({1}) とペアリング済み、最終同期 {2:g}</value>
+  </data>
+  <data name="Sync_Never" xml:space="preserve">
+    <value>{0} ({1}) とペアリング済み、未同期</value>
+  </data>
+  <data name="Sync_Now" xml:space="preserve">
+    <value>今すぐ同期</value>
+  </data>
+  <data name="Sync_Pair" xml:space="preserve">
+    <value>ペアリング</value>
+  </data>
+  <data name="Sync_Port" xml:space="preserve">
+    <value>ポート</value>
+  </data>
+  <data name="Sync_Result" xml:space="preserve">
+    <value>同期が完了しました：受信 {0} 件、送信 {1} 件。</value>
+  </data>
+  <data name="Sync_Running" xml:space="preserve">
+    <value>同期中…</value>
+  </data>
+  <data name="Sync_Title" xml:space="preserve">
+    <value>ホストと同期</value>
+  </data>
+  <data name="Sync_UnpairAction" xml:space="preserve">
+    <value>ペアリングを解除</value>
+  </data>
+  <data name="Sync_UnpairConfirm" xml:space="preserve">
+    <value>ペアリングを解除しますか？この端末のデータは残ります。</value>
+  </data>
+  <data name="Tab_Board" xml:space="preserve">
+    <value>ボードあり</value>
+  </data>
+  <data name="Tab_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Tab_Mental" xml:space="preserve">
+    <value>ボードなし</value>
+  </data>
+  <data name="Tab_Overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Tab_Play" xml:space="preserve">
+    <value>試合</value>
+  </data>
+  <data name="Table_BestLegs" xml:space="preserve">
+    <value>ベストレッグ</value>
+  </data>
+  <data name="Table_Hardest" xml:space="preserve">
+    <value>よく間違える問題</value>
+  </data>
+  <data name="Table_Ranges" xml:space="preserve">
+    <value>スコア範囲別</value>
+  </data>
+  <data name="Table_Targets" xml:space="preserve">
+    <value>ターゲット別の命中</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>システムに合わせる</value>
+  </data>
+</root>

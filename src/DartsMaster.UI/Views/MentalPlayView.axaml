@@ -32,7 +32,7 @@
             <TextBlock Classes="muted" Text="{x:Static l:Strings.Mental_Score}" HorizontalAlignment="Center" />
             <TextBlock Text="{Binding Prompt}" FontSize="72" FontWeight="Bold" HorizontalAlignment="Center" />
           </StackPanel>
-          <ItemsControl ItemsSource="{Binding Darts}" HorizontalAlignment="Center" IsVisible="{Binding IsRemaining}">
+          <ItemsControl ItemsSource="{Binding Darts}" FlowDirection="LeftToRight" HorizontalAlignment="Center" IsVisible="{Binding IsRemaining}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
                 <StackPanel Orientation="Horizontal" />
@@ -57,7 +57,7 @@
             </StackPanel>
           </StackPanel>
           <StackPanel Spacing="12" IsVisible="{Binding IsCheckout}">
-            <ItemsControl ItemsSource="{Binding Route}" HorizontalAlignment="Center" MinHeight="52">
+            <ItemsControl ItemsSource="{Binding Route}" FlowDirection="LeftToRight" HorizontalAlignment="Center" MinHeight="52">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                   <StackPanel Orientation="Horizontal" />

@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active_Abort" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Active_Resume" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="Active_Title" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="Advance_ThreeDarts" xml:space="preserve">
+    <value>ثلاثة سهام لكل هدف</value>
+  </data>
+  <data name="Advance_UntilHit" xml:space="preserve">
+    <value>حتى الإصابة</value>
+  </data>
+  <data name="Ask_Both" xml:space="preserve">
+    <value>المجموع والمتبقي</value>
+  </data>
+  <data name="Ask_Remaining" xml:space="preserve">
+    <value>المتبقي الجديد</value>
+  </data>
+  <data name="Ask_Sum" xml:space="preserve">
+    <value>مجموع السهام</value>
+  </data>
+  <data name="BoardSetup_Title" xml:space="preserve">
+    <value>تدريب مع اللوحة</value>
+  </data>
+  <data name="Board_AbortAction" xml:space="preserve">
+    <value>إلغاء التمرين</value>
+  </data>
+  <data name="Board_AbortConfirm" xml:space="preserve">
+    <value>هل تريد إلغاء التمرين؟ ستظل السهام التي رميتها محسوبة في إحصاءاتك.</value>
+  </data>
+  <data name="Board_Advance" xml:space="preserve">
+    <value>الانتقال إلى الهدف التالي</value>
+  </data>
+  <data name="Board_All" xml:space="preserve">
+    <value>كل التمارين</value>
+  </data>
+  <data name="Board_AnyRing" xml:space="preserve">
+    <value>يُحتسب المزدوج والثلاثي أيضًا</value>
+  </data>
+  <data name="Board_Complete" xml:space="preserve">
+    <value>إنهاء التمرين</value>
+  </data>
+  <data name="Board_Count" xml:space="preserve">
+    <value>عدد النتائج</value>
+  </data>
+  <data name="Board_Done" xml:space="preserve">
+    <value>أحسنت!</value>
+  </data>
+  <data name="Board_Hit" xml:space="preserve">
+    <value>إصابة (Enter)</value>
+  </data>
+  <data name="Board_IncludeBull" xml:space="preserve">
+    <value>الختام بالمركز</value>
+  </data>
+  <data name="Board_Rest" xml:space="preserve">
+    <value>المتبقي</value>
+  </data>
+  <data name="Board_ScoreCheckout" xml:space="preserve">
+    <value>تم إنهاء {0}   السهام {1}</value>
+  </data>
+  <data name="Board_ScoreHits" xml:space="preserve">
+    <value>الإصابات {0}   السهام {1}   نسبة الإصابة {2}</value>
+  </data>
+  <data name="Board_ScoreScoring" xml:space="preserve">
+    <value>النقاط {0}   المتوسط {1}   نسبة الإصابة {2}</value>
+  </data>
+  <data name="Board_Target" xml:space="preserve">
+    <value>الهدف</value>
+  </data>
+  <data name="Board_Visits" xml:space="preserve">
+    <value>الجولات</value>
+  </data>
+  <data name="Board_VisitsPerScore" xml:space="preserve">
+    <value>الجولات لكل نتيجة</value>
+  </data>
+  <data name="Column_Darts" xml:space="preserve">
+    <value>السهام</value>
+  </data>
+  <data name="Column_Errors" xml:space="preserve">
+    <value>الأخطاء</value>
+  </data>
+  <data name="Column_FirstTry" xml:space="preserve">
+    <value>صحيح من أول مرة</value>
+  </data>
+  <data name="Column_FrequentMiss" xml:space="preserve">
+    <value>الخطأ الأكثر تكرارًا</value>
+  </data>
+  <data name="Column_HitRate" xml:space="preserve">
+    <value>النسبة</value>
+  </data>
+  <data name="Column_Hits" xml:space="preserve">
+    <value>الإصابات</value>
+  </data>
+  <data name="Column_MedianTime" xml:space="preserve">
+    <value>الوقت (الوسيط)</value>
+  </data>
+  <data name="Column_Range" xml:space="preserve">
+    <value>النطاق</value>
+  </data>
+  <data name="Column_StartScore" xml:space="preserve">
+    <value>نقاط البداية</value>
+  </data>
+  <data name="Column_Target" xml:space="preserve">
+    <value>الهدف</value>
+  </data>
+  <data name="Column_Task" xml:space="preserve">
+    <value>السؤال</value>
+  </data>
+  <data name="Column_Tasks" xml:space="preserve">
+    <value>الأسئلة</value>
+  </data>
+  <data name="Description_board_checkout" xml:space="preserve">
+    <value>أنهِ نتائج عشوائية من النطاق الذي تختاره.</value>
+  </data>
+  <data name="Description_board_doubles" xml:space="preserve">
+    <value>أصب المزدوجات من D1 إلى D20 بالترتيب.</value>
+  </data>
+  <data name="Description_board_scoring" xml:space="preserve">
+    <value>ارمِ عددًا ثابتًا من الجولات على هدف واحد واجمع النقاط.</value>
+  </data>
+  <data name="Description_board_singles" xml:space="preserve">
+    <value>أصب الأرقام من 1 إلى 20 بالترتيب.</value>
+  </data>
+  <data name="Device_LastSync" xml:space="preserve">
+    <value>{0}، آخر مزامنة {1:g}</value>
+  </data>
+  <data name="Device_NeverSynced" xml:space="preserve">
+    <value>{0}، لم تتم المزامنة بعد</value>
+  </data>
+  <data name="Device_RemoveAction" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="Device_RemoveConfirm" xml:space="preserve">
+    <value>هل تريد إلغاء وصول «{0}»؟ ستبقى البيانات المنقولة على الجهازين.</value>
+  </data>
+  <data name="Edit_Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Edit_Cut" xml:space="preserve">
+    <value>قص</value>
+  </data>
+  <data name="Edit_Paste" xml:space="preserve">
+    <value>لصق</value>
+  </data>
+  <data name="Error_ClientOutdated" xml:space="preserve">
+    <value>يرجى تحديث Darts-Master على هذا الجهاز. الإصدارات (هذا الجهاز / المضيف): {0}</value>
+  </data>
+  <data name="Error_ClockSkew" xml:space="preserve">
+    <value>يختلف توقيت الجهازين بمقدار {0}. قد يُعتمد تغيير أقدم عند المزامنة.</value>
+  </data>
+  <data name="Error_Conflict" xml:space="preserve">
+    <value>تغيّرت البيانات في هذه الأثناء. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Error_DatabaseInUse" xml:space="preserve">
+    <value>قاعدة البيانات مستخدمة بالفعل من نسخة أخرى من Darts-Master:
+{0}</value>
+  </data>
+  <data name="Error_DatabaseTooNew" xml:space="preserve">
+    <value>قاعدة البيانات من إصدار أحدث. يرجى تحديث Darts-Master.
+{0}</value>
+  </data>
+  <data name="Error_DeviceUnknown" xml:space="preserve">
+    <value>لم يعد المضيف يعرف هذا الجهاز. ألغِ الاقتران ثم أعده.</value>
+  </data>
+  <data name="Error_HostIdentityChanged" xml:space="preserve">
+    <value>يستخدم المضيف مفتاحًا مختلفًا عن مفتاح الاقتران. لأسباب أمنية لم يُنقل أي شيء. إذا أُعيد تثبيته، فألغِ الاقتران ثم أعده.</value>
+  </data>
+  <data name="Error_HostOutdated" xml:space="preserve">
+    <value>يرجى تحديث Darts-Master على المضيف. الإصدارات (هذا الجهاز / المضيف): {0}</value>
+  </data>
+  <data name="Error_HostUnreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى المضيف. هل هو قيد التشغيل وعلى الشبكة نفسها؟</value>
+  </data>
+  <data name="Error_NotADartsMasterHost" xml:space="preserve">
+    <value>لا يوجد مضيف Darts-Master على هذا العنوان.</value>
+  </data>
+  <data name="Error_NotADatabase" xml:space="preserve">
+    <value>الملف ليس قاعدة بيانات Darts-Master:
+{0}</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>لم يُعثر على السجل.</value>
+  </data>
+  <data name="Error_PairingCodeInvalid" xml:space="preserve">
+    <value>رمز الاقتران لا يخص هذا المضيف. يرجى التحقق من العنوان والرمز.</value>
+  </data>
+  <data name="Error_PairingRejected" xml:space="preserve">
+    <value>رمز الاقتران خاطئ أو منتهي الصلاحية أو مستخدم من قبل. يرجى عرض رمز جديد على المضيف.</value>
+  </data>
+  <data name="Error_PortInUse" xml:space="preserve">
+    <value>المنفذ {0} مستخدم بالفعل. يرجى اختيار منفذ آخر.</value>
+  </data>
+  <data name="Filter_Opponents" xml:space="preserve">
+    <value>الخصوم</value>
+  </data>
+  <data name="Filter_Period" xml:space="preserve">
+    <value>الفترة</value>
+  </data>
+  <data name="Goal_BestOf" xml:space="preserve">
+    <value>الأفضل من</value>
+  </data>
+  <data name="Goal_FirstTo" xml:space="preserve">
+    <value>أول من يصل إلى</value>
+  </data>
+  <data name="History_Aborted" xml:space="preserve">
+    <value>ملغى</value>
+  </data>
+  <data name="History_Against" xml:space="preserve">
+    <value> ضد {0}</value>
+  </data>
+  <data name="History_Details" xml:space="preserve">
+    <value>رمياتي</value>
+  </data>
+  <data name="History_Guest" xml:space="preserve">
+    <value>ضيف</value>
+  </data>
+  <data name="History_Lost" xml:space="preserve">
+    <value>خسارة</value>
+  </data>
+  <data name="History_Won" xml:space="preserve">
+    <value>فوز</value>
+  </data>
+  <data name="Host_Add" xml:space="preserve">
+    <value>إضافة جهاز</value>
+  </data>
+  <data name="Host_Hint" xml:space="preserve">
+    <value>يمكن للأجهزة الأخرى في شبكتك المنزلية مزامنة بياناتها مع هذا الجهاز عبر اتصال مشفّر. قد يطلب جدار الحماية الإذن عند التشغيل لأول مرة.</value>
+  </data>
+  <data name="Host_Offer" xml:space="preserve">
+    <value>العنوان: {0}
+المنفذ: {1}
+صالح حتى {2:t}، ويُستخدم مرة واحدة</value>
+  </data>
+  <data name="Host_Or" xml:space="preserve">
+    <value> أو </value>
+  </data>
+  <data name="Host_Start" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Host_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Host_Title" xml:space="preserve">
+    <value>مضيف للأجهزة الأخرى</value>
+  </data>
+  <data name="In_Double" xml:space="preserve">
+    <value>بداية بمزدوج</value>
+  </data>
+  <data name="In_Straight" xml:space="preserve">
+    <value>بداية حرة</value>
+  </data>
+  <data name="Main_Back" xml:space="preserve">
+    <value>‹ رجوع</value>
+  </data>
+  <data name="Main_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Main_Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="Main_Ok" xml:space="preserve">
+    <value>حسنًا</value>
+  </data>
+  <data name="MatchSetup_AddGuest" xml:space="preserve">
+    <value>إضافة ضيف</value>
+  </data>
+  <data name="MatchSetup_AddProfile" xml:space="preserve">
+    <value>إضافة ملف</value>
+  </data>
+  <data name="MatchSetup_ChooseProfile" xml:space="preserve">
+    <value>اختر ملفًا شخصيًا</value>
+  </data>
+  <data name="MatchSetup_Format" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="MatchSetup_Go" xml:space="preserve">
+    <value>بدء المباراة</value>
+  </data>
+  <data name="MatchSetup_GuestName" xml:space="preserve">
+    <value>اسم الضيف (اختياري)</value>
+  </data>
+  <data name="MatchSetup_In" xml:space="preserve">
+    <value>البداية</value>
+  </data>
+  <data name="MatchSetup_Legs" xml:space="preserve">
+    <value>الأشواط لكل مجموعة</value>
+  </data>
+  <data name="MatchSetup_Players" xml:space="preserve">
+    <value>اللاعبون</value>
+  </data>
+  <data name="MatchSetup_PlayersHint" xml:space="preserve">
+    <value>يبدأ اللاعب الأول. يمكنك أيضًا اللعب بمفردك.</value>
+  </data>
+  <data name="MatchSetup_Preset" xml:space="preserve">
+    <value>إعداد بطولة العالم PDC</value>
+  </data>
+  <data name="MatchSetup_PresetNone" xml:space="preserve">
+    <value>إعدادات خاصة</value>
+  </data>
+  <data name="MatchSetup_Sets" xml:space="preserve">
+    <value>المجموعات</value>
+  </data>
+  <data name="MatchSetup_Start" xml:space="preserve">
+    <value>نقاط البداية</value>
+  </data>
+  <data name="MatchSetup_Title" xml:space="preserve">
+    <value>إعداد المباراة</value>
+  </data>
+  <data name="MatchSetup_TwoClear" xml:space="preserve">
+    <value>المجموعة الحاسمة بفارق شوطين، وعند 5–5 يحسم شوط أخير</value>
+  </data>
+  <data name="Match_AbortAction" xml:space="preserve">
+    <value>إلغاء المباراة</value>
+  </data>
+  <data name="Match_AbortConfirm" xml:space="preserve">
+    <value>هل تريد إلغاء المباراة؟ ستظل السهام التي رميتها محسوبة في إحصاءاتك، لكن لا يمكن متابعة المباراة.</value>
+  </data>
+  <data name="Match_Average" xml:space="preserve">
+    <value>المتوسط {0}</value>
+  </data>
+  <data name="Match_Bust" xml:space="preserve">
+    <value>تجاوز</value>
+  </data>
+  <data name="Match_Checkout" xml:space="preserve">
+    <value>المزدوجات {0}</value>
+  </data>
+  <data name="Match_Complete" xml:space="preserve">
+    <value>إنهاء المباراة</value>
+  </data>
+  <data name="Match_CompleteHint" xml:space="preserve">
+    <value>هل أدخلت شيئًا خاطئًا؟ يسحب «تراجع» السهم الأخير.</value>
+  </data>
+  <data name="Match_Done" xml:space="preserve">
+    <value>أحسنت!</value>
+  </data>
+  <data name="Match_Hint" xml:space="preserve">
+    <value>الإنهاء</value>
+  </data>
+  <data name="Match_History" xml:space="preserve">
+    <value>جولات هذا الشوط</value>
+  </data>
+  <data name="Match_Last" xml:space="preserve">
+    <value>الأخيرة {0}   السهام {1}</value>
+  </data>
+  <data name="Match_Legs" xml:space="preserve">
+    <value>الأشواط {0}</value>
+  </data>
+  <data name="Match_PauseHint" xml:space="preserve">
+    <value>زر «رجوع» في الأعلى يوقف المباراة مؤقتًا فقط. يمكنك متابعتها لاحقًا.</value>
+  </data>
+  <data name="Match_PositionLeg" xml:space="preserve">
+    <value>الشوط {0}</value>
+  </data>
+  <data name="Match_PositionSet" xml:space="preserve">
+    <value>المجموعة {0}، الشوط {1}</value>
+  </data>
+  <data name="Match_SetsLegs" xml:space="preserve">
+    <value>المجموعات {0}   الأشواط {1}</value>
+  </data>
+  <data name="Match_Starter" xml:space="preserve">
+    <value>بدأ الشوط</value>
+  </data>
+  <data name="Match_Winner" xml:space="preserve">
+    <value>الفائز: {0}!</value>
+  </data>
+  <data name="MentalSetup_Title" xml:space="preserve">
+    <value>تدريب بدون لوحة</value>
+  </data>
+  <data name="Mental_Again" xml:space="preserve">
+    <value>مرة أخرى</value>
+  </data>
+  <data name="Mental_Ask" xml:space="preserve">
+    <value>المطلوب</value>
+  </data>
+  <data name="Mental_Done" xml:space="preserve">
+    <value>انتهى التدريب</value>
+  </data>
+  <data name="Mental_Max" xml:space="preserve">
+    <value>أكبر نتيجة</value>
+  </data>
+  <data name="Mental_MaxDarts" xml:space="preserve">
+    <value>السهام المتاحة</value>
+  </data>
+  <data name="Mental_Min" xml:space="preserve">
+    <value>أصغر نتيجة</value>
+  </data>
+  <data name="Mental_Minutes" xml:space="preserve">
+    <value>الحد الزمني بالدقائق (0 = بلا حد)</value>
+  </data>
+  <data name="Mental_Pause" xml:space="preserve">
+    <value>إيقاف مؤقت</value>
+  </data>
+  <data name="Mental_Paused" xml:space="preserve">
+    <value>متوقف مؤقتًا. الوقت لا يُحتسب.</value>
+  </data>
+  <data name="Mental_Progress" xml:space="preserve">
+    <value>السؤال {0} من {1}</value>
+  </data>
+  <data name="Mental_ProgressOpen" xml:space="preserve">
+    <value>السؤال {0}</value>
+  </data>
+  <data name="Mental_Right" xml:space="preserve">
+    <value>صحيح!</value>
+  </data>
+  <data name="Mental_Score" xml:space="preserve">
+    <value>المتبقي</value>
+  </data>
+  <data name="Mental_Skip" xml:space="preserve">
+    <value>تخطٍّ</value>
+  </data>
+  <data name="Mental_Skipped" xml:space="preserve">
+    <value>تم التخطي.</value>
+  </data>
+  <data name="Mental_SolutionCheckout" xml:space="preserve">
+    <value>المقترح لـ {0}: {1}</value>
+  </data>
+  <data name="Mental_SolutionRemaining" xml:space="preserve">
+    <value>المجموع {0}، المتبقي {1}</value>
+  </data>
+  <data name="Mental_Submit" xml:space="preserve">
+    <value>تحقق (Enter)</value>
+  </data>
+  <data name="Mental_Summary" xml:space="preserve">
+    <value>الأسئلة المحلولة: {0} من {1}
+صحيح من أول مرة: {2}
+الأخطاء: {3}
+الوقت لكل سؤال: {4}</value>
+  </data>
+  <data name="Mental_Tasks" xml:space="preserve">
+    <value>عدد الأسئلة (0 = بلا حد)</value>
+  </data>
+  <data name="Mental_Wrong" xml:space="preserve">
+    <value>ليس صحيحًا، حاول مرة أخرى.</value>
+  </data>
+  <data name="Menu_Board" xml:space="preserve">
+    <value>تدريب مع اللوحة</value>
+  </data>
+  <data name="Menu_BoardHint" xml:space="preserve">
+    <value>المفردات والمزدوجات والتسجيل والإنهاء</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>خروج</value>
+  </data>
+  <data name="Menu_Mental" xml:space="preserve">
+    <value>تدريب بدون لوحة</value>
+  </data>
+  <data name="Menu_MentalHint" xml:space="preserve">
+    <value>الحساب وإيجاد طرق الإنهاء</value>
+  </data>
+  <data name="Menu_Play" xml:space="preserve">
+    <value>العب</value>
+  </data>
+  <data name="Menu_PlayHint" xml:space="preserve">
+    <value>X01 ضد آخرين أو بمفردك</value>
+  </data>
+  <data name="Menu_PlayResume" xml:space="preserve">
+    <value>متابعة المباراة الجارية</value>
+  </data>
+  <data name="Menu_Profiles" xml:space="preserve">
+    <value>تبديل الملف الشخصي</value>
+  </data>
+  <data name="Menu_ProfilesHint" xml:space="preserve">
+    <value>اختيار وإنشاء وتعديل</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Menu_SettingsHint" xml:space="preserve">
+    <value>التطبيق وقاعدة البيانات والمزامنة</value>
+  </data>
+  <data name="Menu_Statistics" xml:space="preserve">
+    <value>الإحصاءات</value>
+  </data>
+  <data name="Menu_StatisticsHint" xml:space="preserve">
+    <value>المؤشرات والسجل والتقدم</value>
+  </data>
+  <data name="Menu_Title" xml:space="preserve">
+    <value>القائمة الرئيسية</value>
+  </data>
+  <data name="Metric_Average" xml:space="preserve">
+    <value>متوسط 3 سهام</value>
+  </data>
+  <data name="Metric_AverageRunDarts" xml:space="preserve">
+    <value>السهام لكل تدريب</value>
+  </data>
+  <data name="Metric_BestRunDarts" xml:space="preserve">
+    <value>أفضل تدريب (سهام)</value>
+  </data>
+  <data name="Metric_BestScoringVisit" xml:space="preserve">
+    <value>أفضل جولة تسجيل</value>
+  </data>
+  <data name="Metric_BoardHitRate" xml:space="preserve">
+    <value>نسبة الإصابة على اللوحة</value>
+  </data>
+  <data name="Metric_CheckoutAttempts" xml:space="preserve">
+    <value>محاولات الإنهاء</value>
+  </data>
+  <data name="Metric_CheckoutFirstTry" xml:space="preserve">
+    <value>الإنهاء: صحيح من أول مرة</value>
+  </data>
+  <data name="Metric_CheckoutMedian" xml:space="preserve">
+    <value>الإنهاء: الوقت (الوسيط)</value>
+  </data>
+  <data name="Metric_CheckoutRate" xml:space="preserve">
+    <value>نسبة إصابة المزدوج</value>
+  </data>
+  <data name="Metric_CheckoutSuccess" xml:space="preserve">
+    <value>عمليات الإنهاء الناجحة</value>
+  </data>
+  <data name="Metric_Count100" xml:space="preserve">
+    <value>⁦100+⁩</value>
+  </data>
+  <data name="Metric_Count140" xml:space="preserve">
+    <value>⁦140+⁩</value>
+  </data>
+  <data name="Metric_Count180" xml:space="preserve">
+    <value>180</value>
+  </data>
+  <data name="Metric_Count60" xml:space="preserve">
+    <value>⁦60+⁩</value>
+  </data>
+  <data name="Metric_Darts" xml:space="preserve">
+    <value>السهام المرمية</value>
+  </data>
+  <data name="Metric_ErrorsPerTask" xml:space="preserve">
+    <value>الأخطاء لكل سؤال</value>
+  </data>
+  <data name="Metric_FirstNine" xml:space="preserve">
+    <value>متوسط أول 9 سهام</value>
+  </data>
+  <data name="Metric_FirstTry" xml:space="preserve">
+    <value>صحيح من أول مرة</value>
+  </data>
+  <data name="Metric_HighFinish" xml:space="preserve">
+    <value>أعلى إنهاء</value>
+  </data>
+  <data name="Metric_HighestVisit" xml:space="preserve">
+    <value>أعلى جولة</value>
+  </data>
+  <data name="Metric_Legs" xml:space="preserve">
+    <value>الأشواط</value>
+  </data>
+  <data name="Metric_LegsWon" xml:space="preserve">
+    <value>الأشواط المكسوبة</value>
+  </data>
+  <data name="Metric_Matches" xml:space="preserve">
+    <value>المباريات</value>
+  </data>
+  <data name="Metric_MeanTime" xml:space="preserve">
+    <value>الوقت لكل سؤال (المتوسط)</value>
+  </data>
+  <data name="Metric_MedianTime" xml:space="preserve">
+    <value>الوقت لكل سؤال (الوسيط)</value>
+  </data>
+  <data name="Metric_RemainingFirstTry" xml:space="preserve">
+    <value>الحساب: صحيح من أول مرة</value>
+  </data>
+  <data name="Metric_RemainingMedian" xml:space="preserve">
+    <value>الحساب: الوقت (الوسيط)</value>
+  </data>
+  <data name="Metric_Runs" xml:space="preserve">
+    <value>مرات التدريب</value>
+  </data>
+  <data name="Metric_ScoringAverage" xml:space="preserve">
+    <value>متوسط التسجيل</value>
+  </data>
+  <data name="Metric_Sessions" xml:space="preserve">
+    <value>الجلسات</value>
+  </data>
+  <data name="Metric_SessionsPerDay" xml:space="preserve">
+    <value>الجلسات في اليوم</value>
+  </data>
+  <data name="Metric_Solved" xml:space="preserve">
+    <value>المحلولة</value>
+  </data>
+  <data name="Metric_Tasks" xml:space="preserve">
+    <value>الأسئلة</value>
+  </data>
+  <data name="Metric_Tripleless" xml:space="preserve">
+    <value>جولات بلا ثلاثي</value>
+  </data>
+  <data name="Metric_Unchanged" xml:space="preserve">
+    <value>دون تغيير</value>
+  </data>
+  <data name="Metric_WinRate" xml:space="preserve">
+    <value>نسبة الفوز</value>
+  </data>
+  <data name="Mode_board_checkout" xml:space="preserve">
+    <value>تدريب الإنهاء</value>
+  </data>
+  <data name="Mode_board_doubles" xml:space="preserve">
+    <value>المزدوجات بالترتيب</value>
+  </data>
+  <data name="Mode_board_scoring" xml:space="preserve">
+    <value>التسجيل</value>
+  </data>
+  <data name="Mode_board_singles" xml:space="preserve">
+    <value>المفردات بالترتيب</value>
+  </data>
+  <data name="Mode_mental_checkout" xml:space="preserve">
+    <value>إيجاد طريقة الإنهاء</value>
+  </data>
+  <data name="Mode_mental_remaining" xml:space="preserve">
+    <value>حساب المتبقي</value>
+  </data>
+  <data name="Mode_play_x01" xml:space="preserve">
+    <value>X01</value>
+  </data>
+  <data name="Opponents_All" xml:space="preserve">
+    <value>كل المباريات</value>
+  </data>
+  <data name="Opponents_Solo" xml:space="preserve">
+    <value>بمفردك</value>
+  </data>
+  <data name="Opponents_Versus" xml:space="preserve">
+    <value>ضد آخرين</value>
+  </data>
+  <data name="Out_Double" xml:space="preserve">
+    <value>إنهاء بمزدوج</value>
+  </data>
+  <data name="Out_Master" xml:space="preserve">
+    <value>إنهاء بمزدوج أو ثلاثي</value>
+  </data>
+  <data name="Out_Single" xml:space="preserve">
+    <value>إنهاء حر</value>
+  </data>
+  <data name="Pad_Double" xml:space="preserve">
+    <value>مزدوج</value>
+  </data>
+  <data name="Pad_Keys" xml:space="preserve">
+    <value>لوحة المفاتيح: D أو T ثم الرقم وEnter. ‏B = المركز، 0 = خارج، Backspace = تراجع.</value>
+  </data>
+  <data name="Pad_Miss" xml:space="preserve">
+    <value>خارج</value>
+  </data>
+  <data name="Pad_Triple" xml:space="preserve">
+    <value>ثلاثي</value>
+  </data>
+  <data name="Pad_Undo" xml:space="preserve">
+    <value>تراجع</value>
+  </data>
+  <data name="Period_All" xml:space="preserve">
+    <value>كل الفترات</value>
+  </data>
+  <data name="Period_Month" xml:space="preserve">
+    <value>آخر 30 يومًا</value>
+  </data>
+  <data name="Period_Quarter" xml:space="preserve">
+    <value>آخر 90 يومًا</value>
+  </data>
+  <data name="Period_Week" xml:space="preserve">
+    <value>آخر 7 أيام</value>
+  </data>
+  <data name="Period_Year" xml:space="preserve">
+    <value>آخر 365 يومًا</value>
+  </data>
+  <data name="Pick_Title" xml:space="preserve">
+    <value>اختر ملف قاعدة البيانات</value>
+  </data>
+  <data name="Pick_Type" xml:space="preserve">
+    <value>قاعدة بيانات Darts-Master</value>
+  </data>
+  <data name="Player_Guest" xml:space="preserve">
+    <value>ضيف، لا يُحفظ</value>
+  </data>
+  <data name="Player_GuestName" xml:space="preserve">
+    <value>ضيف {0}</value>
+  </data>
+  <data name="Player_Profile" xml:space="preserve">
+    <value>ملف شخصي</value>
+  </data>
+  <data name="Player_Remove" xml:space="preserve">
+    <value>إزالة</value>
+  </data>
+  <data name="Player_Up" xml:space="preserve">
+    <value>نقل لأعلى</value>
+  </data>
+  <data name="Preset_Final" xml:space="preserve">
+    <value>النهائي</value>
+  </data>
+  <data name="Preset_Label" xml:space="preserve">
+    <value>{0} (أول من يفوز بـ {1} مجموعات)</value>
+  </data>
+  <data name="Preset_Quarter" xml:space="preserve">
+    <value>ربع النهائي</value>
+  </data>
+  <data name="Preset_Round" xml:space="preserve">
+    <value>الدور {0}</value>
+  </data>
+  <data name="Preset_Semi" xml:space="preserve">
+    <value>نصف النهائي</value>
+  </data>
+  <data name="Profile_Created" xml:space="preserve">
+    <value>أُنشئ في {0:g}</value>
+  </data>
+  <data name="Profile_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Profile_Deleted" xml:space="preserve">
+    <value>محذوف</value>
+  </data>
+  <data name="Profile_Edit" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="Profile_Merge" xml:space="preserve">
+    <value>دمج</value>
+  </data>
+  <data name="Profile_MergeAction" xml:space="preserve">
+    <value>دمج</value>
+  </data>
+  <data name="Profile_MergeConfirm" xml:space="preserve">
+    <value>هل تريد احتساب كل بيانات «{0}» ضمن «{1}» من الآن فصاعدًا؟ يمكنك فصلها لاحقًا.</value>
+  </data>
+  <data name="Profile_MergeWith" xml:space="preserve">
+    <value>نسب البيانات إلى ملف آخر…</value>
+  </data>
+  <data name="Profile_Merged" xml:space="preserve">
+    <value>مدموج</value>
+  </data>
+  <data name="Profile_Open" xml:space="preserve">
+    <value>فتح</value>
+  </data>
+  <data name="Profile_PurgeAction" xml:space="preserve">
+    <value>حذف نهائي</value>
+  </data>
+  <data name="Profile_PurgeConfirm" xml:space="preserve">
+    <value>هل تريد حذف «{0}» وكل مباريات هذا الملف وتدريباته وإحصاءاته نهائيًا؟ ستختفي أيضًا من الأجهزة الأخرى عند المزامنة التالية. لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Profile_Rename" xml:space="preserve">
+    <value>إعادة تسمية</value>
+  </data>
+  <data name="Profile_Restore" xml:space="preserve">
+    <value>استعادة</value>
+  </data>
+  <data name="Profiles_Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+  <data name="Profiles_Inactive" xml:space="preserve">
+    <value>الملفات المحذوفة والمدموجة</value>
+  </data>
+  <data name="Profiles_MergeHint" xml:space="preserve">
+    <value>تم اقتران الجهازين. هل يعود ملفان إلى الشخص نفسه؟ افتح «تعديل» وادمجهما.</value>
+  </data>
+  <data name="Profiles_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Profiles_New" xml:space="preserve">
+    <value>ملف شخصي جديد</value>
+  </data>
+  <data name="Profiles_Title" xml:space="preserve">
+    <value>اختر ملفًا شخصيًا</value>
+  </data>
+  <data name="Rule_AlreadyFinished" xml:space="preserve">
+    <value>انتهت المباراة أو التمرين بالفعل.</value>
+  </data>
+  <data name="Rule_BestOfEven" xml:space="preserve">
+    <value>يحتاج «الأفضل من» إلى عدد فردي.</value>
+  </data>
+  <data name="Rule_DuplicatePlayer" xml:space="preserve">
+    <value>لا يمكن للملف الشخصي المشاركة إلا مرة واحدة.</value>
+  </data>
+  <data name="Rule_FinalSetInvalid" xml:space="preserve">
+    <value>قاعدة المجموعة الحاسمة غير صالحة.</value>
+  </data>
+  <data name="Rule_GoalRange" xml:space="preserve">
+    <value>يجب أن يكون عدد المجموعات والأشواط بين 1 و99.</value>
+  </data>
+  <data name="Rule_MergeWithSelf" xml:space="preserve">
+    <value>لا يمكن دمج الملف الشخصي مع نفسه.</value>
+  </data>
+  <data name="Rule_NameLength" xml:space="preserve">
+    <value>يجب أن يتكون الاسم من 1 إلى 50 حرفًا.</value>
+  </data>
+  <data name="Rule_NoCheckoutInRange" xml:space="preserve">
+    <value>لا توجد في هذا النطاق نتيجة يمكن إنهاؤها.</value>
+  </data>
+  <data name="Rule_NoTaskLimit" xml:space="preserve">
+    <value>يرجى تحديد عدد الأسئلة أو حد زمني.</value>
+  </data>
+  <data name="Rule_PlayerCount" xml:space="preserve">
+    <value>يمكن أن يشارك من 1 إلى 8 لاعبين.</value>
+  </data>
+  <data name="Rule_RangeInvalid" xml:space="preserve">
+    <value>نطاق النقاط غير صالح.</value>
+  </data>
+  <data name="Rule_StartScoreRange" xml:space="preserve">
+    <value>يجب أن تكون نقاط البداية بين 2 و10001.</value>
+  </data>
+  <data name="Rule_TargetInvalid" xml:space="preserve">
+    <value>الهدف أو عدد الجولات غير صالح.</value>
+  </data>
+  <data name="Rule_UnknownMode" xml:space="preserve">
+    <value>هذا الإصدار من التطبيق لا يعرف هذا التمرين.</value>
+  </data>
+  <data name="Score_All" xml:space="preserve">
+    <value>كل نقاط البداية</value>
+  </data>
+  <data name="Settings_App" xml:space="preserve">
+    <value>التطبيق</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>إنشاء نسخة احتياطية</value>
+  </data>
+  <data name="Settings_BackupDone" xml:space="preserve">
+    <value>أُنشئت النسخة الاحتياطية: {0}</value>
+  </data>
+  <data name="Settings_Database" xml:space="preserve">
+    <value>قاعدة البيانات</value>
+  </data>
+  <data name="Settings_Device" xml:space="preserve">
+    <value>اسم هذا الجهاز (يسري بعد التشغيل التالي)</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>استيراد البيانات من ملف آخر…</value>
+  </data>
+  <data name="Settings_ImportHint" xml:space="preserve">
+    <value>يضيف الاستيراد البيانات الناقصة. تبقى البيانات الموجودة ولا يتغير الملف الآخر.</value>
+  </data>
+  <data name="Settings_Imported" xml:space="preserve">
+    <value>السجلات المستوردة: {0}</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>تم الحفظ.</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Darts-Master {0}</value>
+  </data>
+  <data name="Setup_Exercise" xml:space="preserve">
+    <value>التمرين</value>
+  </data>
+  <data name="Setup_Out" xml:space="preserve">
+    <value>قاعدة الإنهاء</value>
+  </data>
+  <data name="Setup_Start" xml:space="preserve">
+    <value>ابدأ</value>
+  </data>
+  <data name="Statistics_Empty" xml:space="preserve">
+    <value>لا توجد بيانات لهذا الاختيار بعد.</value>
+  </data>
+  <data name="Statistics_Title" xml:space="preserve">
+    <value>الإحصاءات</value>
+  </data>
+  <data name="Sync_Address" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Sync_Anyway" xml:space="preserve">
+    <value>المزامنة على أي حال</value>
+  </data>
+  <data name="Sync_Code" xml:space="preserve">
+    <value>رمز الاقتران</value>
+  </data>
+  <data name="Sync_Hint" xml:space="preserve">
+    <value>المضيف هو الجهاز المشغَّل عليه «مضيف للأجهزة الأخرى». يعرض «إضافة جهاز» هناك العنوان والرمز.</value>
+  </data>
+  <data name="Sync_Last" xml:space="preserve">
+    <value>مقترن مع {0} ({1})، آخر مزامنة {2:g}</value>
+  </data>
+  <data name="Sync_Never" xml:space="preserve">
+    <value>مقترن مع {0} ({1})، لم تتم المزامنة بعد</value>
+  </data>
+  <data name="Sync_Now" xml:space="preserve">
+    <value>المزامنة الآن</value>
+  </data>
+  <data name="Sync_Pair" xml:space="preserve">
+    <value>اقتران</value>
+  </data>
+  <data name="Sync_Port" xml:space="preserve">
+    <value>المنفذ</value>
+  </data>
+  <data name="Sync_Result" xml:space="preserve">
+    <value>اكتملت المزامنة: المستلم {0}، المرسل {1}.</value>
+  </data>
+  <data name="Sync_Running" xml:space="preserve">
+    <value>جارٍ المزامنة…</value>
+  </data>
+  <data name="Sync_Title" xml:space="preserve">
+    <value>المزامنة مع مضيف</value>
+  </data>
+  <data name="Sync_UnpairAction" xml:space="preserve">
+    <value>إلغاء الاقتران</value>
+  </data>
+  <data name="Sync_UnpairConfirm" xml:space="preserve">
+    <value>هل تريد إلغاء الاقتران؟ ستبقى بيانات هذا الجهاز.</value>
+  </data>
+  <data name="Tab_Board" xml:space="preserve">
+    <value>مع اللوحة</value>
+  </data>
+  <data name="Tab_History" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="Tab_Mental" xml:space="preserve">
+    <value>بدون لوحة</value>
+  </data>
+  <data name="Tab_Overview" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Tab_Play" xml:space="preserve">
+    <value>المباريات</value>
+  </data>
+  <data name="Table_BestLegs" xml:space="preserve">
+    <value>أفضل الأشواط</value>
+  </data>
+  <data name="Table_Hardest" xml:space="preserve">
+    <value>الأكثر خطأً</value>
+  </data>
+  <data name="Table_Ranges" xml:space="preserve">
+    <value>حسب نطاق النقاط</value>
+  </data>
+  <data name="Table_Targets" xml:space="preserve">
+    <value>الإصابات لكل هدف</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>مثل النظام</value>
+  </data>
+</root>

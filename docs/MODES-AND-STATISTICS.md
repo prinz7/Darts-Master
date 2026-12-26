@@ -1,13 +1,13 @@
 # Game modes and statistics
 
-The "Since" column refers to the milestones in [PLAN.md](PLAN.md). German labels of the user interface are given in brackets where they differ.
+The "Since" column refers to the milestones in [PLAN.md](PLAN.md).
 
 ## Training without a board
 
 | Key | Mode | Procedure | Since |
 |---|---|---|---|
-| `mental.remaining` | Work out the remaining score (Restscore rechnen) | The current score and three darts are shown. The question is the sum, the new score or both. | M2 |
-| `mental.checkout` | Find the checkout (Checkout finden) | A score that can be checked out is shown. The player enters the darts. | M2 |
+| `mental.remaining` | Work out the remaining score | The current score and three darts are shown. The question is the sum, the new score or both. | M2 |
+| `mental.checkout` | Find the checkout | A score that can be checked out is shown. The player enters the darts. | M2 |
 
 **Settings:** number of tasks or time limit, score range, what is asked, single, double or master out, number of darts available.
 
@@ -26,7 +26,7 @@ The "Since" column refers to the milestones in [PLAN.md](PLAN.md). German labels
 | `board.singles` | Singles in order | 1 to 20, optionally with bull | M5 |
 | `board.doubles` | Doubles in order | D1 to D20, optionally with bull | M5 |
 | `board.scoring` | Scoring | fixed number of visits at one target, e.g. T20 | M5 |
-| `board.checkout` | Checkout practice (Checkout-Training) | check out random scores from a chosen range | M5 |
+| `board.checkout` | Checkout practice | check out random scores from a chosen range | M5 |
 | `board.bobs27` | Bob's 27 | well-known doubles training with a score | later |
 
 In the "in order" modes the player chooses whether to stay on a target until it is hit or to throw exactly three darts at each.
@@ -44,7 +44,7 @@ A simulated opponent with adjustable average and adjustable checkout rate will f
 
 **X01 settings:** start score, straight/double in, single/double/master out, sets and legs each as "best of" or "first to", participants and their order; the first one starts. The deciding set can optionally require a margin of two legs, with one last leg deciding at 5:5.
 **Default:** 501, straight in, double out, first to 3 sets, first to 3 legs. This matches the first two rounds of the PDC World Championship 2026/27 (best of 5 sets, best of 5 legs).
-**"PDC-WM" (PDC World Championship) preset:** choosing a round determines the number of sets to win: 3, 3, 4, 4, 5, 6 and 7 in the final. From round 2 on, the deciding set requires a margin of two legs, in round 1 it does not.
+**PDC World Championship preset:** choosing a round determines the number of sets to win: 3, 3, 4, 4, 5, 6 and 7 in the final. From round 2 on, the deciding set requires a margin of two legs, in round 1 it does not.
 
 **Rules**
 - The throw alternates with every leg, and the throw in the first leg of a set alternates with every set.
@@ -63,7 +63,7 @@ The formulas are in `DartsMaster.Domain` and are tested with fixed sample matche
 | 3-dart average | points scored ÷ darts thrown × 3. A bust visit counts as 0 points and 3 darts. |
 | First 9 average | as above, only the first 9 darts of each leg |
 | Checkout attempt | a dart that could have finished the leg with a double: an even score from 2 to 40. At 50 only if bull or outer bull was hit or it was the last dart of the visit. |
-| Checkout rate (Doppelquote) | legs finished with a double ÷ checkout attempts |
+| Checkout rate | legs finished with a double ÷ checkout attempts |
 | Triple-less visit | complete visit without a triple that started above 170 |
 | High visits | number of 60+, 100+, 140+ and 180 |
 | High finish | highest score checked out in one visit |

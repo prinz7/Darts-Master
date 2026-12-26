@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>データベースは使用中です：{0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>データベースは新しいバージョンのものです：{0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Darts-Masterサーバー：ペアリングした端末の共有データベースを保持します。
+
+  --data-dir &lt;フォルダー&gt;  データベースと鍵のフォルダー
+  --port &lt;番号&gt;            ポート、既定値は47180
+  --name &lt;名前&gt;            他の端末に表示される名前
+  --pair                   起動時にペアリングコードを表示
+  --help                   このヘルプ
+
+実行中：「pair」で新しいコード、「devices」でペアリング済みの端末を表示し、
+「remove &lt;番号&gt;」でアクセスを取り消し、「quit」で終了します。</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>無効な引数：{0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>ペアリング済みの端末はありません。</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>Darts-Masterのデータベースではありません：{0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>ペアリングコード：{0}
+アドレス：{1}、ポート {2}
+{3:HH:mm}まで有効、1回のみ使用可能です。</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> または </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>ポート{0}は使用中です。</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0}はアクセスできなくなりました。</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>「{0}」はポート{1}で動作しています。データベース：{2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>起動できませんでした：{0} {1}</value>
+  </data>
+</root>

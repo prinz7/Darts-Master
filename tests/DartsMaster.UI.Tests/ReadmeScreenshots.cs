@@ -28,20 +28,23 @@ public sealed class ReadmeScreenshots
     public async Task Create()
     {
         var clock = new DemoClock();
-        await using var app = await TestApp.StartAsync("Anna", clock, s => s with { Host = new DemoHost(clock) });
+        await using var app = await TestApp.StartAsync("Anna", clock, s => s with { Host = new DemoHost(clock) }, "en");
         var main = app.Main;
         var opponent = await app.Services.Profiles.CreateAsync("Ben");
         var height = app.Window.Height;
         app.Window.Height = 450;
         app.Capture("menu", folder: Folder);
         app.Capture("menu-dark", ThemeVariant.Dark, Folder);
+        app.Window.GetVisualDescendants().OfType<ComboBox>().Single(b => b.Name == "LanguageBox").IsDropDownOpen = true;
+        app.Capture("languages", folder: Folder);
+        app.Window.GetVisualDescendants().OfType<ComboBox>().Single(b => b.Name == "LanguageBox").IsDropDownOpen = false;
         app.Window.Height = height;
         await new DemoData(app, clock).FillAsync(opponent.Id);
 
         await main.GoAsync(new MatchSetupViewModel(main));
         var setup = app.Page<MatchSetupViewModel>();
         setup.Preset = setup.Presets[0];
-        setup.GuestName = "Gast";
+        setup.GuestName = "Guest";
         setup.AddGuestCommand.Execute(null);
         setup.GuestName = "";
         app.Capture("match-setup", folder: Folder);

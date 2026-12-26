@@ -8,8 +8,8 @@
     <Version Condition="'$(Version)' == ''">0.6.0</Version>
     <Product>Darts-Master</Product>
     <Copyright>MIT License</Copyright>
-    <NeutralLanguage>de</NeutralLanguage>
-    <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>ar;de;en;es;fr;hi;it;ja;pt;zh</SatelliteResourceLanguages>
     <!-- The repository uses SHA-256. The SDK's Git query does not support that and would otherwise fail the build. -->
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
   </PropertyGroup>

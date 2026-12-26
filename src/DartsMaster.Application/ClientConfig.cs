@@ -15,6 +15,9 @@ public sealed record ClientConfig
 
     public string DeviceName { get; init; } = "";
 
+    /// <summary>Language code of the user interface; the language of the system is used if null.</summary>
+    public string? Language { get; init; }
+
     /// <summary>Custom database path; the default path is used if null.</summary>
     public string? DatabasePath { get; init; }
 

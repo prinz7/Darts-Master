@@ -12,7 +12,7 @@ public sealed record MetricCard(string Label, string Value, string? Change, bool
         var delta = metric is { Value: { } value, Previous: { } previous } ? value - previous : (double?)null;
         var text = delta is not { } d ? null
             : Math.Abs(d) < 0.0005 ? Strings.Metric_Unchanged
-            : $"{(d > 0 ? "▲ +" : "▼ −")}{Texts.Number(Math.Abs(d), metric.Format)}";
+            : Texts.Ltr($"{(d > 0 ? "▲ +" : "▼ −")}{Texts.Number(Math.Abs(d), metric.Format)}");
         var isBetter = delta is not null && Math.Abs(delta.Value) >= 0.0005 && metric.HigherIsBetter == (delta > 0);
         var isWorse = delta is not null && Math.Abs(delta.Value) >= 0.0005 && metric.HigherIsBetter == (delta < 0);
         return new MetricCard(Texts.Metric(metric.Key), Texts.Number(metric.Value, metric.Format), text, isBetter, isWorse);
@@ -32,7 +32,7 @@ public sealed record ReportItem(IReadOnlyList<MetricCard> Metrics, IReadOnlyList
             .. report.Tables.Where(t => t.Rows.Count > 0).Select(t => new TableItem(
                 Texts.Get("Table_" + t.Key),
                 [.. t.Columns.Select(c => Texts.Get("Column_" + c))],
-                [.. t.Rows.Select(r => (IReadOnlyList<string>)[.. r.Select(c => (c.Text is null ? null : Texts.Darts(c.Text)) ?? Texts.Number(c.Value, c.Format))])])),
+                [.. t.Rows.Select(r => (IReadOnlyList<string>)[.. r.Select(c => (c.Text is null ? null : Texts.Ltr(Texts.Darts(c.Text))) ?? Texts.Number(c.Value, c.Format))])])),
         ]);
 }
 
@@ -55,9 +55,9 @@ public sealed record HistoryItem(string Title, string Date, string Summary, IRea
         title += result is null ? "" : $" – {result}";
         return new HistoryItem(
             title,
-            $"{entry.StartedAt.LocalDateTime:g}",
+            Texts.Format("{0:g}", entry.StartedAt.LocalDateTime),
             string.Join("   ", entry.Metrics.Where(m => m.Value is not null).Select(m => $"{Texts.Metric(m.Key)} {Texts.Number(m.Value, m.Format)}")),
-            [.. entry.Details.Select(Texts.Darts)]);
+            [.. entry.Details.Select(d => Texts.Ltr(Texts.Darts(d)))]);
     }
 }
 
@@ -101,7 +101,7 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
 
     public override string Title => Strings.Statistics_Title;
 
-    public static IReadOnlyList<Option<int?>> PeriodList { get; } =
+    public static IReadOnlyList<Option<int?>> PeriodList =>
     [
         new(7, Strings.Period_Week),
         new(30, Strings.Period_Month),
@@ -110,19 +110,19 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
         new(null, Strings.Period_All),
     ];
 
-    public static IReadOnlyList<Option<int?>> ScoreList { get; } = [new(null, Strings.Score_All), new(301, "301"), new(501, "501"), new(701, "701")];
+    public static IReadOnlyList<Option<int?>> ScoreList => [new(null, Strings.Score_All), new(301, "301"), new(501, "501"), new(701, "701")];
 
-    public static IReadOnlyList<Option<OpponentFilter>> OpponentList { get; } =
+    public static IReadOnlyList<Option<OpponentFilter>> OpponentList =>
     [
         new(OpponentFilter.All, Strings.Opponents_All),
         new(OpponentFilter.Solo, Strings.Opponents_Solo),
         new(OpponentFilter.Versus, Strings.Opponents_Versus),
     ];
 
-    public static IReadOnlyList<Option<string?>> BoardList { get; } =
+    public static IReadOnlyList<Option<string?>> BoardList =>
         [new(null, Strings.Board_All), .. Domain.Board.BoardMode.All.Select(m => new Option<string?>(m.Key, Texts.Mode(m.Key)))];
 
-    public static IReadOnlyList<Option<string?>> MentalList { get; } =
+    public static IReadOnlyList<Option<string?>> MentalList =>
         [new(ModeKeys.MentalRemaining, Texts.Mode(ModeKeys.MentalRemaining)), new(ModeKeys.MentalCheckout, Texts.Mode(ModeKeys.MentalCheckout))];
 
     public IReadOnlyList<Option<int?>> Periods => PeriodList;

@@ -1,8 +1,11 @@
+using System.Collections;
+using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -64,6 +67,84 @@ public sealed class PageTests
             app.Capture("seite-" + app.Main.Page!.GetType().Name);
             await app.Main.BackCommand.ExecuteAsync(null);
             app.Page<MenuViewModel>();
+        }
+    }
+
+    [AvaloniaFact]
+    public async Task Language_can_be_changed_in_the_menu_and_the_profile_selection()
+    {
+        await using var app = await TestApp.StartAsync(null);
+        var box = app.Window.GetVisualDescendants().OfType<ComboBox>().Single(b => b.Name == "LanguageBox");
+        Assert.True(box.IsEffectivelyVisible);
+        app.Page<ProfilesViewModel>().NewName = "Anna";
+        await ChooseAsync("fr", "Nouveau profil");
+        Assert.Equal("Choisir un profil", app.Page<ProfilesViewModel>().Title);
+        Assert.Equal("Anna", app.Page<ProfilesViewModel>().NewName);
+        Assert.Contains("Français", app.VisibleTexts());
+
+        await app.Page<ProfilesViewModel>().CreateCommand.ExecuteAsync(null);
+        foreach (var (code, menu, back, theme) in new[]
+        {
+            ("es", "Jugar", "‹ Atrás", "Como el sistema"), ("en", "Play", "‹ Back", "Same as the system"),
+            ("fr", "Jouer", "‹ Retour", "Comme le système"),
+            ("it", "Gioca", "‹ Indietro", "Come il sistema"), ("pt", "Jogar", "‹ Voltar", "Como o sistema"),
+            ("hi", "खेलें", "‹ वापस", "सिस्टम के अनुसार"), ("zh", "比赛", "‹ 返回", "跟随系统"),
+            ("ar", "العب", "‹ رجوع", "مثل النظام"), ("ja", "プレー", "‹ 戻る", "システムに合わせる"),
+            ("de", "Spielen", "‹ Zurück", "Wie das System"),
+        })
+        {
+            await ChooseAsync(code, menu);
+            Assert.Equal(code, app.Services.Config.Current.Language);
+            Assert.Equal(code == "ar" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, app.Page<MenuViewModel>().Main.FlowDirection);
+            app.Capture("language-" + code);
+
+            // The choice also applies to option lists and the header of the other pages.
+            var page = app.Page<MenuViewModel>();
+            foreach (var open in new[] { page.PlayCommand, page.BoardCommand, page.MentalCommand, page.StatisticsCommand, page.SettingsCommand })
+            {
+                await open.ExecuteAsync(null);
+                Assert.Null(app.Main.Message);
+                Assert.Contains(back, app.VisibleTexts());
+                Assert.False(box.IsEffectivelyVisible);
+                app.Capture($"language-{code}-{app.Main.Page!.GetType().Name}");
+            }
+
+            Assert.Contains(theme, app.VisibleTexts());
+            await app.Main.BackCommand.ExecuteAsync(null);
+        }
+
+        async Task ChooseAsync(string code, string expected)
+        {
+            box.SelectedItem = Language.All.Single(l => l.Code == code);
+            await TestApp.UntilAsync(() => app.VisibleTexts().Contains(expected));
+        }
+    }
+
+    [AvaloniaFact]
+    public void Arabic_dates_contain_no_direction_marks()
+    {
+        var culture = Language.All.Single(l => l.Code == "ar").Culture;
+        Assert.DoesNotContain('\u200F', new DateTime(2026, 12, 24).ToString("d", culture));
+    }
+
+    /// <summary>If this fails after a text change, tools/build-fonts.py has to be run again.</summary>
+    [AvaloniaFact]
+    public void Bundled_fonts_contain_every_character()
+    {
+        foreach (var language in Language.All)
+        {
+            var typefaces = new[] { FontWeight.Normal, FontWeight.Bold }.Select(weight =>
+                new[] { AppFonts.Inter, language.Font }.OfType<string>().Select(f =>
+                {
+                    Assert.True(FontManager.Current.TryGetGlyphTypeface(new Typeface(f, FontStyle.Normal, weight), out var glyphs));
+                    Assert.Equal(f[(f.IndexOf('#', StringComparison.Ordinal) + 1)..], glyphs.FamilyName);
+                    return glyphs;
+                }).ToList()).ToList();
+            var texts = Resources.Strings.ResourceManager.GetResourceSet(new CultureInfo(language.Code), true, true)!
+                .Cast<DictionaryEntry>().Select(e => (string)e.Value!).Append(language.Name);
+            var missing = texts.SelectMany(t => t.EnumerateRunes()).Distinct()
+                .Where(r => r.Value is not ('\n' or 0x200F or 0x2066 or 0x2069) && !typefaces.All(fonts => fonts.Any(f => f.CharacterToGlyphMap.ContainsGlyph(r.Value)))).ToList();
+            Assert.True(missing.Count == 0, $"{language.Code}: {string.Concat(missing)}");
         }
     }
 

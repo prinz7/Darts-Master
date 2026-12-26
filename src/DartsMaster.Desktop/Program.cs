@@ -1,4 +1,3 @@
-using System.Globalization;
 using Avalonia;
 using DartsMaster.Storage;
 using DartsMaster.UI;
@@ -10,13 +9,14 @@ public static class Program
     [STAThread]
     public static int Main(string[] args)
     {
-        // The app only has German texts so far. Numbers and dates should match them.
-        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentCulture =
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
         Composition? composition = null;
         App.ServiceFactory = () =>
         {
-            composition = new Composition(AppPaths.Create(DataFolder(args)));
+            var paths = AppPaths.Create(DataFolder(args));
+
+            // Before the database is opened, so that an error is already shown in the right language.
+            Texts.Use(Language.Find(new ClientConfigStore(paths.ConfigFile).Current.Language));
+            composition = new Composition(paths);
             _ = Task.Run(composition.StartNetworkAsync);
             return composition.Services;
         };
@@ -33,7 +33,7 @@ public static class Program
         }
     }
 
-    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().LogToTrace();
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>().UsePlatformDetect().WithAppFonts().LogToTrace();
 
     /// <summary>Folder for database and configuration: --data-dir, then DARTSMASTER_DATA_DIR, then the default.</summary>
     private static string? DataFolder(string[] args)

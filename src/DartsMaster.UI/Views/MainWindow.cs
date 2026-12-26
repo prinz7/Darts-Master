@@ -49,6 +49,8 @@ public sealed class StartErrorWindow : Window
         SizeToContent = SizeToContent.Height;
         Width = 520;
         CanResize = false;
+        FlowDirection = Texts.Language.FlowDirection;
+        FontFamily = Texts.Language.FontFamily;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         var close = new Button { Content = Strings.Main_Ok, HorizontalAlignment = HorizontalAlignment.Right, IsDefault = true };
         close.Click += (_, _) => Close();

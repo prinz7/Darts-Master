@@ -84,7 +84,7 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
 
     public override string Title => Strings.MatchSetup_Title;
 
-    public static IReadOnlyList<Option<GoalType>> GoalTypes { get; } = [new(GoalType.FirstTo, "First to"), new(GoalType.BestOf, "Best of")];
+    public static IReadOnlyList<Option<GoalType>> GoalTypes => [new(GoalType.FirstTo, Strings.Goal_FirstTo), new(GoalType.BestOf, Strings.Goal_BestOf)];
 
     public IReadOnlyList<Option<GoalType>> GoalOptions => GoalTypes;
 
@@ -143,7 +143,7 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
                     await Services.Matches.AbortAsync(session.SessionId);
                     await LoadActiveAsync();
                 }),
-                $"{session.StartedAt.LocalDateTime:g}: {string.Join(" – ", session.Names)}"));
+                Texts.Format("{0:g}: {1}", session.StartedAt.LocalDateTime, string.Join(" – ", session.Names))));
         }
 
         HasActive = Active.Count > 0;
@@ -224,7 +224,7 @@ public sealed record PlayerPanel(PlayerView Player, bool IsCurrent, bool ShowSet
 
     public string Checkout => Texts.Format(Strings.Match_Checkout, Texts.Number(Player.CheckoutRate, MetricFormat.Percent));
 
-    public string Last => Texts.Format(Strings.Match_Last, Player.LastVisit?.ToString(System.Globalization.CultureInfo.CurrentCulture) ?? "–", Player.DartsInLeg);
+    public string Last => Texts.Format(Strings.Match_Last, Player.LastVisit?.ToString(Texts.Culture) ?? "–", Player.DartsInLeg);
 }
 
 public sealed partial class MatchPlayViewModel : PageViewModel
@@ -317,12 +317,12 @@ public sealed partial class MatchPlayViewModel : PageViewModel
         Position = match.Config.Sets.Target > 1
             ? Texts.Format(Strings.Match_PositionSet, match.SetNo, match.LegNo)
             : Texts.Format(Strings.Match_PositionLeg, match.LegNo);
-        Hint = match.CheckoutHint.Count == 0 ? null : Texts.Darts(string.Join("   ", match.CheckoutHint));
+        Hint = match.CheckoutHint.Count == 0 ? null : Texts.Ltr(Texts.Darts(string.Join("   ", match.CheckoutHint)));
         var names = match.Players.ToDictionary(p => p.Seat, p => p.Name);
         History =
         [
             .. match.LegVisits.Reverse().Take(30).Select(v =>
-                $"{names[v.Seat]}:  {Texts.Darts(string.Join(" ", v.Darts))}  →  {(v.IsBust ? Strings.Match_Bust : v.Points)}  ({v.Remaining})"),
+                Texts.Ltr($"{names[v.Seat]}:  {Texts.Darts(string.Join(" ", v.Darts))}  →  {(v.IsBust ? Strings.Match_Bust : v.Points)}  ({v.Remaining})")),
         ];
         Winner = match.WinnerSeat is { } seat
             ? match.Players.Count > 1 ? Texts.Format(Strings.Match_Winner, names[seat]) : Strings.Match_Done

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>डेटाबेस पहले से उपयोग में है: {0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>डेटाबेस एक नए संस्करण का है: {0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Darts-Master सर्वर: जुड़े हुए डिवाइस का साझा डेटाबेस रखता है।
+
+  --data-dir &lt;फ़ोल्डर&gt;  डेटाबेस और कुंजी का फ़ोल्डर
+  --port &lt;संख्या&gt;  पोर्ट, डिफ़ॉल्ट 47180
+  --name &lt;नाम&gt;  दूसरे डिवाइस को दिखने वाला नाम
+  --pair  शुरू होते ही जोड़ने का कोड दिखाएँ
+  --help  यह सहायता
+
+चलते समय: “pair” नया कोड दिखाता है, “devices” जुड़े हुए डिवाइस,
+“remove &lt;संख्या&gt;” किसी एक की पहुँच हटाता है, “quit” सर्वर बंद करता है।</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>अमान्य विकल्प: {0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>कोई डिवाइस जुड़ा नहीं है।</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>यह Darts-Master का डेटाबेस नहीं है: {0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>जोड़ने का कोड: {0}
+पता: {1}, पोर्ट {2}
+{3:HH:mm} तक मान्य, केवल एक बार उपयोग योग्य।</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> या </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>पोर्ट {0} पहले से उपयोग में है।</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0} की पहुँच हटा दी गई है।</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>“{0}” पोर्ट {1} पर चल रहा है। डेटाबेस: {2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>शुरू नहीं हो सका: {0} {1}</value>
+  </data>
+</root>

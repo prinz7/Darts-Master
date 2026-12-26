@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>The database is already in use: {0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>The database comes from a newer version: {0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Darts-Master server: holds the shared database for paired devices.
+
+  --data-dir &lt;folder&gt;  folder for database and key
+  --port &lt;number&gt;      port, 47180 by default
+  --name &lt;name&gt;        name shown to other devices
+  --pair               show a pairing code right at startup
+  --help               this help
+
+While running: “pair” shows a new pairing code, “devices” the paired devices,
+“remove &lt;number&gt;” revokes access for one of them, “quit” stops the server.</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>Invalid argument: {0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>No paired devices.</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>Not a Darts-Master database: {0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>Pairing code: {0}
+Address:      {1}, port {2}
+Valid until {3:HH:mm}, can be used once.</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> or </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>Port {0} is already in use.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0} no longer has access.</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>“{0}” is running on port {1}. Database: {2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>Could not start: {0} {1}</value>
+  </data>
+</root>

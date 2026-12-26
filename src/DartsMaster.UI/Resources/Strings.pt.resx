@@ -1,0 +1,947 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Active_Abort" xml:space="preserve">
+    <value>Abandonar</value>
+  </data>
+  <data name="Active_Resume" xml:space="preserve">
+    <value>Retomar</value>
+  </data>
+  <data name="Active_Title" xml:space="preserve">
+    <value>Retomar</value>
+  </data>
+  <data name="Advance_ThreeDarts" xml:space="preserve">
+    <value>Três dardos por alvo</value>
+  </data>
+  <data name="Advance_UntilHit" xml:space="preserve">
+    <value>Até acertar</value>
+  </data>
+  <data name="Ask_Both" xml:space="preserve">
+    <value>Soma e resto</value>
+  </data>
+  <data name="Ask_Remaining" xml:space="preserve">
+    <value>Novo resto</value>
+  </data>
+  <data name="Ask_Sum" xml:space="preserve">
+    <value>Soma dos dardos</value>
+  </data>
+  <data name="BoardSetup_Title" xml:space="preserve">
+    <value>Treino com alvo</value>
+  </data>
+  <data name="Board_AbortAction" xml:space="preserve">
+    <value>Abandonar exercício</value>
+  </data>
+  <data name="Board_AbortConfirm" xml:space="preserve">
+    <value>Abandonar o exercício? Os dardos já lançados continuam a contar para as tuas estatísticas.</value>
+  </data>
+  <data name="Board_Advance" xml:space="preserve">
+    <value>Passar ao alvo seguinte</value>
+  </data>
+  <data name="Board_All" xml:space="preserve">
+    <value>Todos os exercícios</value>
+  </data>
+  <data name="Board_AnyRing" xml:space="preserve">
+    <value>Duplos e triplos também contam</value>
+  </data>
+  <data name="Board_Complete" xml:space="preserve">
+    <value>Terminar exercício</value>
+  </data>
+  <data name="Board_Count" xml:space="preserve">
+    <value>Número de restos</value>
+  </data>
+  <data name="Board_Done" xml:space="preserve">
+    <value>Conseguido!</value>
+  </data>
+  <data name="Board_Hit" xml:space="preserve">
+    <value>Acerto (Enter)</value>
+  </data>
+  <data name="Board_IncludeBull" xml:space="preserve">
+    <value>Terminar com o bull</value>
+  </data>
+  <data name="Board_Rest" xml:space="preserve">
+    <value>Resto</value>
+  </data>
+  <data name="Board_ScoreCheckout" xml:space="preserve">
+    <value>Fechados {0}   Dardos {1}</value>
+  </data>
+  <data name="Board_ScoreHits" xml:space="preserve">
+    <value>Acertos {0}   Dardos {1}   Taxa {2}</value>
+  </data>
+  <data name="Board_ScoreScoring" xml:space="preserve">
+    <value>Pontos {0}   Média {1}   Taxa {2}</value>
+  </data>
+  <data name="Board_Target" xml:space="preserve">
+    <value>Alvo</value>
+  </data>
+  <data name="Board_Visits" xml:space="preserve">
+    <value>Turnos</value>
+  </data>
+  <data name="Board_VisitsPerScore" xml:space="preserve">
+    <value>Turnos por resto</value>
+  </data>
+  <data name="Column_Darts" xml:space="preserve">
+    <value>Dardos</value>
+  </data>
+  <data name="Column_Errors" xml:space="preserve">
+    <value>Erros</value>
+  </data>
+  <data name="Column_FirstTry" xml:space="preserve">
+    <value>Certo à primeira</value>
+  </data>
+  <data name="Column_FrequentMiss" xml:space="preserve">
+    <value>Falha mais frequente</value>
+  </data>
+  <data name="Column_HitRate" xml:space="preserve">
+    <value>Taxa</value>
+  </data>
+  <data name="Column_Hits" xml:space="preserve">
+    <value>Acertos</value>
+  </data>
+  <data name="Column_MedianTime" xml:space="preserve">
+    <value>Tempo (mediana)</value>
+  </data>
+  <data name="Column_Range" xml:space="preserve">
+    <value>Intervalo</value>
+  </data>
+  <data name="Column_StartScore" xml:space="preserve">
+    <value>Pontuação inicial</value>
+  </data>
+  <data name="Column_Target" xml:space="preserve">
+    <value>Alvo</value>
+  </data>
+  <data name="Column_Task" xml:space="preserve">
+    <value>Tarefa</value>
+  </data>
+  <data name="Column_Tasks" xml:space="preserve">
+    <value>Tarefas</value>
+  </data>
+  <data name="Description_board_checkout" xml:space="preserve">
+    <value>Fecha restos aleatórios do intervalo que escolheres.</value>
+  </data>
+  <data name="Description_board_doubles" xml:space="preserve">
+    <value>Acerta nos duplos D1 a D20 por ordem.</value>
+  </data>
+  <data name="Description_board_scoring" xml:space="preserve">
+    <value>Lança um número fixo de turnos a um alvo e soma pontos.</value>
+  </data>
+  <data name="Description_board_singles" xml:space="preserve">
+    <value>Acerta nos números de 1 a 20 por ordem.</value>
+  </data>
+  <data name="Device_LastSync" xml:space="preserve">
+    <value>{0}, última sincronização {1:g}</value>
+  </data>
+  <data name="Device_NeverSynced" xml:space="preserve">
+    <value>{0}, ainda não sincronizado</value>
+  </data>
+  <data name="Device_RemoveAction" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Device_RemoveConfirm" xml:space="preserve">
+    <value>Retirar o acesso a “{0}”? Os dados já transferidos ficam em ambos os dispositivos.</value>
+  </data>
+  <data name="Edit_Copy" xml:space="preserve">
+    <value>Copiar</value>
+  </data>
+  <data name="Edit_Cut" xml:space="preserve">
+    <value>Cortar</value>
+  </data>
+  <data name="Edit_Paste" xml:space="preserve">
+    <value>Colar</value>
+  </data>
+  <data name="Error_ClientOutdated" xml:space="preserve">
+    <value>Atualiza o Darts-Master neste dispositivo. Versões (este dispositivo / anfitrião): {0}</value>
+  </data>
+  <data name="Error_ClockSkew" xml:space="preserve">
+    <value>Os relógios dos dois dispositivos diferem em {0}. Ao sincronizar, poderia prevalecer uma alteração mais antiga.</value>
+  </data>
+  <data name="Error_Conflict" xml:space="preserve">
+    <value>Os dados foram alterados entretanto. Tenta novamente.</value>
+  </data>
+  <data name="Error_DatabaseInUse" xml:space="preserve">
+    <value>A base de dados já está a ser usada por outra instância do Darts-Master:
+{0}</value>
+  </data>
+  <data name="Error_DatabaseTooNew" xml:space="preserve">
+    <value>A base de dados é de uma versão mais recente. Atualiza o Darts-Master.
+{0}</value>
+  </data>
+  <data name="Error_DeviceUnknown" xml:space="preserve">
+    <value>O anfitrião já não reconhece este dispositivo. Desfaz o emparelhamento e emparelha de novo.</value>
+  </data>
+  <data name="Error_HostIdentityChanged" xml:space="preserve">
+    <value>O anfitrião usa uma chave diferente da do emparelhamento. Por segurança, nada foi transferido. Se foi reinstalado, desfaz o emparelhamento e emparelha de novo.</value>
+  </data>
+  <data name="Error_HostOutdated" xml:space="preserve">
+    <value>Atualiza o Darts-Master no anfitrião. Versões (este dispositivo / anfitrião): {0}</value>
+  </data>
+  <data name="Error_HostUnreachable" xml:space="preserve">
+    <value>Não é possível contactar o anfitrião. Está ligado e na mesma rede?</value>
+  </data>
+  <data name="Error_NotADartsMasterHost" xml:space="preserve">
+    <value>Não há nenhum anfitrião do Darts-Master neste endereço.</value>
+  </data>
+  <data name="Error_NotADatabase" xml:space="preserve">
+    <value>O ficheiro não é uma base de dados do Darts-Master:
+{0}</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>O registo não foi encontrado.</value>
+  </data>
+  <data name="Error_PairingCodeInvalid" xml:space="preserve">
+    <value>O código de emparelhamento não corresponde a este anfitrião. Verifica o endereço e o código.</value>
+  </data>
+  <data name="Error_PairingRejected" xml:space="preserve">
+    <value>O código de emparelhamento está errado, expirou ou já foi usado. Mostra um novo no anfitrião.</value>
+  </data>
+  <data name="Error_PortInUse" xml:space="preserve">
+    <value>A porta {0} já está a ser usada. Escolhe outra.</value>
+  </data>
+  <data name="Filter_Opponents" xml:space="preserve">
+    <value>Adversários</value>
+  </data>
+  <data name="Filter_Period" xml:space="preserve">
+    <value>Período</value>
+  </data>
+  <data name="Goal_BestOf" xml:space="preserve">
+    <value>À melhor de</value>
+  </data>
+  <data name="Goal_FirstTo" xml:space="preserve">
+    <value>Primeiro a</value>
+  </data>
+  <data name="History_Aborted" xml:space="preserve">
+    <value>Abandonado</value>
+  </data>
+  <data name="History_Against" xml:space="preserve">
+    <value> contra {0}</value>
+  </data>
+  <data name="History_Details" xml:space="preserve">
+    <value>Os meus dardos</value>
+  </data>
+  <data name="History_Guest" xml:space="preserve">
+    <value>Convidado</value>
+  </data>
+  <data name="History_Lost" xml:space="preserve">
+    <value>Perdido</value>
+  </data>
+  <data name="History_Won" xml:space="preserve">
+    <value>Ganho</value>
+  </data>
+  <data name="Host_Add" xml:space="preserve">
+    <value>Adicionar dispositivo</value>
+  </data>
+  <data name="Host_Hint" xml:space="preserve">
+    <value>Outros dispositivos da tua rede doméstica podem sincronizar os seus dados com este através de uma ligação cifrada. Na primeira ativação, a firewall poderá pedir autorização.</value>
+  </data>
+  <data name="Host_Offer" xml:space="preserve">
+    <value>Endereço: {0}
+Porta: {1}
+Válido até às {2:t}, utilizável uma única vez</value>
+  </data>
+  <data name="Host_Or" xml:space="preserve">
+    <value> ou </value>
+  </data>
+  <data name="Host_Start" xml:space="preserve">
+    <value>Ligar</value>
+  </data>
+  <data name="Host_Stop" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="Host_Title" xml:space="preserve">
+    <value>Anfitrião para outros dispositivos</value>
+  </data>
+  <data name="In_Double" xml:space="preserve">
+    <value>Entrada com duplo</value>
+  </data>
+  <data name="In_Straight" xml:space="preserve">
+    <value>Entrada livre</value>
+  </data>
+  <data name="Main_Back" xml:space="preserve">
+    <value>‹ Voltar</value>
+  </data>
+  <data name="Main_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Main_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Main_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="MatchSetup_AddGuest" xml:space="preserve">
+    <value>Adicionar convidado</value>
+  </data>
+  <data name="MatchSetup_AddProfile" xml:space="preserve">
+    <value>Adicionar perfil</value>
+  </data>
+  <data name="MatchSetup_ChooseProfile" xml:space="preserve">
+    <value>Escolher perfil</value>
+  </data>
+  <data name="MatchSetup_Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="MatchSetup_Go" xml:space="preserve">
+    <value>Começar partida</value>
+  </data>
+  <data name="MatchSetup_GuestName" xml:space="preserve">
+    <value>Nome do convidado (opcional)</value>
+  </data>
+  <data name="MatchSetup_In" xml:space="preserve">
+    <value>Entrada</value>
+  </data>
+  <data name="MatchSetup_Legs" xml:space="preserve">
+    <value>Legs por set</value>
+  </data>
+  <data name="MatchSetup_Players" xml:space="preserve">
+    <value>Jogadores</value>
+  </data>
+  <data name="MatchSetup_PlayersHint" xml:space="preserve">
+    <value>O primeiro jogador começa. Também podes jogar sozinho.</value>
+  </data>
+  <data name="MatchSetup_Preset" xml:space="preserve">
+    <value>Modelo do Mundial da PDC</value>
+  </data>
+  <data name="MatchSetup_PresetNone" xml:space="preserve">
+    <value>Definições próprias</value>
+  </data>
+  <data name="MatchSetup_Sets" xml:space="preserve">
+    <value>Sets</value>
+  </data>
+  <data name="MatchSetup_Start" xml:space="preserve">
+    <value>Pontuação inicial</value>
+  </data>
+  <data name="MatchSetup_Title" xml:space="preserve">
+    <value>Preparar partida</value>
+  </data>
+  <data name="MatchSetup_TwoClear" xml:space="preserve">
+    <value>Set decisivo com dois legs de vantagem; com 5–5 decide um último leg</value>
+  </data>
+  <data name="Match_AbortAction" xml:space="preserve">
+    <value>Abandonar partida</value>
+  </data>
+  <data name="Match_AbortConfirm" xml:space="preserve">
+    <value>Abandonar a partida? Os dardos já lançados continuam a contar para as tuas estatísticas, mas a partida não poderá ser retomada.</value>
+  </data>
+  <data name="Match_Average" xml:space="preserve">
+    <value>Média {0}</value>
+  </data>
+  <data name="Match_Bust" xml:space="preserve">
+    <value>Rebentou</value>
+  </data>
+  <data name="Match_Checkout" xml:space="preserve">
+    <value>Duplos {0}</value>
+  </data>
+  <data name="Match_Complete" xml:space="preserve">
+    <value>Terminar partida</value>
+  </data>
+  <data name="Match_CompleteHint" xml:space="preserve">
+    <value>Enganaste-te a registar? “Anular” retira o último dardo.</value>
+  </data>
+  <data name="Match_Done" xml:space="preserve">
+    <value>Conseguido!</value>
+  </data>
+  <data name="Match_Hint" xml:space="preserve">
+    <value>Fecho</value>
+  </data>
+  <data name="Match_History" xml:space="preserve">
+    <value>Turnos deste leg</value>
+  </data>
+  <data name="Match_Last" xml:space="preserve">
+    <value>Último {0}   Dardos {1}</value>
+  </data>
+  <data name="Match_Legs" xml:space="preserve">
+    <value>Legs {0}</value>
+  </data>
+  <data name="Match_PauseHint" xml:space="preserve">
+    <value>“Voltar”, no canto superior, apenas interrompe a partida. Podes retomá-la mais tarde.</value>
+  </data>
+  <data name="Match_PositionLeg" xml:space="preserve">
+    <value>Leg {0}</value>
+  </data>
+  <data name="Match_PositionSet" xml:space="preserve">
+    <value>Set {0}, leg {1}</value>
+  </data>
+  <data name="Match_SetsLegs" xml:space="preserve">
+    <value>Sets {0}   Legs {1}</value>
+  </data>
+  <data name="Match_Starter" xml:space="preserve">
+    <value>Começou o leg</value>
+  </data>
+  <data name="Match_Winner" xml:space="preserve">
+    <value>{0} ganha!</value>
+  </data>
+  <data name="MentalSetup_Title" xml:space="preserve">
+    <value>Treino sem alvo</value>
+  </data>
+  <data name="Mental_Again" xml:space="preserve">
+    <value>Outra vez</value>
+  </data>
+  <data name="Mental_Ask" xml:space="preserve">
+    <value>Pede-se</value>
+  </data>
+  <data name="Mental_Done" xml:space="preserve">
+    <value>Série terminada</value>
+  </data>
+  <data name="Mental_Max" xml:space="preserve">
+    <value>Resto máximo</value>
+  </data>
+  <data name="Mental_MaxDarts" xml:space="preserve">
+    <value>Dardos disponíveis</value>
+  </data>
+  <data name="Mental_Min" xml:space="preserve">
+    <value>Resto mínimo</value>
+  </data>
+  <data name="Mental_Minutes" xml:space="preserve">
+    <value>Limite de tempo em minutos (0 = nenhum)</value>
+  </data>
+  <data name="Mental_Pause" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="Mental_Paused" xml:space="preserve">
+    <value>Em pausa. O tempo está parado.</value>
+  </data>
+  <data name="Mental_Progress" xml:space="preserve">
+    <value>Tarefa {0} de {1}</value>
+  </data>
+  <data name="Mental_ProgressOpen" xml:space="preserve">
+    <value>Tarefa {0}</value>
+  </data>
+  <data name="Mental_Right" xml:space="preserve">
+    <value>Certo!</value>
+  </data>
+  <data name="Mental_Score" xml:space="preserve">
+    <value>Resto</value>
+  </data>
+  <data name="Mental_Skip" xml:space="preserve">
+    <value>Saltar</value>
+  </data>
+  <data name="Mental_Skipped" xml:space="preserve">
+    <value>Saltada.</value>
+  </data>
+  <data name="Mental_SolutionCheckout" xml:space="preserve">
+    <value>Recomendado para {0}: {1}</value>
+  </data>
+  <data name="Mental_SolutionRemaining" xml:space="preserve">
+    <value>Soma {0}, resto {1}</value>
+  </data>
+  <data name="Mental_Submit" xml:space="preserve">
+    <value>Verificar (Enter)</value>
+  </data>
+  <data name="Mental_Summary" xml:space="preserve">
+    <value>{0} de {1} tarefas resolvidas
+Certas à primeira: {2}
+Erros: {3}
+Tempo por tarefa: {4}</value>
+  </data>
+  <data name="Mental_Tasks" xml:space="preserve">
+    <value>Tarefas (0 = sem limite)</value>
+  </data>
+  <data name="Mental_Wrong" xml:space="preserve">
+    <value>Não está certo, tenta outra vez.</value>
+  </data>
+  <data name="Menu_Board" xml:space="preserve">
+    <value>Treino com alvo</value>
+  </data>
+  <data name="Menu_BoardHint" xml:space="preserve">
+    <value>Simples, duplos, pontuação, fecho</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="Menu_Mental" xml:space="preserve">
+    <value>Treino sem alvo</value>
+  </data>
+  <data name="Menu_MentalHint" xml:space="preserve">
+    <value>Calcular e encontrar fechos</value>
+  </data>
+  <data name="Menu_Play" xml:space="preserve">
+    <value>Jogar</value>
+  </data>
+  <data name="Menu_PlayHint" xml:space="preserve">
+    <value>X01 contra outros ou sozinho</value>
+  </data>
+  <data name="Menu_PlayResume" xml:space="preserve">
+    <value>Retomar a partida em curso</value>
+  </data>
+  <data name="Menu_Profiles" xml:space="preserve">
+    <value>Mudar de perfil</value>
+  </data>
+  <data name="Menu_ProfilesHint" xml:space="preserve">
+    <value>Escolher, criar, editar</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>Definições</value>
+  </data>
+  <data name="Menu_SettingsHint" xml:space="preserve">
+    <value>Aplicação, base de dados e sincronização</value>
+  </data>
+  <data name="Menu_Statistics" xml:space="preserve">
+    <value>Estatísticas</value>
+  </data>
+  <data name="Menu_StatisticsHint" xml:space="preserve">
+    <value>Indicadores, histórico e progresso</value>
+  </data>
+  <data name="Menu_Title" xml:space="preserve">
+    <value>Menu principal</value>
+  </data>
+  <data name="Metric_Average" xml:space="preserve">
+    <value>Média de 3 dardos</value>
+  </data>
+  <data name="Metric_AverageRunDarts" xml:space="preserve">
+    <value>Dardos por série</value>
+  </data>
+  <data name="Metric_BestRunDarts" xml:space="preserve">
+    <value>Melhor série (dardos)</value>
+  </data>
+  <data name="Metric_BestScoringVisit" xml:space="preserve">
+    <value>Melhor turno (pontuação)</value>
+  </data>
+  <data name="Metric_BoardHitRate" xml:space="preserve">
+    <value>Acerto no alvo</value>
+  </data>
+  <data name="Metric_CheckoutAttempts" xml:space="preserve">
+    <value>Tentativas de fecho</value>
+  </data>
+  <data name="Metric_CheckoutFirstTry" xml:space="preserve">
+    <value>Fecho: certo à primeira</value>
+  </data>
+  <data name="Metric_CheckoutMedian" xml:space="preserve">
+    <value>Fecho: tempo (mediana)</value>
+  </data>
+  <data name="Metric_CheckoutRate" xml:space="preserve">
+    <value>Acerto nos duplos</value>
+  </data>
+  <data name="Metric_CheckoutSuccess" xml:space="preserve">
+    <value>Fechos conseguidos</value>
+  </data>
+  <data name="Metric_Count100" xml:space="preserve">
+    <value>100+</value>
+  </data>
+  <data name="Metric_Count140" xml:space="preserve">
+    <value>140+</value>
+  </data>
+  <data name="Metric_Count180" xml:space="preserve">
+    <value>180</value>
+  </data>
+  <data name="Metric_Count60" xml:space="preserve">
+    <value>60+</value>
+  </data>
+  <data name="Metric_Darts" xml:space="preserve">
+    <value>Dardos lançados</value>
+  </data>
+  <data name="Metric_ErrorsPerTask" xml:space="preserve">
+    <value>Erros por tarefa</value>
+  </data>
+  <data name="Metric_FirstNine" xml:space="preserve">
+    <value>Média dos primeiros 9</value>
+  </data>
+  <data name="Metric_FirstTry" xml:space="preserve">
+    <value>Certo à primeira</value>
+  </data>
+  <data name="Metric_HighFinish" xml:space="preserve">
+    <value>Fecho mais alto</value>
+  </data>
+  <data name="Metric_HighestVisit" xml:space="preserve">
+    <value>Turno mais alto</value>
+  </data>
+  <data name="Metric_Legs" xml:space="preserve">
+    <value>Legs</value>
+  </data>
+  <data name="Metric_LegsWon" xml:space="preserve">
+    <value>Legs ganhos</value>
+  </data>
+  <data name="Metric_Matches" xml:space="preserve">
+    <value>Partidas</value>
+  </data>
+  <data name="Metric_MeanTime" xml:space="preserve">
+    <value>Tempo por tarefa (média)</value>
+  </data>
+  <data name="Metric_MedianTime" xml:space="preserve">
+    <value>Tempo por tarefa (mediana)</value>
+  </data>
+  <data name="Metric_RemainingFirstTry" xml:space="preserve">
+    <value>Cálculo: certo à primeira</value>
+  </data>
+  <data name="Metric_RemainingMedian" xml:space="preserve">
+    <value>Cálculo: tempo (mediana)</value>
+  </data>
+  <data name="Metric_Runs" xml:space="preserve">
+    <value>Séries</value>
+  </data>
+  <data name="Metric_ScoringAverage" xml:space="preserve">
+    <value>Média de pontuação</value>
+  </data>
+  <data name="Metric_Sessions" xml:space="preserve">
+    <value>Sessões</value>
+  </data>
+  <data name="Metric_SessionsPerDay" xml:space="preserve">
+    <value>Sessões por dia</value>
+  </data>
+  <data name="Metric_Solved" xml:space="preserve">
+    <value>Resolvidas</value>
+  </data>
+  <data name="Metric_Tasks" xml:space="preserve">
+    <value>Tarefas</value>
+  </data>
+  <data name="Metric_Tripleless" xml:space="preserve">
+    <value>Turnos sem triplo</value>
+  </data>
+  <data name="Metric_Unchanged" xml:space="preserve">
+    <value>sem alteração</value>
+  </data>
+  <data name="Metric_WinRate" xml:space="preserve">
+    <value>Taxa de vitórias</value>
+  </data>
+  <data name="Mode_board_checkout" xml:space="preserve">
+    <value>Treino de fecho</value>
+  </data>
+  <data name="Mode_board_doubles" xml:space="preserve">
+    <value>Duplos por ordem</value>
+  </data>
+  <data name="Mode_board_scoring" xml:space="preserve">
+    <value>Pontuação</value>
+  </data>
+  <data name="Mode_board_singles" xml:space="preserve">
+    <value>Simples por ordem</value>
+  </data>
+  <data name="Mode_mental_checkout" xml:space="preserve">
+    <value>Encontrar o fecho</value>
+  </data>
+  <data name="Mode_mental_remaining" xml:space="preserve">
+    <value>Calcular o resto</value>
+  </data>
+  <data name="Mode_play_x01" xml:space="preserve">
+    <value>X01</value>
+  </data>
+  <data name="Opponents_All" xml:space="preserve">
+    <value>Todas as partidas</value>
+  </data>
+  <data name="Opponents_Solo" xml:space="preserve">
+    <value>Sozinho</value>
+  </data>
+  <data name="Opponents_Versus" xml:space="preserve">
+    <value>Contra outros</value>
+  </data>
+  <data name="Out_Double" xml:space="preserve">
+    <value>Saída com duplo</value>
+  </data>
+  <data name="Out_Master" xml:space="preserve">
+    <value>Saída master (duplo ou triplo)</value>
+  </data>
+  <data name="Out_Single" xml:space="preserve">
+    <value>Saída livre</value>
+  </data>
+  <data name="Pad_Double" xml:space="preserve">
+    <value>Duplo</value>
+  </data>
+  <data name="Pad_Keys" xml:space="preserve">
+    <value>Teclado: D ou T, depois o número e Enter. B = bull, 0 = falha, Backspace = anular.</value>
+  </data>
+  <data name="Pad_Miss" xml:space="preserve">
+    <value>Falha</value>
+  </data>
+  <data name="Pad_Triple" xml:space="preserve">
+    <value>Triplo</value>
+  </data>
+  <data name="Pad_Undo" xml:space="preserve">
+    <value>Anular</value>
+  </data>
+  <data name="Period_All" xml:space="preserve">
+    <value>Sempre</value>
+  </data>
+  <data name="Period_Month" xml:space="preserve">
+    <value>Últimos 30 dias</value>
+  </data>
+  <data name="Period_Quarter" xml:space="preserve">
+    <value>Últimos 90 dias</value>
+  </data>
+  <data name="Period_Week" xml:space="preserve">
+    <value>Últimos 7 dias</value>
+  </data>
+  <data name="Period_Year" xml:space="preserve">
+    <value>Últimos 365 dias</value>
+  </data>
+  <data name="Pick_Title" xml:space="preserve">
+    <value>Escolher ficheiro de base de dados</value>
+  </data>
+  <data name="Pick_Type" xml:space="preserve">
+    <value>Base de dados do Darts-Master</value>
+  </data>
+  <data name="Player_Guest" xml:space="preserve">
+    <value>Convidado, não é guardado</value>
+  </data>
+  <data name="Player_GuestName" xml:space="preserve">
+    <value>Convidado {0}</value>
+  </data>
+  <data name="Player_Profile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="Player_Remove" xml:space="preserve">
+    <value>Remover</value>
+  </data>
+  <data name="Player_Up" xml:space="preserve">
+    <value>Mover para cima</value>
+  </data>
+  <data name="Preset_Final" xml:space="preserve">
+    <value>Final</value>
+  </data>
+  <data name="Preset_Label" xml:space="preserve">
+    <value>{0} (primeiro a {1} sets)</value>
+  </data>
+  <data name="Preset_Quarter" xml:space="preserve">
+    <value>Quartos de final</value>
+  </data>
+  <data name="Preset_Round" xml:space="preserve">
+    <value>Ronda {0}</value>
+  </data>
+  <data name="Preset_Semi" xml:space="preserve">
+    <value>Meia-final</value>
+  </data>
+  <data name="Profile_Created" xml:space="preserve">
+    <value>criado em {0:g}</value>
+  </data>
+  <data name="Profile_Delete" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Profile_Deleted" xml:space="preserve">
+    <value>Eliminado</value>
+  </data>
+  <data name="Profile_Edit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Profile_Merge" xml:space="preserve">
+    <value>Juntar</value>
+  </data>
+  <data name="Profile_MergeAction" xml:space="preserve">
+    <value>Juntar</value>
+  </data>
+  <data name="Profile_MergeConfirm" xml:space="preserve">
+    <value>Atribuir a partir de agora todos os dados de “{0}” a “{1}”? Podes voltar a separá-los mais tarde.</value>
+  </data>
+  <data name="Profile_MergeWith" xml:space="preserve">
+    <value>Atribuir os dados a outro perfil…</value>
+  </data>
+  <data name="Profile_Merged" xml:space="preserve">
+    <value>Junto</value>
+  </data>
+  <data name="Profile_Open" xml:space="preserve">
+    <value>Abrir</value>
+  </data>
+  <data name="Profile_PurgeAction" xml:space="preserve">
+    <value>Eliminar definitivamente</value>
+  </data>
+  <data name="Profile_PurgeConfirm" xml:space="preserve">
+    <value>Eliminar definitivamente “{0}” e todas as partidas, treinos e estatísticas deste perfil? Na próxima sincronização desaparecem também dos outros dispositivos. Esta ação não pode ser anulada.</value>
+  </data>
+  <data name="Profile_Rename" xml:space="preserve">
+    <value>Mudar o nome</value>
+  </data>
+  <data name="Profile_Restore" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="Profiles_Create" xml:space="preserve">
+    <value>Criar</value>
+  </data>
+  <data name="Profiles_Inactive" xml:space="preserve">
+    <value>Perfis eliminados e juntos</value>
+  </data>
+  <data name="Profiles_MergeHint" xml:space="preserve">
+    <value>Os dispositivos estão emparelhados. Há dois perfis da mesma pessoa? Abre “Editar” e junta-os.</value>
+  </data>
+  <data name="Profiles_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Profiles_New" xml:space="preserve">
+    <value>Novo perfil</value>
+  </data>
+  <data name="Profiles_Title" xml:space="preserve">
+    <value>Escolher perfil</value>
+  </data>
+  <data name="Rule_AlreadyFinished" xml:space="preserve">
+    <value>A partida ou o exercício já terminou.</value>
+  </data>
+  <data name="Rule_BestOfEven" xml:space="preserve">
+    <value>“À melhor de” precisa de um número ímpar.</value>
+  </data>
+  <data name="Rule_DuplicatePlayer" xml:space="preserve">
+    <value>Um perfil só pode participar uma vez.</value>
+  </data>
+  <data name="Rule_FinalSetInvalid" xml:space="preserve">
+    <value>A regra do set decisivo não é válida.</value>
+  </data>
+  <data name="Rule_GoalRange" xml:space="preserve">
+    <value>Os sets e legs devem estar entre 1 e 99.</value>
+  </data>
+  <data name="Rule_MergeWithSelf" xml:space="preserve">
+    <value>Um perfil não pode ser junto consigo próprio.</value>
+  </data>
+  <data name="Rule_NameLength" xml:space="preserve">
+    <value>O nome deve ter entre 1 e 50 caracteres.</value>
+  </data>
+  <data name="Rule_NoCheckoutInRange" xml:space="preserve">
+    <value>Nenhum resto deste intervalo pode ser fechado.</value>
+  </data>
+  <data name="Rule_NoTaskLimit" xml:space="preserve">
+    <value>Indica um número de tarefas ou um limite de tempo.</value>
+  </data>
+  <data name="Rule_PlayerCount" xml:space="preserve">
+    <value>Podem participar de 1 a 8 jogadores.</value>
+  </data>
+  <data name="Rule_RangeInvalid" xml:space="preserve">
+    <value>O intervalo de valores não é válido.</value>
+  </data>
+  <data name="Rule_StartScoreRange" xml:space="preserve">
+    <value>A pontuação inicial deve estar entre 2 e 10001.</value>
+  </data>
+  <data name="Rule_TargetInvalid" xml:space="preserve">
+    <value>O alvo ou o número de turnos não é válido.</value>
+  </data>
+  <data name="Rule_UnknownMode" xml:space="preserve">
+    <value>Esta versão da aplicação não conhece este exercício.</value>
+  </data>
+  <data name="Score_All" xml:space="preserve">
+    <value>Todas as pontuações</value>
+  </data>
+  <data name="Settings_App" xml:space="preserve">
+    <value>Aplicação</value>
+  </data>
+  <data name="Settings_Backup" xml:space="preserve">
+    <value>Criar cópia de segurança</value>
+  </data>
+  <data name="Settings_BackupDone" xml:space="preserve">
+    <value>Cópia de segurança criada: {0}</value>
+  </data>
+  <data name="Settings_Database" xml:space="preserve">
+    <value>Base de dados</value>
+  </data>
+  <data name="Settings_Device" xml:space="preserve">
+    <value>Nome deste dispositivo (aplica-se no próximo arranque)</value>
+  </data>
+  <data name="Settings_Import" xml:space="preserve">
+    <value>Importar dados de outro ficheiro…</value>
+  </data>
+  <data name="Settings_ImportHint" xml:space="preserve">
+    <value>A importação acrescenta os dados em falta. Os existentes mantêm-se e o outro ficheiro não é alterado.</value>
+  </data>
+  <data name="Settings_Imported" xml:space="preserve">
+    <value>Registos importados: {0}</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Guardar</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>Guardado.</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Aspeto</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Definições</value>
+  </data>
+  <data name="Settings_Version" xml:space="preserve">
+    <value>Darts-Master {0}</value>
+  </data>
+  <data name="Setup_Exercise" xml:space="preserve">
+    <value>Exercício</value>
+  </data>
+  <data name="Setup_Out" xml:space="preserve">
+    <value>Saída</value>
+  </data>
+  <data name="Setup_Start" xml:space="preserve">
+    <value>Começar</value>
+  </data>
+  <data name="Statistics_Empty" xml:space="preserve">
+    <value>Ainda não há dados para esta seleção.</value>
+  </data>
+  <data name="Statistics_Title" xml:space="preserve">
+    <value>Estatísticas</value>
+  </data>
+  <data name="Sync_Address" xml:space="preserve">
+    <value>Endereço</value>
+  </data>
+  <data name="Sync_Anyway" xml:space="preserve">
+    <value>Sincronizar mesmo assim</value>
+  </data>
+  <data name="Sync_Code" xml:space="preserve">
+    <value>Código de emparelhamento</value>
+  </data>
+  <data name="Sync_Hint" xml:space="preserve">
+    <value>O anfitrião é o dispositivo em que está ligado “Anfitrião para outros dispositivos”. Aí, “Adicionar dispositivo” mostra o endereço e o código.</value>
+  </data>
+  <data name="Sync_Last" xml:space="preserve">
+    <value>Emparelhado com {0} ({1}), última sincronização {2:g}</value>
+  </data>
+  <data name="Sync_Never" xml:space="preserve">
+    <value>Emparelhado com {0} ({1}), ainda não sincronizado</value>
+  </data>
+  <data name="Sync_Now" xml:space="preserve">
+    <value>Sincronizar agora</value>
+  </data>
+  <data name="Sync_Pair" xml:space="preserve">
+    <value>Emparelhar</value>
+  </data>
+  <data name="Sync_Port" xml:space="preserve">
+    <value>Porta</value>
+  </data>
+  <data name="Sync_Result" xml:space="preserve">
+    <value>Sincronização concluída: {0} recebidos, {1} enviados.</value>
+  </data>
+  <data name="Sync_Running" xml:space="preserve">
+    <value>A sincronizar…</value>
+  </data>
+  <data name="Sync_Title" xml:space="preserve">
+    <value>Sincronizar com um anfitrião</value>
+  </data>
+  <data name="Sync_UnpairAction" xml:space="preserve">
+    <value>Desfazer emparelhamento</value>
+  </data>
+  <data name="Sync_UnpairConfirm" xml:space="preserve">
+    <value>Desfazer o emparelhamento? Os dados deste dispositivo mantêm-se.</value>
+  </data>
+  <data name="Tab_Board" xml:space="preserve">
+    <value>Com alvo</value>
+  </data>
+  <data name="Tab_History" xml:space="preserve">
+    <value>Histórico</value>
+  </data>
+  <data name="Tab_Mental" xml:space="preserve">
+    <value>Sem alvo</value>
+  </data>
+  <data name="Tab_Overview" xml:space="preserve">
+    <value>Resumo</value>
+  </data>
+  <data name="Tab_Play" xml:space="preserve">
+    <value>Partidas</value>
+  </data>
+  <data name="Table_BestLegs" xml:space="preserve">
+    <value>Melhores legs</value>
+  </data>
+  <data name="Table_Hardest" xml:space="preserve">
+    <value>Mais vezes erradas</value>
+  </data>
+  <data name="Table_Ranges" xml:space="preserve">
+    <value>Por intervalo de valores</value>
+  </data>
+  <data name="Table_Targets" xml:space="preserve">
+    <value>Acertos por alvo</value>
+  </data>
+  <data name="Theme_Dark" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="Theme_Light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Theme_System" xml:space="preserve">
+    <value>Como o sistema</value>
+  </data>
+</root>

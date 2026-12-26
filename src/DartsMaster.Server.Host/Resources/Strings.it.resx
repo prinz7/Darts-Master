@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>Il database è già in uso: {0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>Il database proviene da una versione più recente: {0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Server Darts-Master: contiene il database comune dei dispositivi associati.
+
+  --data-dir &lt;cartella&gt;  cartella del database e della chiave
+  --port &lt;numero&gt;        porta, 47180 per impostazione predefinita
+  --name &lt;nome&gt;          nome mostrato agli altri dispositivi
+  --pair                 mostra subito un codice di associazione all’avvio
+  --help                 questo aiuto
+
+Durante l’esecuzione: “pair” mostra un nuovo codice, “devices” i dispositivi
+associati, “remove &lt;numero&gt;” revoca l’accesso a uno di essi, “quit” termina.</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>Argomento non valido: {0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>Nessun dispositivo associato.</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>Non è un database di Darts-Master: {0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>Codice di associazione: {0}
+Indirizzo: {1}, porta {2}
+Valido fino alle {3:HH:mm}, utilizzabile una sola volta.</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> o </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>La porta {0} è già in uso.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0} non ha più accesso.</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>“{0}” è in esecuzione sulla porta {1}. Database: {2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>Avvio non riuscito: {0} {1}</value>
+  </data>
+</root>

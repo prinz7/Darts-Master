@@ -9,6 +9,10 @@
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
   <ItemGroup>
+    <AvaloniaResource Include="Assets/Fonts/*.ttf;Assets/Fonts/*.otf" />
+    <Content Include="Assets/Fonts/OFL.txt" Link="licenses/Noto-OFL.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
     <EmbeddedResource Update="Resources/Strings.resx">
       <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
       <StronglyTypedNamespace>DartsMaster.UI.Resources</StronglyTypedNamespace>

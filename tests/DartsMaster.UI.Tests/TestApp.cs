@@ -1,4 +1,3 @@
-using System.Globalization;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
@@ -22,8 +21,7 @@ public static class TestAppBuilder
 {
     public static AppBuilder BuildAvaloniaApp()
     {
-        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
-        return AppBuilder.Configure<App>().UseSkia().WithInterFont().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
+        return AppBuilder.Configure<App>().UseSkia().WithAppFonts().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false });
     }
 }
 
@@ -33,9 +31,9 @@ public sealed class TestApp : IAsyncDisposable
     private readonly string _folder = Directory.CreateTempSubdirectory("darts-ui-").FullName;
     private readonly Composition _composition;
 
-    private TestApp(TimeProvider? clock, Func<DartsServices, DartsServices>? replace)
+    private TestApp(string language, TimeProvider? clock, Func<DartsServices, DartsServices>? replace)
     {
-        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("de-DE");
+        Texts.Use(Language.Find(language));
         _composition = new Composition(AppPaths.Create(_folder), clock);
         Services = replace?.Invoke(_composition.Services) ?? _composition.Services;
         Main = new MainViewModel(Services) { ApplyTheme = ((App)Avalonia.Application.Current!).SetTheme };
@@ -49,9 +47,9 @@ public sealed class TestApp : IAsyncDisposable
     public DartsServices Services { get; }
 
     public static async Task<TestApp> StartAsync(
-        string? profile = "Anna", TimeProvider? clock = null, Func<DartsServices, DartsServices>? replace = null)
+        string? profile = "Anna", TimeProvider? clock = null, Func<DartsServices, DartsServices>? replace = null, string language = "de")
     {
-        var app = new TestApp(clock, replace);
+        var app = new TestApp(language, clock, replace);
         app.Window.Show();
         await app.Main.StartAsync();
         if (profile is not null)

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>La base de données est déjà utilisée : {0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>La base de données provient d’une version plus récente : {0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Serveur Darts-Master : contient la base de données commune des appareils associés.
+
+  --data-dir &lt;dossier&gt;  dossier de la base de données et de la clé
+  --port &lt;numéro&gt;       port, 47180 par défaut
+  --name &lt;nom&gt;          nom affiché sur les autres appareils
+  --pair                afficher un code d’association dès le démarrage
+  --help                cette aide
+
+En cours d’exécution : « pair » affiche un nouveau code, « devices » les appareils
+associés, « remove &lt;numéro&gt; » retire l’accès à l’un d’eux, « quit » arrête le serveur.</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>Argument non valide : {0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>Aucun appareil associé.</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>Ce n’est pas une base de données Darts-Master : {0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>Code d’association : {0}
+Adresse :            {1}, port {2}
+Valable jusqu’à {3:HH:mm}, utilisable une seule fois.</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> ou </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>Le port {0} est déjà utilisé.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0} n’a plus accès.</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>« {0} » fonctionne sur le port {1}. Base de données : {2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>Échec du démarrage : {0} {1}</value>
+  </data>
+</root>

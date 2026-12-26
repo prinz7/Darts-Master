@@ -1,4 +1,5 @@
 using Avalonia.Input;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DartsMaster.Application;
@@ -15,6 +16,14 @@ public abstract partial class PageViewModel(MainViewModel main) : ObservableObje
 
     /// <summary>Whether a back button is shown at the top.</summary>
     public virtual bool CanGoBack => true;
+
+    /// <summary>
+    /// Builds the page again in another language. Only pages without unsaved
+    /// state provide this, and only they offer the language selection.
+    /// </summary>
+    public virtual Func<PageViewModel>? Recreate => null;
+
+    public bool CanChooseLanguage => Recreate is not null;
 
     protected DartsServices Services => Main.Services;
 
@@ -39,6 +48,8 @@ public sealed partial class ConfirmViewModel(string text, string action, Action<
 
     public string Action { get; } = action;
 
+    public string CancelText { get; } = Strings.Main_Cancel;
+
     [RelayCommand]
     private void Accept() => done(true);
 
@@ -60,9 +71,23 @@ public sealed partial class MainViewModel(DartsServices services) : ObservableOb
     private string? _message;
 
     [ObservableProperty]
+    private Language _language = Texts.Language;
+
+    [ObservableProperty]
     private ConfirmViewModel? _confirm;
 
     public DartsServices Services { get; } = services;
+
+    public IReadOnlyList<Language> Languages => Language.All;
+
+    /// <summary>Right to left for Arabic.</summary>
+    public FlowDirection FlowDirection => Texts.Language.FlowDirection;
+
+    public FontFamily FontFamily => Texts.Language.FontFamily;
+
+    public string BackText => Strings.Main_Back;
+
+    public string LanguageText => Strings.Main_Language;
 
     public bool HasProfile => Profile is not null;
 
@@ -140,6 +165,32 @@ public sealed partial class MainViewModel(DartsServices services) : ObservableOb
         }
     }
 
+    partial void OnLanguageChanged(Language value) => _ = TryAsync(() => ChangeLanguageAsync(value));
+
+    private async Task ChangeLanguageAsync(Language language)
+    {
+        Texts.Use(language);
+        Services.Config.Update(c => c with { Language = language.Code });
+        OnPropertyChanged(nameof(FlowDirection));
+        OnPropertyChanged(nameof(FontFamily));
+        OnPropertyChanged(nameof(BackText));
+        OnPropertyChanged(nameof(LanguageText));
+        var old = Page;
+        if (old?.Recreate?.Invoke() is not { } page)
+        {
+            return;
+        }
+
+        await page.LoadAsync();
+        if (Page == old)
+        {
+            // Without the detour, the view would be kept for a page of the same type, along with its old texts.
+            old.Leave();
+            Page = null;
+            Page = page;
+        }
+    }
+
     [RelayCommand]
     private Task Back() => TryAsync(() => Page!.GoBackAsync());
 
@@ -163,6 +214,8 @@ public static class SettingKeys
 public sealed partial class MenuViewModel(MainViewModel main) : PageViewModel(main)
 {
     public override string Title => Strings.Menu_Title;
+
+    public override Func<PageViewModel> Recreate => () => new MenuViewModel(Main);
 
     public override bool CanGoBack => false;
 

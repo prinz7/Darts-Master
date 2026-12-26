@@ -2,21 +2,10 @@ using System.Globalization;
 using System.Runtime.InteropServices;
 using DartsMaster.Application;
 using DartsMaster.Server;
+using DartsMaster.Server.Host.Resources;
 using DartsMaster.Storage;
 
-const string Help = """
-    Darts-Master-Server: hält die gemeinsame Datenbank für gekoppelte Geräte.
-
-      --data-dir <Ordner>  Ordner für Datenbank und Schlüssel
-      --port <Nummer>      Port, Standard 47180
-      --name <Name>        Name, unter dem andere Geräte den Host sehen
-      --pair               beim Start gleich einen Kopplungscode anzeigen
-      --help               diese Hilfe
-
-    Im laufenden Betrieb: „pair“ zeigt einen neuen Kopplungscode, „devices“ die
-    gekoppelten Geräte, „remove <Nummer>“ entzieht einem den Zugang, „quit“ beendet.
-    """;
-
+// The texts follow the language of the system and fall back to English.
 string? folder = Environment.GetEnvironmentVariable("DARTSMASTER_DATA_DIR") is { Length: > 0 } value ? value : null;
 string? name = null;
 int? port = null;
@@ -42,10 +31,10 @@ for (var i = 0; i < args.Length; i++)
             pairAtStart = true;
             break;
         case "--help":
-            Console.WriteLine(Help);
+            Console.WriteLine(Strings.Help);
             return 0;
         default:
-            Console.Error.WriteLine($"Ungültige Angabe: {args[i]}\n\n{Help}");
+            Console.Error.WriteLine(Text(Strings.InvalidArgument, args[i]) + "\n\n" + Strings.Help);
             return 2;
     }
 }
@@ -72,7 +61,7 @@ try
     var stop = new TaskCompletionSource();
     using var terminate = PosixSignalRegistration.Create(PosixSignal.SIGTERM, Stop);
     using var interrupt = PosixSignalRegistration.Create(PosixSignal.SIGINT, Stop);
-    Console.WriteLine($"„{config.Current.DeviceName}“ läuft auf Port {host.Port}. Datenbank: {database.Path}");
+    Console.WriteLine(Text(Strings.Running, config.Current.DeviceName, host.Port, database.Path));
     if (pairAtStart)
     {
         ShowOffer(host);
@@ -92,23 +81,21 @@ catch (AppException e)
 {
     Console.Error.WriteLine(e.Error switch
     {
-        AppError.DatabaseInUse => $"Die Datenbank wird bereits verwendet: {e.Detail}",
-        AppError.DatabaseTooNew => $"Die Datenbank stammt von einer neueren Version: {e.Detail}",
-        AppError.NotADatabase => $"Keine Darts-Master-Datenbank: {e.Detail}",
-        AppError.PortInUse => $"Der Port {e.Detail} ist bereits belegt.",
-        _ => $"Start fehlgeschlagen: {e.Error} {e.Detail}",
+        AppError.DatabaseInUse => Text(Strings.DatabaseInUse, e.Detail),
+        AppError.DatabaseTooNew => Text(Strings.DatabaseTooNew, e.Detail),
+        AppError.NotADatabase => Text(Strings.NotADatabase, e.Detail),
+        AppError.PortInUse => Text(Strings.PortInUse, e.Detail),
+        _ => Text(Strings.StartFailed, e.Error, e.Detail),
     });
     return 1;
 }
 
+static string Text(string template, params object?[] args) => string.Format(CultureInfo.CurrentCulture, template, args);
+
 static void ShowOffer(HostController host)
 {
     var offer = host.CreateOffer();
-    Console.WriteLine($"""
-        Kopplungscode: {offer.Code}
-        Adresse:       {string.Join(" oder ", offer.Addresses)}, Port {offer.Port}
-        Gültig bis {offer.ExpiresAt.LocalDateTime:HH:mm} Uhr, einmal verwendbar.
-        """);
+    Console.WriteLine(Text(Strings.Offer, offer.Code, string.Join(Strings.Or, offer.Addresses), offer.Port, offer.ExpiresAt.LocalDateTime));
 }
 
 // Without a console (service) ReadLine returns null immediately. The server then keeps running without commands.
@@ -126,17 +113,17 @@ static async Task ReadCommandsAsync(HostController host, TaskCompletionSource st
                 ShowOffer(host);
                 break;
             case ["devices"]:
-                Console.WriteLine(devices.Count == 0 ? "Keine gekoppelten Geräte." : string.Join('\n', devices.Select((d, i) => $"{i + 1}: {d.Name} ({d.Platform})")));
+                Console.WriteLine(devices.Count == 0 ? Strings.NoDevices : string.Join('\n', devices.Select((d, i) => $"{i + 1}: {d.Name} ({d.Platform})")));
                 break;
             case ["remove", var text] when int.TryParse(text, out var number) && number >= 1 && number <= devices.Count:
                 await host.RemoveDeviceAsync(devices[number - 1].Id);
-                Console.WriteLine($"{devices[number - 1].Name} hat keinen Zugang mehr.");
+                Console.WriteLine(Text(Strings.Removed, devices[number - 1].Name));
                 break;
             case ["quit"]:
                 stop.TrySetResult();
                 return;
             default:
-                Console.WriteLine(Help);
+                Console.WriteLine(Strings.Help);
                 break;
         }
     }

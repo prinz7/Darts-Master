@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>قاعدة البيانات مستخدمة بالفعل: {0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>قاعدة البيانات من إصدار أحدث: {0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>خادم Darts-Master: يحتفظ بقاعدة البيانات المشتركة للأجهزة المقترنة.
+
+  --data-dir &lt;folder&gt;  مجلد قاعدة البيانات والمفتاح
+  --port &lt;number&gt;  المنفذ، افتراضيًا 47180
+  --name &lt;name&gt;  الاسم الظاهر للأجهزة الأخرى
+  --pair  عرض رمز اقتران عند التشغيل مباشرة
+  --help  هذه المساعدة
+
+أثناء التشغيل: يعرض «pair» رمزًا جديدًا، و«devices» الأجهزة المقترنة،
+ويلغي «remove &lt;number&gt;» وصول أحدها، ويوقف «quit» الخادم.</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>وسيط غير صالح: {0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>لا توجد أجهزة مقترنة.</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>ليست قاعدة بيانات Darts-Master: {0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>رمز الاقتران: {0}
+العنوان: {1}، المنفذ {2}
+صالح حتى {3:HH:mm}، ويُستخدم مرة واحدة.</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> أو </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>المنفذ {0} مستخدم بالفعل.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>لم يعد لدى {0} حق الوصول.</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>يعمل «{0}» على المنفذ {1}. قاعدة البيانات: {2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>تعذّر التشغيل: {0} {1}</value>
+  </data>
+</root>

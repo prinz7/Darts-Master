@@ -55,10 +55,10 @@ public sealed partial class BoardSetupViewModel(MainViewModel main) : PageViewMo
 
     public override string Title => Strings.BoardSetup_Title;
 
-    public static IReadOnlyList<Option<AdvanceRule>> AdvanceRules { get; } =
+    public static IReadOnlyList<Option<AdvanceRule>> AdvanceRules =>
         [new(AdvanceRule.UntilHit, Strings.Advance_UntilHit), new(AdvanceRule.ThreeDarts, Strings.Advance_ThreeDarts)];
 
-    public static IReadOnlyList<Option<string>> TargetList { get; } =
+    public static IReadOnlyList<Option<string>> TargetList =>
         [.. Dart.Fields.OrderByDescending(d => d.Multiplier).ThenByDescending(d => d.Segment).Select(d => new Option<string>(d.ToString(), Texts.Darts(d.ToString())))];
 
     public IReadOnlyList<Option<AdvanceRule>> AdvanceOptions => AdvanceRules;
@@ -107,7 +107,7 @@ public sealed partial class BoardSetupViewModel(MainViewModel main) : PageViewMo
                     await Services.Board.AbortAsync(session.SessionId);
                     await LoadActiveAsync();
                 }),
-                $"{session.StartedAt.LocalDateTime:g}: {Texts.Mode(session.ModeKey)}"));
+                Texts.Format("{0:g}: {1}", session.StartedAt.LocalDateTime, Texts.Mode(session.ModeKey))));
         }
 
         HasActive = Active.Count > 0;
@@ -255,11 +255,11 @@ public sealed partial class BoardPlayViewModel : PageViewModel
         _board = board;
         IsFinished = board.IsFinished;
         Pad.IsEnabled = !board.IsFinished;
-        Goal = board.IsFinished ? "✓" : board.Rest?.ToString(System.Globalization.CultureInfo.CurrentCulture) ?? board.Target?.Replace("D25", "Bull", StringComparison.Ordinal) ?? "";
-        Progress = $"{Math.Min(board.Index + 1, board.Total)} / {board.Total}";
+        Goal = board.IsFinished ? "✓" : board.Rest?.ToString(Texts.Culture) ?? board.Target?.Replace("D25", "Bull", StringComparison.Ordinal) ?? "";
+        Progress = Texts.Ltr($"{Math.Min(board.Index + 1, board.Total)} / {board.Total}");
         ProgressValue = 100.0 * board.Index / board.Total;
         Slots = [.. Enumerable.Range(0, 3).Select(i => i < board.CurrentDarts.Count ? Texts.Darts(board.CurrentDarts[i]) : "·")];
-        Hint = board.CheckoutHint.Count == 0 ? null : Texts.Darts(string.Join("   ", board.CheckoutHint));
+        Hint = board.CheckoutHint.Count == 0 ? null : Texts.Ltr(Texts.Darts(string.Join("   ", board.CheckoutHint)));
         var rate = Texts.Number(board.DartIndex == 0 ? null : (double)board.Hits / board.DartIndex, MetricFormat.Percent);
         Score = board.ModeKey switch
         {

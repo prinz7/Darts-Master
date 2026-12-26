@@ -57,9 +57,19 @@ Consequence: the history later only shows the player's own visits, not those of 
 
 Anything evaluated across modes gets columns: darts, times, hits, points. Anything only one mode understands, such as its configuration or task, is stored next to it as JSON. The format of the JSON belongs to `mode_key` and `mode_version`.
 
-## D-12 Texts translatable from the start (proposal)
+## D-12 Texts in several languages
 
-The user interface starts out in German, and its texts are kept in resource files. Code, comments, tables, keys and project documentation are in English.
+The user interface is available in Arabic, Chinese, English, French, German, Hindi, Italian, Japanese, Portuguese and Spanish. Its texts are kept in resource files; English is the fallback for everything else.
+
+- **Per device:** The language is stored in `client.json`, not in the database. It is therefore already known when the database cannot be opened, and is not synced to other devices.
+- **Without a choice** the language of the system applies.
+- **Switching** is possible in the main menu and the profile selection. Both pages have no unsaved state and are simply built again; all other pages are created anew when opened.
+- **Flags are drawn**, because Windows does not show flag emojis. Where a language is spoken in many countries, the flag matches the variant used: Portugal for Portuguese, China for simplified characters. Arabic has no flag of its own and shows that of the United Arab Emirates, whose number and date formats are used.
+- **Fonts are bundled** for Arabic, Hindi, Chinese and Japanese (Noto, SIL Open Font License), because Linux systems often lack them. The Chinese and Japanese ones only contain the characters used in the texts, which saves about 40 MB. Other characters, for example in names, come from the system.
+- **Arabic runs from right to left**, including the layout. The dart pad, the order of the darts and the charts stay left to right.
+- **The headless server** follows the language of the system.
+
+Code, comments, tables, keys and project documentation are in English.
 
 ## D-13 Own trend chart instead of a library
 

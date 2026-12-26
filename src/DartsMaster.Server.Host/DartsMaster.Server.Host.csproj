@@ -4,6 +4,14 @@
     <AssemblyName>darts-master-server</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Update="Resources/Strings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>DartsMaster.Server.Host.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../DartsMaster.Server/DartsMaster.Server.csproj" />
     <ProjectReference Include="../DartsMaster.Storage/DartsMaster.Storage.csproj" />
   </ItemGroup>

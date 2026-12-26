@@ -68,7 +68,7 @@ public sealed partial class ProfileItem(ProfilesViewModel owner, ProfileDto prof
     }
 }
 
-public sealed partial class ProfilesViewModel(MainViewModel main, string? hint = null) : PageViewModel(main)
+public sealed partial class ProfilesViewModel(MainViewModel main, bool showMergeHint = false) : PageViewModel(main)
 {
     [ObservableProperty]
     private string _newName = "";
@@ -80,7 +80,9 @@ public sealed partial class ProfilesViewModel(MainViewModel main, string? hint =
 
     public override bool CanGoBack => Main.HasProfile;
 
-    public string? Hint { get; } = hint;
+    public override Func<PageViewModel> Recreate => () => new ProfilesViewModel(Main, showMergeHint) { NewName = NewName };
+
+    public string? Hint { get; } = showMergeHint ? Strings.Profiles_MergeHint : null;
 
     public ObservableCollection<ProfileItem> Profiles { get; } = [];
 
@@ -95,7 +97,7 @@ public sealed partial class ProfilesViewModel(MainViewModel main, string? hint =
         {
             Profiles.Add(new ProfileItem(this, profile, duplicates.Contains(profile.Name))
             {
-                MergeTargets = [.. active.Where(p => p.Id != profile.Id).Select(p => new Option<Guid>(p.Id, duplicates.Contains(p.Name) ? $"{p.Name} ({p.CreatedAt.LocalDateTime:g})" : p.Name))],
+                MergeTargets = [.. active.Where(p => p.Id != profile.Id).Select(p => new Option<Guid>(p.Id, duplicates.Contains(p.Name) ? Texts.Format("{0} ({1:g})", p.Name, p.CreatedAt.LocalDateTime) : p.Name))],
             });
         }
 

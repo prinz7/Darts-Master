@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DatabaseInUse" xml:space="preserve">
+    <value>Die Datenbank wird bereits verwendet: {0}</value>
+  </data>
+  <data name="DatabaseTooNew" xml:space="preserve">
+    <value>Die Datenbank stammt von einer neueren Version: {0}</value>
+  </data>
+  <data name="Help" xml:space="preserve">
+    <value>Darts-Master-Server: hält die gemeinsame Datenbank für gekoppelte Geräte.
+
+  --data-dir &lt;Ordner&gt;  Ordner für Datenbank und Schlüssel
+  --port &lt;Nummer&gt;      Port, Standard 47180
+  --name &lt;Name&gt;        Name, unter dem andere Geräte den Host sehen
+  --pair               beim Start gleich einen Kopplungscode anzeigen
+  --help               diese Hilfe
+
+Im laufenden Betrieb: „pair“ zeigt einen neuen Kopplungscode, „devices“ die
+gekoppelten Geräte, „remove &lt;Nummer&gt;“ entzieht einem den Zugang, „quit“ beendet.</value>
+  </data>
+  <data name="InvalidArgument" xml:space="preserve">
+    <value>Ungültige Angabe: {0}</value>
+  </data>
+  <data name="NoDevices" xml:space="preserve">
+    <value>Keine gekoppelten Geräte.</value>
+  </data>
+  <data name="NotADatabase" xml:space="preserve">
+    <value>Keine Darts-Master-Datenbank: {0}</value>
+  </data>
+  <data name="Offer" xml:space="preserve">
+    <value>Kopplungscode: {0}
+Adresse:       {1}, Port {2}
+Gültig bis {3:HH:mm} Uhr, einmal verwendbar.</value>
+  </data>
+  <data name="Or" xml:space="preserve">
+    <value> oder </value>
+  </data>
+  <data name="PortInUse" xml:space="preserve">
+    <value>Der Port {0} ist bereits belegt.</value>
+  </data>
+  <data name="Removed" xml:space="preserve">
+    <value>{0} hat keinen Zugang mehr.</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>„{0}“ läuft auf Port {1}. Datenbank: {2}</value>
+  </data>
+  <data name="StartFailed" xml:space="preserve">
+    <value>Start fehlgeschlagen: {0} {1}</value>
+  </data>
+</root>

@@ -17,7 +17,7 @@
 </div>
 
 > [!NOTE]
-> The user interface is currently in German only. This page gives the German label in brackets wherever it helps you find something. The screenshots show invented players.
+> The app is available in ten languages. The screenshots show invented players.
 
 ## Contents
 
@@ -28,6 +28,7 @@
 - [Training without a board](#training-without-a-board)
 - [Statistics](#statistics)
 - [Profiles and guests](#profiles-and-guests)
+- [Languages](#languages)
 - [Several devices](#several-devices)
 - [Your data](#your-data)
 - [Development](#development)
@@ -40,6 +41,7 @@
 | 🏋️ **Training with a board** | singles, doubles, scoring and checkout practice |
 | 🧠 **Training without a board** | work out remaining scores and find checkout routes against the clock |
 | 📈 **Statistics** | averages, checkout rate, hit patterns and more, with filters, comparisons and trends |
+| 🌍 **Ten languages** | with a language selection in the main menu, including right-to-left layout for Arabic |
 | 🔄 **Several devices** | encrypted sync in your home network, paired with a code |
 | 🔒 **Private** | one local database file, no account, no cloud |
 
@@ -72,7 +74,7 @@ On the first start you create a profile. After that, the app always opens the pr
 
 ## Play
 
-*Menu: Spielen*
+*Menu: Play*
 
 - **Any X01 format:** 301, 501, 701 or any start score, straight or double in, single, double or master out, sets and legs as "first to" or "best of".
 - **World Championship preset:** pick a round of the PDC World Championship and the format is filled in for you.
@@ -99,14 +101,14 @@ On the first start you create a profile. After that, the app always opens the pr
 
 ## Training with a board
 
-*Menu: Training mit Dartboard*
+*Menu: Training with a board*
 
 | Exercise | What you do |
 |---|---|
-| **Singles in order** (Singles der Reihe nach) | hit 1 to 20, optionally followed by bull; doubles and triples can count as well |
-| **Doubles in order** (Doubles der Reihe nach) | hit D1 to D20, optionally followed by bull |
+| **Singles in order** | hit 1 to 20, optionally followed by bull; doubles and triples can count as well |
+| **Doubles in order** | hit D1 to D20, optionally followed by bull |
 | **Scoring** | throw a fixed number of visits at a target of your choice, such as T20 |
-| **Checkout practice** (Checkout-Training) | finish random scores from a range you choose |
+| **Checkout practice** | finish random scores from a range you choose |
 
 For singles and doubles you decide whether to stay on a target until you hit it or to throw exactly three darts at each. Exercises can be interrupted and resumed, just like matches.
 
@@ -116,10 +118,10 @@ For singles and doubles you decide whether to stay on a target until you hit it 
 
 ## Training without a board
 
-*Menu: Training ohne Dartboard*
+*Menu: Training without a board*
 
-- **Work out the remaining score** (Restscore rechnen): you see a score and three darts and enter the sum, the new score or both.
-- **Find the checkout** (Checkout finden): you see a score and enter a route. Every valid route counts, and the app then shows a recommended one.
+- **Work out the remaining score**: you see a score and three darts and enter the sum, the new score or both.
+- **Find the checkout**: you see a score and enter a route. Every valid route counts, and the app then shows a recommended one.
 
 You choose the score range and either a number of tasks or a time limit. The app measures your time and your errors, and the pause button stops the clock.
 
@@ -129,7 +131,7 @@ You choose the score range and either a number of tasks or a time limit. The app
 
 ## Statistics
 
-*Menu: Statistiken*
+*Menu: Statistics*
 
 <div align="center">
 <picture>
@@ -158,13 +160,26 @@ All metrics are calculated from the individual darts. [Modes and statistics](doc
 - **Deleted** profiles can be restored until you delete them permanently.
 - **Guests** can join any match. Their names and darts are removed as soon as the match ends; only the fact that you played against a guest and the result remain.
 
+## Languages
+
+The app starts in the language of your system, or in English if it does not support that language. You can change it at the top right of the main menu and the profile selection. The change takes effect immediately, applies to this device and also adjusts number and date formats.
+
+Available are Arabic (العربية), Chinese (简体中文), English, French (Français), German (Deutsch), Hindi (हिन्दी), Italian (Italiano), Japanese (日本語), Portuguese (Português) and Spanish (Español). The fonts needed for them are included.
+
+> [!NOTE]
+> The translations have not been checked by native speakers yet. Corrections are very welcome.
+
+<div align="center">
+<img src="docs/images/languages.png" width="700" alt="Main menu with the open language selection showing the flags and names of the ten languages">
+</div>
+
 ## Several devices
 
 Each device has its own complete database and works offline. When the devices see each other, they exchange what is missing.
 
-1. On one device, open the settings (Einstellungen) and switch on the **host** (Host für andere Geräte: Einschalten).
-2. Choose **add device** (Gerät hinzufügen). The host shows its address and a one-time code.
-3. Enter both on the other device under **sync with a host** (Mit einem Host abgleichen).
+1. On one device, open the settings and switch on **Host for other devices**.
+2. Choose **Add device**. The host shows its address and a one-time code.
+3. Enter both on the other device under **Sync with a host**.
 
 From then on, the devices sync automatically at startup and after every session. All connections are encrypted, and there are no certificates to install. The QR code is intended for the planned Android app.
 
@@ -192,7 +207,7 @@ dotnet run --project src/DartsMaster.Server.Host -- --pair
 | `--name <name>` | name shown to other devices |
 | `--pair` | show a pairing code right at startup |
 
-While it is running, `pair` shows a new code, `devices` lists the paired devices, `remove <number>` revokes access and `quit` stops the server. Use the same user account or `--data-dir` only for one instance at a time, because a database can only be opened once.
+The console texts follow the language of the system. While the server is running, `pair` shows a new code, `devices` lists the paired devices, `remove <number>` revokes access and `quit` stops the server. Use the same user account or `--data-dir` only for one instance at a time, because a database can only be opened once.
 
 ## Your data
 
@@ -203,7 +218,7 @@ Everything is stored in a single SQLite file:
 | Linux | `~/.local/share/DartsMaster/darts.db` | `~/.config/DartsMaster/` |
 | Windows | `%LOCALAPPDATA%\DartsMaster\darts.db` | `%APPDATA%\DartsMaster\` |
 
-- The settings show the path and create a **backup** (Sicherung erstellen) at the push of a button. The app also makes one before every change to the database format.
+- The settings show the path and create a **backup** at the push of a button. The app also makes one before every change to the database format.
 - With `--data-dir <folder>` or the environment variable `DARTSMASTER_DATA_DIR`, both locations move to a folder of your choice.
 
 ## Development
@@ -229,6 +244,8 @@ The screenshots on this page are created from invented data by a test:
 DARTS_README_IMAGES="$PWD/docs/images" dotnet test tests/DartsMaster.UI.Tests --filter ReadmeScreenshots
 ```
 
+**Adding a language:** copy `src/DartsMaster.UI/Resources/Strings.resx` to `Strings.xx.resx` and translate it, add the language to `Language.cs` and `SatelliteResourceLanguages` in `Directory.Build.props`, and draw its flag in `FlagIcon.cs`. Scripts that are not Latin also need a font, see `tools/build-fonts.py`. Run this script again after changing Chinese or Japanese texts. The server has its own texts in `src/DartsMaster.Server.Host/Resources`. Tests check that every language of the app is complete and that the fonts contain all characters.
+
 More background:
 
 - [Project plan and status](docs/PLAN.md)
@@ -240,4 +257,4 @@ More background:
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The bundled Noto fonts are licensed under the [SIL Open Font License](src/DartsMaster.UI/Assets/Fonts/OFL.txt).
