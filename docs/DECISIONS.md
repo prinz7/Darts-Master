@@ -134,4 +134,4 @@ Two devices should show and control the same match. The host therefore offers th
 - **Scanner:** The app reads the camera itself and decodes the QR code with ZXing.Net. Google's ready-made scanner would be less code but needs Google Play services, which not every device has. Pictures are neither stored nor sent.
 - **Android 9 (API 28) or later**, which covers almost all devices in use.
 - **No cloud backup:** Android would otherwise upload the database to the user's Google account. That contradicts "no cloud", and restored access data would let two devices appear as the same one. The data is safe on the host after a sync.
-- **APK instead of the Play Store:** The package is offered with the other downloads. The Play Store needs a paid account and can be added later.
+- **Two ways to install:** The APK is offered with the other downloads. For Google Play there is an app bundle, signed on delivery with a key that belongs only to this app and is kept by Google.

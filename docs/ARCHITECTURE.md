@@ -224,10 +224,21 @@ The code is public on GitHub under the MIT licence (`prinz7/Darts-Master`), and 
 
 ### Signing key for Android
 
-Android only installs signed packages, and updates only if they are signed with the same key. The key is therefore created once and must be kept safe. If it is lost, users have to uninstall the app, including its data, before they can install a new version.
+Android only installs signed packages, and updates only if they are signed with the same key. Darts-Master has its own key, which is created once and kept outside the repository:
 
 ```bash
 keytool -genkeypair -keystore darts-master.keystore -alias darts-master -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Darts-Master"
 ```
 
-The release workflow expects two GitHub secrets: `ANDROID_KEYSTORE_BASE64` (output of `base64 -w0 darts-master.keystore`) and `ANDROID_KEYSTORE_PASSWORD`. The key file does not belong in the repository. `tools/package/android.sh` builds the same package locally.
+`tools/package/android.sh <version>` builds two packages with it:
+
+| Package | For | Signature on the phone |
+|---|---|---|
+| `.apk` | direct installation, attached to the GitHub release | this key. If it is lost, no more updates are possible. |
+| `.aab` | upload to Google Play | a key that Google creates and keeps. The own key only proves who uploads (upload key) and can be reset in the Play Console. |
+
+Because the signatures differ, a phone cannot switch between the two sources without uninstalling the app, which deletes its data. Sync with a host first.
+
+The release workflow expects two GitHub secrets: `ANDROID_KEYSTORE_BASE64` (output of `base64 -w0 darts-master.keystore`) and `ANDROID_KEYSTORE_PASSWORD`. The app bundle is an artifact of the workflow run and not part of the release.
+
+Google Play accepts every version number only once. `0.8.0` becomes 800, so every upload needs a new version.
