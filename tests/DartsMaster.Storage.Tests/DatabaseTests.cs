@@ -40,6 +40,11 @@ public class DatabaseTests
         File.WriteAllText(text, new string('x', 5000));
         Assert.Equal(AppError.NotADatabase, Assert.Throws<AppException>(() => DartsDatabase.Open(text, db.Device)).Error);
         Assert.Equal(5000, new FileInfo(text).Length);
+        if (OperatingSystem.IsLinux())
+        {
+            // An open handle would lock the refused file on Windows.
+            Assert.DoesNotContain(new DirectoryInfo("/proc/self/fd").GetFiles(), f => f.LinkTarget == text);
+        }
 
         Execute(db.File, "PRAGMA user_version = 1");
         db.Reopen();

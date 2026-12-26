@@ -181,13 +181,22 @@ public sealed class DartsDatabase : IDisposable
             Pooling = false,
             ForeignKeys = true,
         }.ToString());
-        connection.Open();
-        if (mode != SqliteOpenMode.ReadOnly)
+        try
         {
-            connection.Execute("PRAGMA journal_mode = DELETE; PRAGMA synchronous = FULL; PRAGMA secure_delete = ON;");
-        }
+            connection.Open();
+            if (mode != SqliteOpenMode.ReadOnly)
+            {
+                connection.Execute("PRAGMA journal_mode = DELETE; PRAGMA synchronous = FULL; PRAGMA secure_delete = ON;");
+            }
 
-        return connection;
+            return connection;
+        }
+        catch
+        {
+            // Otherwise the refused file stays open and Windows keeps it locked.
+            connection.Dispose();
+            throw;
+        }
     }
 
     private static List<(int, string, string, string)> LoadMigrations()
