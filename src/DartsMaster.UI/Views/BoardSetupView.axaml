@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.BoardSetupView"
+             x:DataType="vm:BoardSetupViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="900" Margin="20">
+      <StackPanel Spacing="8" IsVisible="{Binding HasActive}">
+        <TextBlock Classes="section" Text="{x:Static l:Strings.Active_Title}" />
+        <ItemsControl ItemsSource="{Binding Active}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ActiveItem">
+              <Border Classes="card" Margin="0,0,0,8">
+                <DockPanel>
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="primary" Content="{x:Static l:Strings.Active_Resume}" Command="{Binding ResumeCommand}" />
+                    <Button Content="{x:Static l:Strings.Active_Abort}" Command="{Binding AbortCommand}" />
+                  </StackPanel>
+                  <TextBlock Classes="wrap" Text="{Binding Label}" VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <StackPanel Classes="field">
+            <TextBlock Text="{x:Static l:Strings.Setup_Exercise}" />
+            <ComboBox SelectedItem="{Binding Mode}" ItemsSource="{Binding Modes}" />
+          </StackPanel>
+          <TextBlock Classes="muted wrap" Text="{Binding Description}" Margin="0,0,0,8" />
+          <WrapPanel IsVisible="{Binding IsSequence}">
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Board_Advance}" />
+              <ComboBox SelectedItem="{Binding Advance}" ItemsSource="{Binding AdvanceOptions}" />
+            </StackPanel>
+            <StackPanel>
+              <CheckBox IsChecked="{Binding IncludeBull}" Content="{x:Static l:Strings.Board_IncludeBull}" />
+              <CheckBox IsChecked="{Binding AnyRing}"
+                        IsVisible="{Binding IsSingles}"
+                        Content="{x:Static l:Strings.Board_AnyRing}" />
+            </StackPanel>
+          </WrapPanel>
+          <WrapPanel IsVisible="{Binding IsScoring}">
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Board_Target}" />
+              <ComboBox SelectedItem="{Binding Target}" ItemsSource="{Binding TargetOptions}" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Board_Visits}" />
+              <NumericUpDown Value="{Binding Visits}" Minimum="1" Maximum="1000" Increment="5" />
+            </StackPanel>
+          </WrapPanel>
+          <WrapPanel IsVisible="{Binding IsCheckout}">
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Board_Count}" />
+              <NumericUpDown Value="{Binding Count}" Minimum="1" Maximum="200" Increment="5" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Mental_Min}" />
+              <NumericUpDown Value="{Binding Min}" Minimum="2" Maximum="180" Increment="10" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Mental_Max}" />
+              <NumericUpDown Value="{Binding Max}" Minimum="2" Maximum="180" Increment="10" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Board_VisitsPerScore}" />
+              <NumericUpDown Value="{Binding VisitsPerScore}" Minimum="1" Maximum="10" Increment="1" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Setup_Out}" />
+              <ComboBox SelectedItem="{Binding Out}" ItemsSource="{Binding OutOptions}" />
+            </StackPanel>
+          </WrapPanel>
+          <Button Classes="primary" Content="{x:Static l:Strings.Setup_Start}" Command="{Binding StartCommand}" MinWidth="160" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

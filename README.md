@@ -1,0 +1,243 @@
+<div align="center">
+
+# 🎯 Darts-Master
+
+**Play, practise and see your darts improve – on Windows and Linux, with all your data on your own device.**
+
+[![CI](https://github.com/prinz7/Darts-Master/actions/workflows/ci.yml/badge.svg)](https://github.com/prinz7/Darts-Master/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0b6b3a.svg)](LICENSE)
+![.NET 10](https://img.shields.io/badge/.NET-10-512bd4.svg)
+![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux-555.svg)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/match-dark.png">
+  <img src="docs/images/match.png" width="820" alt="Match between Anna and Ben with remaining scores, checkout suggestion, dart entry pad and list of visits">
+</picture>
+
+</div>
+
+> [!NOTE]
+> The user interface is currently in German only. This page gives the German label in brackets wherever it helps you find something. The screenshots show invented players.
+
+## Contents
+
+- [Features at a glance](#features-at-a-glance)
+- [Getting started](#getting-started)
+- [Play](#play)
+- [Training with a board](#training-with-a-board)
+- [Training without a board](#training-without-a-board)
+- [Statistics](#statistics)
+- [Profiles and guests](#profiles-and-guests)
+- [Several devices](#several-devices)
+- [Your data](#your-data)
+- [Development](#development)
+
+## Features at a glance
+
+| | |
+|---|---|
+| 🎯 **Play** | X01 alone, against other profiles or against guests, with sets, legs and checkout suggestions |
+| 🏋️ **Training with a board** | singles, doubles, scoring and checkout practice |
+| 🧠 **Training without a board** | work out remaining scores and find checkout routes against the clock |
+| 📈 **Statistics** | averages, checkout rate, hit patterns and more, with filters, comparisons and trends |
+| 🔄 **Several devices** | encrypted sync in your home network, paired with a code |
+| 🔒 **Private** | one local database file, no account, no cloud |
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-dark.png">
+  <img src="docs/images/menu.png" width="700" alt="Main menu with play, training with and without a board, statistics, settings and switching profiles">
+</picture>
+</div>
+
+The app follows the light or dark theme of your system, or the one you choose in the settings.
+
+## Getting started
+
+There is no published release yet, so for now you run Darts-Master from source. You need the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```bash
+git clone https://github.com/prinz7/Darts-Master.git
+```
+
+```bash
+cd Darts-Master
+```
+
+```bash
+dotnet run --project src/DartsMaster.Desktop
+```
+
+On the first start you create a profile. After that, the app always opens the profile you used last.
+
+## Play
+
+*Menu: Spielen*
+
+- **Any X01 format:** 301, 501, 701 or any start score, straight or double in, single, double or master out, sets and legs as "first to" or "best of".
+- **World Championship preset:** pick a round of the PDC World Championship and the format is filled in for you.
+- **1 to 8 players:** profiles, guests or just you.
+- **Every dart counts:** each dart is entered individually, by mouse, touch or keyboard.
+- **Checkout suggestions** as soon as the score can be finished with the darts left.
+- **Mistakes are easy to fix:** undo dart by dart, even the winning one until you end the match.
+- **Nothing gets lost:** every dart is saved immediately. You can interrupt a match and resume it later, even after a crash.
+
+<div align="center">
+<img src="docs/images/match-setup.png" width="700" alt="Setting up a match with format, World Championship preset and players">
+</div>
+
+### Keyboard
+
+| Key | Effect |
+|---|---|
+| <kbd>D</kbd> or <kbd>T</kbd> | next dart is a double or triple |
+| number, then <kbd>Enter</kbd> | enter the dart, e.g. <kbd>T</kbd> <kbd>2</kbd> <kbd>0</kbd> <kbd>Enter</kbd> for T20 |
+| <kbd>B</kbd> | bull |
+| <kbd>0</kbd> | miss |
+| <kbd>Backspace</kbd> | undo |
+| <kbd>Enter</kbd> without a number | during singles, doubles and scoring training: target hit |
+
+## Training with a board
+
+*Menu: Training mit Dartboard*
+
+| Exercise | What you do |
+|---|---|
+| **Singles in order** (Singles der Reihe nach) | hit 1 to 20, optionally followed by bull; doubles and triples can count as well |
+| **Doubles in order** (Doubles der Reihe nach) | hit D1 to D20, optionally followed by bull |
+| **Scoring** | throw a fixed number of visits at a target of your choice, such as T20 |
+| **Checkout practice** (Checkout-Training) | finish random scores from a range you choose |
+
+For singles and doubles you decide whether to stay on a target until you hit it or to throw exactly three darts at each. Exercises can be interrupted and resumed, just like matches.
+
+<div align="center">
+<img src="docs/images/board-training.png" width="700" alt="Doubles training with target D6, progress bar and hit rate">
+</div>
+
+## Training without a board
+
+*Menu: Training ohne Dartboard*
+
+- **Work out the remaining score** (Restscore rechnen): you see a score and three darts and enter the sum, the new score or both.
+- **Find the checkout** (Checkout finden): you see a score and enter a route. Every valid route counts, and the app then shows a recommended one.
+
+You choose the score range and either a number of tasks or a time limit. The app measures your time and your errors, and the pause button stops the clock.
+
+| Work out the remaining score | Find the checkout |
+|---|---|
+| ![Task showing a score and three darts, with a field for the new score](docs/images/mental-remaining.png) | ![Task showing the score 96 with T20 already entered](docs/images/mental-checkout.png) |
+
+## Statistics
+
+*Menu: Statistiken*
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/statistics-dark.png">
+  <img src="docs/images/statistics.png" width="820" alt="Match statistics for the last 30 days compared with the previous period">
+</picture>
+</div>
+
+- **Matches:** 3-dart average, first 9 average, checkout rate and attempts, visits without a triple, high finish, highest visit, 60+/100+/140+/180, win rate and best legs.
+- **Board training:** hit rate overall and per target, where your misses land most often, darts per run and scoring average.
+- **Mental training:** share correct at the first attempt, errors and time per task, results by score range and the tasks you get wrong most often.
+- **Filters** for the period, start score, exercise, and playing alone or against others.
+- **Comparison** of every metric with the period before, plus trends over time.
+- **History** of all sessions, including your own darts from matches and board training.
+
+| Trends | History |
+|---|---|
+| ![Trend of the 3-dart average and the checkout rate over 90 days](docs/images/statistics-trend.png) | ![History listing training sessions and matches](docs/images/history.png) |
+
+All metrics are calculated from the individual darts. [Modes and statistics](docs/MODES-AND-STATISTICS.md) explains exactly how each one is defined.
+
+## Profiles and guests
+
+- Create as many **profiles** as you like. Names may be changed and may even be identical.
+- **Merge** two profiles if they belong to the same person. This can be undone.
+- **Deleted** profiles can be restored until you delete them permanently.
+- **Guests** can join any match. Their names and darts are removed as soon as the match ends; only the fact that you played against a guest and the result remain.
+
+## Several devices
+
+Each device has its own complete database and works offline. When the devices see each other, they exchange what is missing.
+
+1. On one device, open the settings (Einstellungen) and switch on the **host** (Host für andere Geräte: Einschalten).
+2. Choose **add device** (Gerät hinzufügen). The host shows its address and a one-time code.
+3. Enter both on the other device under **sync with a host** (Mit einem Host abgleichen).
+
+From then on, the devices sync automatically at startup and after every session. All connections are encrypted, and there are no certificates to install. The QR code is intended for the planned Android app.
+
+<div align="center">
+<img src="docs/images/host.png" width="700" alt="Host settings with pairing code, QR code and a paired laptop">
+</div>
+
+You can also import the data from another `darts.db` file, for example from a USB stick.
+
+> [!IMPORTANT]
+> Syncing is intended for your home network. Do not make the host reachable from the internet.
+
+### Headless server
+
+A computer that is always on can act as the host without a user interface:
+
+```bash
+dotnet run --project src/DartsMaster.Server.Host -- --pair
+```
+
+| Option | Meaning |
+|---|---|
+| `--data-dir <folder>` | folder for database and key |
+| `--port <number>` | port, 47180 by default |
+| `--name <name>` | name shown to other devices |
+| `--pair` | show a pairing code right at startup |
+
+While it is running, `pair` shows a new code, `devices` lists the paired devices, `remove <number>` revokes access and `quit` stops the server. Use the same user account or `--data-dir` only for one instance at a time, because a database can only be opened once.
+
+## Your data
+
+Everything is stored in a single SQLite file:
+
+| System | Database | Configuration |
+|---|---|---|
+| Linux | `~/.local/share/DartsMaster/darts.db` | `~/.config/DartsMaster/` |
+| Windows | `%LOCALAPPDATA%\DartsMaster\darts.db` | `%APPDATA%\DartsMaster\` |
+
+- The settings show the path and create a **backup** (Sicherung erstellen) at the push of a button. The app also makes one before every change to the database format.
+- With `--data-dir <folder>` or the environment variable `DARTSMASTER_DATA_DIR`, both locations move to a folder of your choice.
+
+## Development
+
+Built with C#, .NET 10, [Avalonia](https://avaloniaui.net/) and SQLite.
+
+```bash
+dotnet test
+```
+
+| Folder | Content |
+|---|---|
+| `src/DartsMaster.Domain` | rules, game modes and statistics formulas as pure functions |
+| `src/DartsMaster.Application` | use cases and interfaces |
+| `src/DartsMaster.Storage` | SQLite, migrations, sync |
+| `src/DartsMaster.UI`, `src/DartsMaster.Desktop` | user interface and desktop app |
+| `src/DartsMaster.Server`, `src/DartsMaster.Server.Host`, `src/DartsMaster.RemoteClient` | encrypted sync and headless server |
+| `tests` | tests for rules, storage, network and user interface |
+
+The screenshots on this page are created from invented data by a test:
+
+```bash
+DARTS_README_IMAGES="$PWD/docs/images" dotnet test tests/DartsMaster.UI.Tests --filter ReadmeScreenshots
+```
+
+More background:
+
+- [Project plan and status](docs/PLAN.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Data model](docs/DATA-MODEL.md)
+- [Design decisions](docs/DECISIONS.md)
+
+**Status:** All features on this page are implemented and covered by automated tests on Linux. The app has not been tested on a real Windows computer yet. An Android app and shared live matches are planned.
+
+## License
+
+[MIT](LICENSE)

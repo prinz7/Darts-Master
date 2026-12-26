@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="800" Margin="20">
+      <TextBlock Classes="wrap good" Text="{Binding Info}" IsVisible="{Binding Info, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.Settings_App}" />
+          <StackPanel Classes="field">
+            <TextBlock Text="{x:Static l:Strings.Settings_Theme}" />
+            <ComboBox SelectedItem="{Binding Theme}" ItemsSource="{Binding Themes}" />
+          </StackPanel>
+          <StackPanel Classes="field">
+            <TextBlock Text="{x:Static l:Strings.Settings_Device}" />
+            <DockPanel>
+              <Button DockPanel.Dock="Right"
+                      Margin="8,0,0,0"
+                      Content="{x:Static l:Strings.Settings_Save}"
+                      Command="{Binding SaveDeviceNameCommand}" />
+              <TextBox Text="{Binding DeviceName}" MaxLength="50" />
+            </DockPanel>
+          </StackPanel>
+          <TextBlock Classes="muted" Text="{Binding Version}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.Settings_Database}" />
+          <SelectableTextBlock Text="{Binding DatabasePath}" TextWrapping="Wrap" />
+          <WrapPanel>
+            <Button Content="{x:Static l:Strings.Settings_Backup}" Command="{Binding BackupCommand}" Margin="0,0,8,8" />
+            <Button Content="{x:Static l:Strings.Settings_Import}"
+                    Command="{Binding ImportFileCommand}"
+                    Margin="0,0,8,8" />
+          </WrapPanel>
+          <TextBlock Classes="muted wrap"
+                     Text="{x:Static l:Strings.Settings_ImportHint}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.Sync_Title}" />
+          <TextBlock Classes="muted wrap"
+                     Text="{x:Static l:Strings.Sync_Hint}" />
+          <TextBlock Classes="wrap" Text="{Binding SyncStatus}" IsVisible="{Binding IsPaired}" />
+          <TextBlock Classes="wrap bad"
+                     Text="{Binding SyncError}"
+                     IsVisible="{Binding SyncError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsPaired}">
+            <Button Classes="primary" Content="{x:Static l:Strings.Sync_Now}" Command="{Binding SyncCommand}" IsEnabled="{Binding !IsBusy}" />
+            <Button Content="{x:Static l:Strings.Sync_UnpairAction}" Command="{Binding UnpairCommand}" />
+          </StackPanel>
+          <StackPanel IsVisible="{Binding !IsPaired}">
+            <WrapPanel>
+              <StackPanel Classes="field">
+                <TextBlock Text="{x:Static l:Strings.Sync_Address}" />
+                <TextBox Text="{Binding HostAddress}" MinWidth="200" PlaceholderText="192.168.…" />
+              </StackPanel>
+              <StackPanel Classes="field">
+                <TextBlock Text="{x:Static l:Strings.Sync_Port}" />
+                <NumericUpDown Value="{Binding HostPort}" Minimum="1" Maximum="65535" Increment="1" />
+              </StackPanel>
+              <StackPanel Classes="field">
+                <TextBlock Text="{x:Static l:Strings.Sync_Code}" />
+                <TextBox Text="{Binding PairingCode}" MinWidth="280" PlaceholderText="XXXX-XXXX-XXXX-XXXX-XXXX" />
+              </StackPanel>
+            </WrapPanel>
+            <Button Classes="primary" Content="{x:Static l:Strings.Sync_Pair}" Command="{Binding PairCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.Host_Title}" />
+          <TextBlock Classes="muted wrap"
+                     Text="{x:Static l:Strings.Host_Hint}" />
+          <WrapPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Sync_Port}" />
+              <NumericUpDown Value="{Binding OwnPort}" Minimum="1024" Maximum="65535" IsEnabled="{Binding !IsHosting}" />
+            </StackPanel>
+          </WrapPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{x:Static l:Strings.Host_Start}"
+                    Classes="primary"
+                    Command="{Binding ToggleHostCommand}"
+                    IsVisible="{Binding !IsHosting}" />
+            <Button Content="{x:Static l:Strings.Host_Stop}" Command="{Binding ToggleHostCommand}" IsVisible="{Binding IsHosting}" />
+            <Button Classes="primary"
+                    Content="{x:Static l:Strings.Host_Add}"
+                    Command="{Binding AddDeviceCommand}"
+                    IsVisible="{Binding IsHosting}" />
+          </StackPanel>
+          <WrapPanel IsVisible="{Binding OfferCode, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Border Background="White" Padding="8" Margin="0,8,16,0">
+              <Image Source="{Binding OfferQr}" Width="200" Height="200" />
+            </Border>
+            <StackPanel Spacing="8" Margin="0,8,0,0">
+              <SelectableTextBlock Text="{Binding OfferCode}" FontSize="22" FontWeight="Bold" />
+              <SelectableTextBlock Text="{Binding OfferText}" LineHeight="24" />
+            </StackPanel>
+          </WrapPanel>
+          <ItemsControl ItemsSource="{Binding Devices}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:DeviceItem">
+                <DockPanel Margin="0,4">
+                  <Button DockPanel.Dock="Right" Content="{x:Static l:Strings.Device_RemoveAction}" Command="{Binding RemoveCommand}" />
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                    <TextBlock Classes="muted" Text="{Binding Detail}" />
+                  </StackPanel>
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

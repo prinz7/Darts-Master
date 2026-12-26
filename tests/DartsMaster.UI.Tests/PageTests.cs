@@ -1,0 +1,402 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Headless.XUnit;
+using Avalonia.Input;
+using Avalonia.Styling;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using DartsMaster.Application;
+using DartsMaster.Application.Net;
+using DartsMaster.Application.Statistics;
+using DartsMaster.Domain;
+using DartsMaster.Domain.Mental;
+using DartsMaster.UI.Controls;
+using DartsMaster.UI.ViewModels;
+using DartsMaster.UI.Views;
+
+namespace DartsMaster.UI.Tests;
+
+public sealed class PageTests
+{
+    [AvaloniaFact]
+    public async Task First_start_asks_for_a_profile_and_the_next_start_opens_it()
+    {
+        await using var app = await TestApp.StartAsync(null);
+        var page = app.Page<ProfilesViewModel>();
+        Assert.False(page.CanGoBack);
+        page.NewName = "  ";
+        await page.CreateCommand.ExecuteAsync(null);
+        Assert.Equal("Der Name muss 1 bis 50 Zeichen lang sein.", app.Main.Message);
+
+        page.NewName = "Anna";
+        await page.CreateCommand.ExecuteAsync(null);
+        app.Page<MenuViewModel>();
+        Assert.Contains("Anna", app.VisibleTexts());
+        app.Capture("menu");
+        app.Capture("menu-dunkel", ThemeVariant.Dark);
+
+        await app.Main.StartAsync();
+        app.Page<MenuViewModel>();
+        Assert.Equal("Anna", app.Main.Profile!.Name);
+    }
+
+    [AvaloniaFact]
+    public async Task Menu_offers_everything_and_each_page_leads_back()
+    {
+        await using var app = await TestApp.StartAsync();
+        var texts = app.VisibleTexts().ToList();
+        foreach (var entry in new[] { "Spielen", "Training mit Dartboard", "Training ohne Dartboard", "Statistiken", "Einstellungen", "Profil wechseln" })
+        {
+            Assert.Contains(entry, texts);
+        }
+
+        var exited = false;
+        app.Main.Exit = () => exited = true;
+        var menu = app.Page<MenuViewModel>();
+        menu.ExitCommand.Execute(null);
+        Assert.True(exited);
+
+        foreach (var open in new[] { menu.PlayCommand, menu.BoardCommand, menu.MentalCommand, menu.StatisticsCommand, menu.SettingsCommand, menu.ProfilesCommand })
+        {
+            await open.ExecuteAsync(null);
+            Assert.Null(app.Main.Message);
+            app.Capture("seite-" + app.Main.Page!.GetType().Name);
+            await app.Main.BackCommand.ExecuteAsync(null);
+            app.Page<MenuViewModel>();
+        }
+    }
+
+    [AvaloniaFact]
+    public async Task Profiles_can_be_renamed_merged_deleted_and_purged()
+    {
+        await using var app = await TestApp.StartAsync();
+        var second = await app.Services.Profiles.CreateAsync("Anna");
+        await app.Main.GoAsync(new ProfilesViewModel(app.Main));
+        var page = app.Page<ProfilesViewModel>();
+        Assert.All(page.Profiles, p => Assert.StartsWith("angelegt am", p.Detail, StringComparison.Ordinal));
+
+        var item = page.Profiles.Single(p => p.Profile.Id == second.Id);
+        item.EditCommand.Execute(null);
+        app.Capture("profile-bearbeiten");
+        item.NewName = "Bea";
+        await item.RenameCommand.ExecuteAsync(null);
+        item = page.Profiles.Single(p => p.Name == "Bea");
+        item.MergeTarget = item.MergeTargets.Single();
+        var merge = item.MergeCommand.ExecuteAsync(null);
+        Assert.NotNull(app.Main.Confirm);
+        app.Capture("rueckfrage");
+        app.Main.Confirm.AcceptCommand.Execute(null);
+        await merge;
+        Assert.Single(page.Profiles);
+        await page.Inactive.Single().RestoreCommand.ExecuteAsync(null);
+        await page.Profiles.Single(p => p.Name == "Bea").DeleteCommand.ExecuteAsync(null);
+
+        var purge = page.Inactive.Single().PurgeCommand.ExecuteAsync(null);
+        app.Main.Confirm!.CancelCommand.Execute(null);
+        await purge;
+        Assert.Single(page.Inactive);
+        purge = page.Inactive.Single().PurgeCommand.ExecuteAsync(null);
+        app.Main.Confirm!.AcceptCommand.Execute(null);
+        await purge;
+        Assert.Empty(page.Inactive);
+    }
+
+    [AvaloniaFact]
+    public async Task Match_with_a_guest_is_played_by_keyboard()
+    {
+        await using var app = await TestApp.StartAsync();
+        await app.Main.GoAsync(new MatchSetupViewModel(app.Main));
+        var setup = app.Page<MatchSetupViewModel>();
+        setup.GuestName = "Gustav";
+        setup.AddGuestCommand.Execute(null);
+        setup.SetsType = setup.LegsType = MatchSetupViewModel.GoalTypes[0];
+        setup.Sets = setup.Legs = 1;
+        app.Capture("spiel-einrichten");
+        await setup.StartCommand.ExecuteAsync(null);
+        var play = app.Page<MatchPlayViewModel>();
+        Dispatcher.UIThread.RunJobs();
+
+        await ThrowAsync(app, play, "t20", "t20", "t20");
+        Assert.Equal("321", play.Players[0].Remaining);
+        Assert.True(play.Players[1].IsCurrent);
+        await ThrowAsync(app, play, "1", "0", "25");
+        Assert.Equal("475", play.Players[1].Remaining);
+        app.Window.KeyPressQwerty(PhysicalKey.Backspace, RawInputModifiers.None);
+        await TestApp.UntilAsync(() => play.Slots[0] == "1");
+        await ThrowAsync(app, play, "b");
+        Assert.Equal("450", play.Players[1].Remaining);
+        await ThrowAsync(app, play, "t20", "t20", "t20", "20", "20", "20");
+        Assert.Equal("T20   T19   D12", play.Hint);
+        app.Capture("spiel");
+        app.Capture("spiel-dunkel", ThemeVariant.Dark);
+        await ThrowAsync(app, play, "t20", "t19", "d12");
+        Assert.Equal("Anna gewinnt!", play.Winner);
+        app.Capture("spiel-gewonnen");
+
+        await play.CompleteCommand.ExecuteAsync(null);
+        app.Page<MenuViewModel>();
+        var history = await app.Services.Statistics.GetHistoryAsync(app.Main.Profile!.Id, new StatisticsFilter());
+        Assert.Equal(SessionResult.Won, history.Single().Result);
+        Assert.DoesNotContain("Gustav", string.Join(' ', history.Single().Opponents), StringComparison.Ordinal);
+    }
+
+    [AvaloniaFact]
+    public async Task Pad_clicks_count_and_an_interrupted_match_resumes()
+    {
+        await using var app = await TestApp.StartAsync();
+        await app.Main.GoAsync(new MatchSetupViewModel(app.Main));
+        await app.Page<MatchSetupViewModel>().StartCommand.ExecuteAsync(null);
+        var play = app.Page<MatchPlayViewModel>();
+        Click(app, "Triple");
+        Click(app, "T20");
+        await TestApp.UntilAsync(() => play.Slots[0] == "T20");
+        Click(app, "Bull");
+        await TestApp.UntilAsync(() => play.Slots[1] == "Bull");
+        Assert.Equal("391", play.Players[0].Remaining);
+
+        await app.Main.BackCommand.ExecuteAsync(null);
+        var setup = app.Page<MatchSetupViewModel>();
+        app.Capture("spiel-fortsetzen");
+        await setup.Active.Single().ResumeCommand.ExecuteAsync(null);
+        Assert.Equal("391", app.Page<MatchPlayViewModel>().Players[0].Remaining);
+
+        var abort = app.Page<MatchPlayViewModel>().AbortCommand.ExecuteAsync(null);
+        app.Main.Confirm!.AcceptCommand.Execute(null);
+        await abort;
+        app.Page<MenuViewModel>();
+        Assert.Empty(await app.Services.Matches.ListActiveAsync(app.Main.Profile!.Id));
+    }
+
+    [AvaloniaTheory]
+    [InlineData(ModeKeys.BoardSingles, "S1")]
+    [InlineData(ModeKeys.BoardDoubles, "D1")]
+    [InlineData(ModeKeys.BoardScoring, "T20")]
+    [InlineData(ModeKeys.BoardCheckout, null)]
+    public async Task Board_training_runs(string mode, string? target)
+    {
+        await using var app = await TestApp.StartAsync();
+        await app.Main.GoAsync(new BoardSetupViewModel(app.Main));
+        var setup = app.Page<BoardSetupViewModel>();
+        setup.Mode = setup.Modes.Single(m => m.Value == mode);
+        await Task.Delay(50);
+        setup.Visits = setup.Count = 1;
+        app.Capture("uebung-einrichten-" + mode);
+        await setup.StartCommand.ExecuteAsync(null);
+        var play = app.Page<BoardPlayViewModel>();
+        Dispatcher.UIThread.RunJobs();
+        if (target is null)
+        {
+            // One score, one visit: three misses end the exercise.
+            app.Capture("uebung-" + mode);
+            foreach (var expected in new[] { 1, 2, 3 })
+            {
+                await PressAsync(app, "0");
+                await TestApp.UntilAsync(() => play.Score.Contains($"Darts {expected}", StringComparison.Ordinal));
+            }
+        }
+        else
+        {
+            Assert.Equal(target, play.Goal);
+            app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            await TestApp.UntilAsync(() => play.Slots[0] == Texts.Darts(target) || play.Goal != target);
+            app.Capture("uebung-" + mode);
+        }
+
+        if (play.IsFinished)
+        {
+            await play.CompleteCommand.ExecuteAsync(null);
+            app.Page<BoardSetupViewModel>();
+        }
+    }
+
+    [AvaloniaFact]
+    public async Task Mental_remaining_counts_errors_and_pauses()
+    {
+        await using var app = await TestApp.StartAsync();
+        await app.Main.GoAsync(new MentalSetupViewModel(app.Main));
+        var setup = app.Page<MentalSetupViewModel>();
+        setup.Tasks = 2;
+        await setup.StartCommand.ExecuteAsync(null);
+        var play = app.Page<MentalPlayViewModel>();
+        app.Capture("rechnen");
+        Assert.IsType<TextBox>(app.Window.FocusManager!.GetFocusedElement());
+
+        app.Window.KeyTextInput("0");
+        app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+        await TestApp.UntilAsync(() => play.Feedback is not null);
+        Assert.False(play.IsGoodFeedback);
+
+        play.PauseCommand.Execute(null);
+        Assert.False(play.IsRunning);
+        play.PauseCommand.Execute(null);
+        for (var i = 1; i <= 2; i++)
+        {
+            Assert.Equal($"Aufgabe {i} von 2", play.Progress);
+            var rest = int.Parse(play.Prompt) - play.Darts.Sum(d => Dart.Parse(d).Value);
+            play.Remaining = $"{rest}";
+            await play.SubmitCommand.ExecuteAsync(null);
+            Assert.True(play.IsGoodFeedback);
+        }
+
+        Assert.StartsWith("2 von 2 Aufgaben gelöst\nBeim ersten Versuch richtig: 50,0 %\nFehler: 1", play.Summary, StringComparison.Ordinal);
+        app.Capture("rechnen-ergebnis");
+    }
+
+    [AvaloniaFact]
+    public async Task Mental_checkout_accepts_any_valid_route()
+    {
+        await using var app = await TestApp.StartAsync();
+        await app.Main.GoAsync(new MentalSetupViewModel(app.Main));
+        var setup = app.Page<MentalSetupViewModel>();
+        setup.Mode = setup.Modes[1];
+        await TestApp.UntilAsync(() => setup.Max == 170);
+        setup.Min = setup.Max = 40;
+        setup.Tasks = 1;
+        await setup.StartCommand.ExecuteAsync(null);
+        var play = app.Page<MentalPlayViewModel>();
+        Dispatcher.UIThread.RunJobs();
+        await PressAsync(app, "2");
+        await PressAsync(app, "0");
+        app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+        await PressAsync(app, "d");
+        await PressAsync(app, "1");
+        await PressAsync(app, "0");
+        app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+        Assert.Equal(["20", "D10"], play.Route);
+        app.Capture("checkout-finden");
+        app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+        await TestApp.UntilAsync(() => play.Summary is not null);
+        Assert.True(play.IsGoodFeedback);
+    }
+
+    [AvaloniaFact]
+    public async Task Time_limit_ends_the_run()
+    {
+        await using var app = await TestApp.StartAsync();
+        var config = new MentalConfig { Tasks = 0, TimeLimitSeconds = 1 };
+        var task = await app.Services.Mental.StartAsync(app.Main.Profile!.Id, ModeKeys.MentalRemaining, config);
+        await app.Main.GoAsync(new MentalPlayViewModel(app.Main, ModeKeys.MentalRemaining, config, task));
+        await TestApp.UntilAsync(() => app.Page<MentalPlayViewModel>().Summary is not null);
+    }
+
+    [AvaloniaFact]
+    public async Task Statistics_show_played_sessions()
+    {
+        await using var app = await TestApp.StartAsync();
+        await app.Main.GoAsync(new StatisticsViewModel(app.Main));
+        Assert.True(app.Page<StatisticsViewModel>().IsEmpty);
+        app.Capture("statistik-leer");
+        await SampleData.FillAsync(app);
+        await app.Main.GoAsync(new StatisticsViewModel(app.Main));
+        var page = app.Page<StatisticsViewModel>();
+        for (var tab = 0; tab < 5; tab++)
+        {
+            page.Tab = tab;
+            await TestApp.UntilAsync(() => tab == 4 ? page.History.Count > 0 : page.Report is not null);
+            await Task.Delay(100);
+            app.Capture($"statistik-{tab}");
+            Assert.False(page.IsEmpty);
+        }
+
+        page.Tab = 1;
+        page.Opponents = StatisticsViewModel.OpponentList[2];
+        await TestApp.UntilAsync(() => page.IsEmpty);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(40)]
+    public async Task Chart_draws_any_number_of_points(int count)
+    {
+        await using var app = await TestApp.StartAsync();
+        var points = Enumerable.Range(0, count).Select(i => new TrendPoint(new DateOnly(2026, 1, 1).AddDays(i * i), 45 + (10 * Math.Sin(i / 3.0)) + (i / 4.0))).ToList();
+        var item = new TrendItem("3-Dart-Average", new Trend("Average", MetricFormat.Decimal, points));
+        app.Window.Content = new ReportView { DataContext = new ReportItem([], [item], []) };
+        Dispatcher.UIThread.RunJobs();
+        var chart = app.Window.GetVisualDescendants().OfType<TrendChart>().Single();
+        app.Window.MouseMove(chart.TranslatePoint(new Point(chart.Bounds.Width / 2, 50), app.Window)!.Value);
+        app.Capture($"diagramm-{count}");
+        app.Capture($"diagramm-{count}-dunkel", ThemeVariant.Dark);
+    }
+
+    [AvaloniaFact]
+    public async Task Two_apps_pair_and_sync_through_the_settings()
+    {
+        await using var host = await TestApp.StartAsync("Anna");
+        await using var client = await TestApp.StartAsync("Anna mobil");
+        await host.Main.GoAsync(new SettingsViewModel(host.Main));
+        var hostPage = host.Page<SettingsViewModel>();
+        hostPage.OwnPort = FreePort();
+        await hostPage.ToggleHostCommand.ExecuteAsync(null);
+        Assert.True(hostPage.IsHosting, host.Main.Message);
+        hostPage.AddDeviceCommand.Execute(null);
+        host.Capture("einstellungen-host");
+
+        await client.Main.GoAsync(new SettingsViewModel(client.Main));
+        var page = client.Page<SettingsViewModel>();
+        page.HostAddress = "127.0.0.1";
+        page.HostPort = hostPage.OwnPort;
+        page.PairingCode = "0000-0000-0000-0000-0000";
+        await page.PairCommand.ExecuteAsync(null);
+        Assert.Contains("Kopplungscode", client.Main.Message, StringComparison.Ordinal);
+        page.PairingCode = hostPage.OfferCode!;
+        await page.PairCommand.ExecuteAsync(null);
+
+        var profiles = client.Page<ProfilesViewModel>();
+        Assert.NotNull(profiles.Hint);
+        Assert.Equal(2, profiles.Profiles.Count);
+        Assert.Equal(2, (await host.Services.Profiles.ListAsync()).Count);
+        client.Capture("nach-dem-koppeln");
+        await TestApp.UntilAsync(() => hostPage.HasDevices);
+
+        await client.Main.GoAsync(new SettingsViewModel(client.Main));
+        Assert.True(client.Page<SettingsViewModel>().IsPaired);
+        client.Capture("einstellungen-gekoppelt");
+        Assert.Equal(SyncState.Idle, client.Services.Sync.State);
+    }
+
+    private static int FreePort()
+    {
+        using var listener = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0);
+        listener.Start();
+        return ((System.Net.IPEndPoint)listener.LocalEndpoint).Port;
+    }
+
+    private static async Task ThrowAsync(TestApp app, MatchPlayViewModel play, params string[] darts)
+    {
+        foreach (var dart in darts)
+        {
+            var before = string.Join('|', play.Slots) + play.Players.Sum(p => p.Player.DartsInLeg) + play.History.Count;
+            foreach (var key in dart)
+            {
+                await PressAsync(app, key.ToString());
+            }
+
+            if (dart is not ("b" or "0"))
+            {
+                app.Window.KeyPressQwerty(PhysicalKey.Enter, RawInputModifiers.None);
+            }
+
+            await TestApp.UntilAsync(() => before != string.Join('|', play.Slots) + play.Players.Sum(p => p.Player.DartsInLeg) + play.History.Count);
+        }
+    }
+
+    private static Task PressAsync(TestApp app, string symbol)
+    {
+        var key = symbol[0] is >= '0' and <= '9' ? Enum.Parse<Key>("D" + symbol) : Enum.Parse<Key>(symbol, true);
+        app.Window.KeyPress(key, RawInputModifiers.None, PhysicalKey.None, symbol);
+        return Task.CompletedTask;
+    }
+
+    private static void Click(TestApp app, string label)
+    {
+        Dispatcher.UIThread.RunJobs();
+        var button = app.Window.GetVisualDescendants().OfType<ContentControl>()
+            .First(b => b is Button && b.IsEffectivelyVisible && Equals(b.Content, label));
+        var center = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), app.Window)!.Value;
+        app.Window.MouseDown(center, MouseButton.Left);
+        app.Window.MouseUp(center, MouseButton.Left);
+    }
+}

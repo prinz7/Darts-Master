@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.MentalPlayView"
+             x:DataType="vm:MentalPlayViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="640" Margin="20">
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{x:Static l:Strings.Mental_Pause}" Command="{Binding PauseCommand}" IsVisible="{Binding CanPause}" />
+        <TextBlock DockPanel.Dock="Right" Text="{Binding Clock}" FontSize="20" VerticalAlignment="Center" Margin="0,0,16,0" />
+        <TextBlock Classes="muted" Text="{Binding Progress}" FontSize="16" VerticalAlignment="Center" />
+      </DockPanel>
+      <TextBlock Classes="wrap"
+                 Text="{Binding Feedback}"
+                 Classes.good="{Binding IsGoodFeedback}"
+                 Classes.bad="{Binding !IsGoodFeedback}"
+                 FontSize="16"
+                 MinHeight="24"
+                 TextAlignment="Center" />
+      <TextBlock IsVisible="{Binding IsPaused}"
+                 Classes="muted"
+                 Text="{x:Static l:Strings.Mental_Paused}"
+                 FontSize="20"
+                 HorizontalAlignment="Center"
+                 Margin="0,60" />
+      <Border Classes="card" IsVisible="{Binding IsRunning}">
+        <StackPanel Spacing="16">
+          <StackPanel HorizontalAlignment="Center">
+            <TextBlock Classes="muted" Text="{x:Static l:Strings.Mental_Score}" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding Prompt}" FontSize="72" FontWeight="Bold" HorizontalAlignment="Center" />
+          </StackPanel>
+          <ItemsControl ItemsSource="{Binding Darts}" HorizontalAlignment="Center" IsVisible="{Binding IsRemaining}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <Border Classes="slot">
+                  <TextBlock Text="{Binding}" />
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16" IsVisible="{Binding IsRemaining}">
+            <StackPanel Spacing="4" IsVisible="{Binding AsksSum}">
+              <TextBlock Classes="muted" Text="{x:Static l:Strings.Ask_Sum}" />
+              <TextBox Name="SumBox" Text="{Binding Sum}" Width="150" FontSize="28" TextAlignment="Center" MaxLength="4" />
+            </StackPanel>
+            <StackPanel Spacing="4" IsVisible="{Binding AsksRemaining}">
+              <TextBlock Classes="muted" Text="{x:Static l:Strings.Ask_Remaining}" />
+              <TextBox Name="RemainingBox" Text="{Binding Remaining}" Width="150" FontSize="28" TextAlignment="Center" MaxLength="4" />
+            </StackPanel>
+          </StackPanel>
+          <StackPanel Spacing="12" IsVisible="{Binding IsCheckout}">
+            <ItemsControl ItemsSource="{Binding Route}" HorizontalAlignment="Center" MinHeight="52">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Border Classes="slot">
+                    <TextBlock Text="{Binding}" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ContentControl Content="{Binding Pad}" HorizontalContentAlignment="Stretch" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+            <Button Content="{x:Static l:Strings.Mental_Skip}" Command="{Binding SkipCommand}" />
+            <Button Classes="primary" Content="{x:Static l:Strings.Mental_Submit}" Command="{Binding SubmitCommand}" MinWidth="160" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding Summary, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.Mental_Done}" />
+          <TextBlock Classes="wrap" Text="{Binding Summary}" FontSize="16" LineHeight="26" />
+          <Button Classes="primary" Content="{x:Static l:Strings.Mental_Again}" Command="{Binding AgainCommand}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

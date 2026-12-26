@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.BoardPlayView"
+             x:DataType="vm:BoardPlayViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="640" Margin="20">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Progress}" Margin="12,0,0,0" />
+        <ProgressBar Value="{Binding ProgressValue}" Height="8" />
+      </DockPanel>
+      <Border Classes="card">
+        <StackPanel HorizontalAlignment="Center">
+          <TextBlock Classes="muted" Text="{Binding GoalLabel}" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding Goal}" FontSize="72" FontWeight="Bold" HorizontalAlignment="Center" />
+          <TextBlock Classes="good" Text="{Binding Hint}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" />
+          <TextBlock Classes="muted" Text="{Binding Score}" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding IsFinished}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Classes="primary" Content="{x:Static l:Strings.Board_Complete}" Command="{Binding CompleteCommand}" />
+          <StackPanel>
+            <TextBlock Text="{x:Static l:Strings.Board_Done}" FontSize="22" FontWeight="Bold" />
+            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Match_CompleteHint}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <DockPanel>
+        <Button DockPanel.Dock="Right"
+                Classes="primary"
+                Content="{x:Static l:Strings.Board_Hit}"
+                Command="{Binding HitCommand}"
+                IsVisible="{Binding CanHit}"
+                MinWidth="160" />
+        <ItemsControl ItemsSource="{Binding Slots}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <Border Classes="slot">
+                <TextBlock Text="{Binding}" />
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </DockPanel>
+      <ContentControl Content="{Binding Pad}" HorizontalContentAlignment="Stretch" />
+      <Button Content="{x:Static l:Strings.Board_AbortAction}" Command="{Binding AbortCommand}" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DartsMaster.Application/DartsMaster.Application.csproj" />
+    <Project Path="src/DartsMaster.Desktop/DartsMaster.Desktop.csproj" />
+    <Project Path="src/DartsMaster.Domain/DartsMaster.Domain.csproj" />
+    <Project Path="src/DartsMaster.RemoteClient/DartsMaster.RemoteClient.csproj" />
+    <Project Path="src/DartsMaster.Server.Host/DartsMaster.Server.Host.csproj" />
+    <Project Path="src/DartsMaster.Server/DartsMaster.Server.csproj" />
+    <Project Path="src/DartsMaster.Storage/DartsMaster.Storage.csproj" />
+    <Project Path="src/DartsMaster.UI/DartsMaster.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DartsMaster.Domain.Tests/DartsMaster.Domain.Tests.csproj" />
+    <Project Path="tests/DartsMaster.Network.Tests/DartsMaster.Network.Tests.csproj" />
+    <Project Path="tests/DartsMaster.Storage.Tests/DartsMaster.Storage.Tests.csproj" />
+    <Project Path="tests/DartsMaster.UI.Tests/DartsMaster.UI.Tests.csproj" />
+  </Folder>
+</Solution>

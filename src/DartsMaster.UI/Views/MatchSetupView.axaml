@@ -1,0 +1,133 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.MatchSetupView"
+             x:DataType="vm:MatchSetupViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="900" Margin="20">
+      <StackPanel Spacing="8" IsVisible="{Binding HasActive}">
+        <TextBlock Classes="section" Text="{x:Static l:Strings.Active_Title}" />
+        <ItemsControl ItemsSource="{Binding Active}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ActiveItem">
+              <Border Classes="card" Margin="0,0,0,8">
+                <DockPanel>
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                    <Button Classes="primary" Content="{x:Static l:Strings.Active_Resume}" Command="{Binding ResumeCommand}" />
+                    <Button Content="{x:Static l:Strings.Active_Abort}" Command="{Binding AbortCommand}" />
+                  </StackPanel>
+                  <TextBlock Classes="wrap" Text="{Binding Label}" VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.MatchSetup_Format}" />
+          <StackPanel Classes="field">
+            <TextBlock Text="{x:Static l:Strings.MatchSetup_Preset}" />
+            <ComboBox SelectedItem="{Binding Preset}"
+                      ItemsSource="{Binding Presets}"
+                      PlaceholderText="{x:Static l:Strings.MatchSetup_PresetNone}" />
+          </StackPanel>
+          <WrapPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.MatchSetup_Start}" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <NumericUpDown Value="{Binding StartScore}" Minimum="2" Maximum="10001" Increment="100" MinWidth="130" />
+                <ItemsControl ItemsSource="{Binding CommonScores}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="4" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="x:Int32">
+                      <Button Content="{Binding}"
+                              Padding="10,8"
+                              Command="{Binding $parent[v:MatchSetupView].((vm:MatchSetupViewModel)DataContext).SetScoreCommand}"
+                              CommandParameter="{Binding}" />
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.MatchSetup_In}" />
+              <ComboBox SelectedItem="{Binding In}" ItemsSource="{Binding InOptions}" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Setup_Out}" />
+              <ComboBox SelectedItem="{Binding Out}" ItemsSource="{Binding OutOptions}" />
+            </StackPanel>
+          </WrapPanel>
+          <WrapPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.MatchSetup_Sets}" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <ComboBox SelectedItem="{Binding SetsType}" ItemsSource="{Binding GoalOptions}" />
+                <NumericUpDown Value="{Binding Sets}" Minimum="1" Maximum="99" Increment="1" />
+              </StackPanel>
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.MatchSetup_Legs}" />
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <ComboBox SelectedItem="{Binding LegsType}" ItemsSource="{Binding GoalOptions}" />
+                <NumericUpDown Value="{Binding Legs}" Minimum="1" Maximum="99" Increment="1" />
+              </StackPanel>
+            </StackPanel>
+          </WrapPanel>
+          <CheckBox IsChecked="{Binding TwoClearLegs}"
+                    Content="{x:Static l:Strings.MatchSetup_TwoClear}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.MatchSetup_Players}" />
+          <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.MatchSetup_PlayersHint}" />
+          <ItemsControl ItemsSource="{Binding Players}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PlayerItem">
+                <DockPanel Margin="0,0,0,8">
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+                    <Button Content="▲" Command="{Binding MoveUpCommand}" ToolTip.Tip="{x:Static l:Strings.Player_Up}" />
+                    <Button Content="{x:Static l:Strings.Player_Remove}" Command="{Binding RemoveCommand}" />
+                  </StackPanel>
+                  <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                    <TextBlock Classes="muted" FontSize="12" Text="{Binding Kind}" />
+                  </StackPanel>
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <DockPanel>
+            <Button DockPanel.Dock="Right"
+                    Margin="8,0,0,0"
+                    Content="{x:Static l:Strings.MatchSetup_AddProfile}"
+                    MinWidth="170"
+                    Command="{Binding AddProfileCommand}" />
+            <ComboBox HorizontalAlignment="Stretch"
+                      ItemsSource="{Binding Available}"
+                      SelectedItem="{Binding ProfileToAdd}"
+                      PlaceholderText="{x:Static l:Strings.MatchSetup_ChooseProfile}" />
+          </DockPanel>
+          <DockPanel>
+            <Button DockPanel.Dock="Right"
+                    Margin="8,0,0,0"
+                    Content="{x:Static l:Strings.MatchSetup_AddGuest}"
+                    MinWidth="170"
+                    Command="{Binding AddGuestCommand}" />
+            <TextBox Text="{Binding GuestName}" PlaceholderText="{x:Static l:Strings.MatchSetup_GuestName}" MaxLength="50" />
+          </DockPanel>
+        </StackPanel>
+      </Border>
+      <Button Classes="primary" Content="{x:Static l:Strings.MatchSetup_Go}" Command="{Binding StartCommand}" MinWidth="200" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

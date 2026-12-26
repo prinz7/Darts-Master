@@ -1,0 +1,199 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using DartsMaster.Application.Statistics;
+using DartsMaster.Domain;
+using DartsMaster.UI.Resources;
+
+namespace DartsMaster.UI.ViewModels;
+
+public sealed record MetricCard(string Label, string Value, string? Change, bool IsBetter, bool IsWorse)
+{
+    public static MetricCard From(Metric metric)
+    {
+        var delta = metric is { Value: { } value, Previous: { } previous } ? value - previous : (double?)null;
+        var text = delta is not { } d ? null
+            : Math.Abs(d) < 0.0005 ? Strings.Metric_Unchanged
+            : $"{(d > 0 ? "▲ +" : "▼ −")}{Texts.Number(Math.Abs(d), metric.Format)}";
+        var isBetter = delta is not null && Math.Abs(delta.Value) >= 0.0005 && metric.HigherIsBetter == (delta > 0);
+        var isWorse = delta is not null && Math.Abs(delta.Value) >= 0.0005 && metric.HigherIsBetter == (delta < 0);
+        return new MetricCard(Texts.Metric(metric.Key), Texts.Number(metric.Value, metric.Format), text, isBetter, isWorse);
+    }
+}
+
+public sealed record TrendItem(string Title, Trend Trend);
+
+public sealed record TableItem(string Title, IReadOnlyList<string> Columns, IReadOnlyList<IReadOnlyList<string>> Rows);
+
+public sealed record ReportItem(IReadOnlyList<MetricCard> Metrics, IReadOnlyList<TrendItem> Trends, IReadOnlyList<TableItem> Tables)
+{
+    public static ReportItem From(StatisticsReport report) => new(
+        [.. report.Metrics.Select(MetricCard.From)],
+        [.. report.Trends.Where(t => t.Points.Count > 0).Select(t => new TrendItem(Texts.Metric(t.Key), t))],
+        [
+            .. report.Tables.Where(t => t.Rows.Count > 0).Select(t => new TableItem(
+                Texts.Get("Table_" + t.Key),
+                [.. t.Columns.Select(c => Texts.Get("Column_" + c))],
+                [.. t.Rows.Select(r => (IReadOnlyList<string>)[.. r.Select(c => (c.Text is null ? null : Texts.Darts(c.Text)) ?? Texts.Number(c.Value, c.Format))])])),
+        ]);
+}
+
+public sealed record HistoryItem(string Title, string Date, string Summary, IReadOnlyList<string> Details)
+{
+    public bool HasDetails => Details.Count > 0;
+
+    public static HistoryItem From(HistoryEntry entry)
+    {
+        var opponents = entry.Opponents.Select(o => o.Length > 0 ? o : Strings.History_Guest).ToList();
+        var result = entry.Result switch
+        {
+            SessionResult.Won => Strings.History_Won,
+            SessionResult.Lost => Strings.History_Lost,
+            SessionResult.Aborted => Strings.History_Aborted,
+            _ => null,
+        };
+        var title = Texts.Mode(entry.ModeKey);
+        title += opponents.Count > 0 ? Texts.Format(Strings.History_Against, string.Join(", ", opponents)) : "";
+        title += result is null ? "" : $" – {result}";
+        return new HistoryItem(
+            title,
+            $"{entry.StartedAt.LocalDateTime:g}",
+            string.Join("   ", entry.Metrics.Where(m => m.Value is not null).Select(m => $"{Texts.Metric(m.Key)} {Texts.Number(m.Value, m.Format)}")),
+            [.. entry.Details.Select(Texts.Darts)]);
+    }
+}
+
+public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewModel(main)
+{
+    private const int OverviewTab = 0;
+    private const int PlayTab = 1;
+    private const int BoardTab = 2;
+    private const int MentalTab = 3;
+    private const int HistoryTab = 4;
+
+    private int _version;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPlay), nameof(IsBoard), nameof(IsMental), nameof(IsHistory))]
+    private int _tab;
+
+    [ObservableProperty]
+    private Option<int?> _period = PeriodList[1];
+
+    [ObservableProperty]
+    private Option<int?> _startScore = ScoreList[0];
+
+    [ObservableProperty]
+    private Option<OpponentFilter> _opponents = OpponentList[0];
+
+    [ObservableProperty]
+    private Option<string?> _boardMode = BoardList[0];
+
+    [ObservableProperty]
+    private Option<string?> _mentalMode = MentalList[0];
+
+    [ObservableProperty]
+    private ReportItem? _report;
+
+    [ObservableProperty]
+    private IReadOnlyList<HistoryItem> _history = [];
+
+    [ObservableProperty]
+    private bool _isEmpty;
+
+    public override string Title => Strings.Statistics_Title;
+
+    public static IReadOnlyList<Option<int?>> PeriodList { get; } =
+    [
+        new(7, Strings.Period_Week),
+        new(30, Strings.Period_Month),
+        new(90, Strings.Period_Quarter),
+        new(365, Strings.Period_Year),
+        new(null, Strings.Period_All),
+    ];
+
+    public static IReadOnlyList<Option<int?>> ScoreList { get; } = [new(null, Strings.Score_All), new(301, "301"), new(501, "501"), new(701, "701")];
+
+    public static IReadOnlyList<Option<OpponentFilter>> OpponentList { get; } =
+    [
+        new(OpponentFilter.All, Strings.Opponents_All),
+        new(OpponentFilter.Solo, Strings.Opponents_Solo),
+        new(OpponentFilter.Versus, Strings.Opponents_Versus),
+    ];
+
+    public static IReadOnlyList<Option<string?>> BoardList { get; } =
+        [new(null, Strings.Board_All), .. Domain.Board.BoardMode.All.Select(m => new Option<string?>(m.Key, Texts.Mode(m.Key)))];
+
+    public static IReadOnlyList<Option<string?>> MentalList { get; } =
+        [new(ModeKeys.MentalRemaining, Texts.Mode(ModeKeys.MentalRemaining)), new(ModeKeys.MentalCheckout, Texts.Mode(ModeKeys.MentalCheckout))];
+
+    public IReadOnlyList<Option<int?>> Periods => PeriodList;
+
+    public IReadOnlyList<Option<int?>> Scores => ScoreList;
+
+    public IReadOnlyList<Option<OpponentFilter>> OpponentOptions => OpponentList;
+
+    public IReadOnlyList<Option<string?>> BoardModes => BoardList;
+
+    public IReadOnlyList<Option<string?>> MentalModes => MentalList;
+
+    public bool IsPlay => Tab == PlayTab;
+
+    public bool IsBoard => Tab == BoardTab;
+
+    public bool IsMental => Tab == MentalTab;
+
+    public bool IsHistory => Tab == HistoryTab;
+
+    public override async Task LoadAsync()
+    {
+        var version = ++_version;
+        var filter = new StatisticsFilter(
+            Period.Value,
+            IsPlay ? StartScore.Value : null,
+            IsPlay ? Opponents.Value : OpponentFilter.All,
+            Tab switch { BoardTab => BoardMode.Value, MentalTab => MentalMode.Value, _ => null });
+        if (IsHistory)
+        {
+            var history = await Services.Statistics.GetHistoryAsync(ProfileId, filter);
+            if (version == _version)
+            {
+                History = [.. history.Select(HistoryItem.From)];
+                Report = null;
+                IsEmpty = history.Count == 0;
+            }
+
+            return;
+        }
+
+        // Evaluating a long history should not block the user interface.
+        var tab = Tab;
+        var report = await Task.Run(() => tab switch
+        {
+            PlayTab => Services.Statistics.GetPlayAsync(ProfileId, filter),
+            BoardTab => Services.Statistics.GetBoardAsync(ProfileId, filter),
+            MentalTab => Services.Statistics.GetMentalAsync(ProfileId, filter),
+            _ => Services.Statistics.GetOverviewAsync(ProfileId, filter),
+        });
+
+        // Only show the result of the latest selection.
+        if (version == _version)
+        {
+            Report = ReportItem.From(report);
+            History = [];
+            IsEmpty = report.Metrics.All(m => m.Value is null or 0);
+        }
+    }
+
+    partial void OnTabChanged(int value) => Reload();
+
+    partial void OnPeriodChanged(Option<int?> value) => Reload();
+
+    partial void OnStartScoreChanged(Option<int?> value) => Reload();
+
+    partial void OnOpponentsChanged(Option<OpponentFilter> value) => Reload();
+
+    partial void OnBoardModeChanged(Option<string?> value) => Reload();
+
+    partial void OnMentalModeChanged(Option<string?> value) => Reload();
+
+    private void Reload() => _ = Main.TryAsync(LoadAsync);
+}

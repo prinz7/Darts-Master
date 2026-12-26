@@ -1,0 +1,62 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             x:Class="DartsMaster.UI.App"
+             Name="Darts-Master"
+             RequestedThemeVariant="Default">
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:MenuViewModel"><v:MenuView /></DataTemplate>
+    <DataTemplate DataType="vm:ProfilesViewModel"><v:ProfilesView /></DataTemplate>
+    <DataTemplate DataType="vm:MentalSetupViewModel"><v:MentalSetupView /></DataTemplate>
+    <DataTemplate DataType="vm:MentalPlayViewModel"><v:MentalPlayView /></DataTemplate>
+    <DataTemplate DataType="vm:MatchSetupViewModel"><v:MatchSetupView /></DataTemplate>
+    <DataTemplate DataType="vm:MatchPlayViewModel"><v:MatchPlayView /></DataTemplate>
+    <DataTemplate DataType="vm:BoardSetupViewModel"><v:BoardSetupView /></DataTemplate>
+    <DataTemplate DataType="vm:BoardPlayViewModel"><v:BoardPlayView /></DataTemplate>
+    <DataTemplate DataType="vm:StatisticsViewModel"><v:StatisticsView /></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><v:SettingsView /></DataTemplate>
+    <DataTemplate DataType="vm:DartPadViewModel"><v:DartPadView /></DataTemplate>
+  </Application.DataTemplates>
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="PageBrush" Color="#f3f4f3" />
+          <SolidColorBrush x:Key="CardBrush" Color="#ffffff" />
+          <SolidColorBrush x:Key="LineBrush" Color="#dcdfdc" />
+          <SolidColorBrush x:Key="InkBrush" Color="#191919" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#5f635f" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#0b6b3a" />
+          <SolidColorBrush x:Key="AccentHoverBrush" Color="#0e8147" />
+          <SolidColorBrush x:Key="GoodBrush" Color="#006c10" />
+          <SolidColorBrush x:Key="BadBrush" Color="#b32525" />
+          <SolidColorBrush x:Key="SeriesBrush" Color="#257de0" />
+          <SolidColorBrush x:Key="GridBrush" Color="#e7e7e7" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="PageBrush" Color="#0f110f" />
+          <SolidColorBrush x:Key="CardBrush" Color="#191919" />
+          <SolidColorBrush x:Key="LineBrush" Color="#343834" />
+          <SolidColorBrush x:Key="InkBrush" Color="#efefef" />
+          <SolidColorBrush x:Key="MutedBrush" Color="#a3a8a3" />
+          <SolidColorBrush x:Key="AccentBrush" Color="#1b7f4a" />
+          <SolidColorBrush x:Key="AccentHoverBrush" Color="#23955a" />
+          <SolidColorBrush x:Key="GoodBrush" Color="#53c556" />
+          <SolidColorBrush x:Key="BadBrush" Color="#f08080" />
+          <SolidColorBrush x:Key="SeriesBrush" Color="#338ced" />
+          <SolidColorBrush x:Key="GridBrush" Color="#303030" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#0b6b3a" />
+        <ColorPaletteResources x:Key="Dark" Accent="#23955a" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://DartsMaster.UI/Styles.axaml" />
+  </Application.Styles>
+</Application>

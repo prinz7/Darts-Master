@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.MatchPlayView"
+             x:DataType="vm:MatchPlayViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="1100" Margin="20">
+      <TextBlock Classes="muted" Text="{Binding Position}" FontSize="16" HorizontalAlignment="Center" />
+      <ItemsControl ItemsSource="{Binding Players}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <UniformGrid Rows="1" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:PlayerPanel">
+            <Border Classes="card" Classes.current="{Binding IsCurrent}" Margin="4">
+              <StackPanel Spacing="2">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="muted"
+                             Text="{Binding Starter}"
+                             VerticalAlignment="Center"
+                             ToolTip.Tip="{x:Static l:Strings.Match_Starter}" />
+                </StackPanel>
+                <TextBlock Text="{Binding Remaining}" FontSize="56" FontWeight="Bold" />
+                <TextBlock Classes="wrap" Text="{Binding Score}" />
+                <TextBlock Classes="muted wrap" Text="{Binding Average}" />
+                <TextBlock Classes="muted wrap" Text="{Binding Checkout}" />
+                <TextBlock Classes="muted wrap" Text="{Binding Last}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Border Classes="card" IsVisible="{Binding IsFinished}">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Classes="primary" Content="{x:Static l:Strings.Match_Complete}" Command="{Binding CompleteCommand}" />
+          <StackPanel>
+            <TextBlock Text="{Binding Winner}" FontSize="22" FontWeight="Bold" />
+            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Match_CompleteHint}" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <Grid ColumnDefinitions="3*,2*" ColumnSpacing="16">
+        <StackPanel Spacing="8">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right"
+                        VerticalAlignment="Center"
+                        IsVisible="{Binding Hint, Converter={x:Static ObjectConverters.IsNotNull}}">
+              <TextBlock Classes="muted" Text="{x:Static l:Strings.Match_Hint}" HorizontalAlignment="Right" />
+              <TextBlock Classes="good" Text="{Binding Hint}" FontSize="20" FontWeight="SemiBold" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Slots}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <Border Classes="slot">
+                    <TextBlock Text="{Binding}" />
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </DockPanel>
+          <ContentControl Content="{Binding Pad}" HorizontalContentAlignment="Stretch" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="8">
+          <TextBlock Classes="section" Text="{x:Static l:Strings.Match_History}" />
+          <ScrollViewer MaxHeight="300">
+            <ItemsControl ItemsSource="{Binding History}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Classes="wrap" Text="{Binding}" Margin="0,2" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+          <Button Content="{x:Static l:Strings.Match_AbortAction}" Command="{Binding AbortCommand}" />
+          <TextBlock Classes="muted wrap"
+                     FontSize="12"
+                     Text="{x:Static l:Strings.Match_PauseHint}" />
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

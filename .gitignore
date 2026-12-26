@@ -424,3 +424,9 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Darts-Master: never check in personal data
+darts.db*
+client.json
+host.key
+/publish/

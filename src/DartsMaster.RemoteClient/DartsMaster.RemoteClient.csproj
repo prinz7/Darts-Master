@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../DartsMaster.Application/DartsMaster.Application.csproj" />
+  </ItemGroup>
+</Project>

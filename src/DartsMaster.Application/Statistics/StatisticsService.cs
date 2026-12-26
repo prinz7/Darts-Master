@@ -1,0 +1,331 @@
+using DartsMaster.Application.Games;
+using DartsMaster.Domain;
+using DartsMaster.Domain.Board;
+using DartsMaster.Domain.Play;
+using DartsMaster.Domain.Statistics;
+
+namespace DartsMaster.Application.Statistics;
+
+public enum MetricFormat
+{
+    Integer,
+    Decimal,
+    Percent,
+    Seconds,
+}
+
+/// <summary>A metric with the value from the preceding period of the same length for comparison.</summary>
+public sealed record Metric(string Key, double? Value, double? Previous, MetricFormat Format, bool? HigherIsBetter);
+
+public sealed record TrendPoint(DateOnly Day, double Value);
+
+public sealed record Trend(string Key, MetricFormat Format, IReadOnlyList<TrendPoint> Points);
+
+/// <summary>Table with translatable column keys and finished cells.</summary>
+public sealed record StatisticsTable(string Key, IReadOnlyList<string> Columns, IReadOnlyList<IReadOnlyList<TableCell>> Rows);
+
+public sealed record TableCell(string? Text, double? Value = null, MetricFormat Format = MetricFormat.Integer);
+
+public sealed record StatisticsReport(IReadOnlyList<Metric> Metrics, IReadOnlyList<Trend> Trends, IReadOnlyList<StatisticsTable> Tables);
+
+public enum OpponentFilter
+{
+    All,
+    Solo,
+    Versus,
+}
+
+/// <param name="Days">Period in days, null = everything.</param>
+/// <param name="StartScore">X01 only.</param>
+/// <param name="Opponents">X01 only.</param>
+/// <param name="ModeKey">Only this exercise.</param>
+public sealed record StatisticsFilter(
+    int? Days = null, int? StartScore = null, OpponentFilter Opponents = OpponentFilter.All, string? ModeKey = null);
+
+public enum SessionResult
+{
+    None,
+    Won,
+    Lost,
+    Aborted,
+}
+
+public sealed record HistoryEntry(
+    Guid SessionId, DateTimeOffset StartedAt, string ModeKey, SessionResult Result, IReadOnlyList<string> Opponents, IReadOnlyList<Metric> Metrics, IReadOnlyList<string> Details);
+
+public interface IStatisticsService
+{
+    Task<StatisticsReport> GetOverviewAsync(Guid profileId, StatisticsFilter filter);
+
+    Task<StatisticsReport> GetPlayAsync(Guid profileId, StatisticsFilter filter);
+
+    Task<StatisticsReport> GetBoardAsync(Guid profileId, StatisticsFilter filter);
+
+    Task<StatisticsReport> GetMentalAsync(Guid profileId, StatisticsFilter filter);
+
+    /// <summary>Most recent sessions first.</summary>
+    Task<IReadOnlyList<HistoryEntry>> GetHistoryAsync(Guid profileId, StatisticsFilter filter, int limit = 200);
+}
+
+public sealed class StatisticsService(IGameRepository repository, TimeProvider clock) : IStatisticsService
+{
+    private sealed record Match(PlayedSession Session, X01Config Config, IReadOnlyList<PlayerLeg> Legs)
+    {
+        public bool IsVersus => Session.Header.Seats.Count > 1;
+
+        /// <summary>Finished matches against people. Only these count towards the win rate.</summary>
+        public bool CountsForWins =>
+            IsVersus && Session.Header.Status == SessionStatus.Finished && !Session.Header.Seats.Any(s => s.IsBot);
+
+        public bool IsWon => Session.Header.Seats.Any(s => s.Seat == Session.OwnSeat && s.Placement == 1);
+    }
+
+    public async Task<StatisticsReport> GetOverviewAsync(Guid profileId, StatisticsFilter filter)
+    {
+        var (current, previous) = await LoadAsync(profileId, null, filter);
+        var x01 = (Now: X01Statistics.Calculate(Legs(Matches(current, filter))), Before: X01Statistics.Calculate(Legs(Matches(previous, filter))));
+        var board = (Now: BoardStatistics.Calculate(Runs(current)), Before: BoardStatistics.Calculate(Runs(previous)));
+        var remaining = (Now: Mental(current, ModeKeys.MentalRemaining), Before: Mental(previous, ModeKeys.MentalRemaining));
+        var checkout = (Now: Mental(current, ModeKeys.MentalCheckout), Before: Mental(previous, ModeKeys.MentalCheckout));
+        var hasPrevious = filter.Days is not null;
+        return new StatisticsReport(
+            [
+                Count("Sessions", current.Count, hasPrevious ? previous.Count : null),
+                Count("Darts", x01.Now.Darts + board.Now.Darts, hasPrevious ? x01.Before.Darts + board.Before.Darts : null),
+                new("Average", x01.Now.Average, x01.Before.Average, MetricFormat.Decimal, true),
+                new("CheckoutRate", x01.Now.CheckoutRate, x01.Before.CheckoutRate, MetricFormat.Percent, true),
+                new("BoardHitRate", board.Now.HitRate, board.Before.HitRate, MetricFormat.Percent, true),
+                new("RemainingFirstTry", remaining.Now.FirstTryRate, remaining.Before.FirstTryRate, MetricFormat.Percent, true),
+                new("RemainingMedian", remaining.Now.MedianSeconds, remaining.Before.MedianSeconds, MetricFormat.Seconds, false),
+                new("CheckoutFirstTry", checkout.Now.FirstTryRate, checkout.Before.FirstTryRate, MetricFormat.Percent, true),
+                new("CheckoutMedian", checkout.Now.MedianSeconds, checkout.Before.MedianSeconds, MetricFormat.Seconds, false),
+            ],
+            [ByDay("SessionsPerDay", MetricFormat.Integer, current, g => g.Count())],
+            []);
+    }
+
+    public async Task<StatisticsReport> GetPlayAsync(Guid profileId, StatisticsFilter filter)
+    {
+        var (current, previous) = await LoadAsync(profileId, SessionCategory.Match, filter);
+        var matches = Matches(current, filter);
+        var before = Matches(previous, filter);
+        var now = X01Statistics.Calculate(Legs(matches));
+        var old = X01Statistics.Calculate(Legs(before));
+        double? WinRate(IReadOnlyList<Match> list) =>
+            list.Where(m => m.CountsForWins).Select(m => m.IsWon ? 1.0 : 0).Cast<double?>().Average();
+
+        double? Old(int value) => filter.Days is null ? null : value;
+        return new StatisticsReport(
+            [
+                new("Average", now.Average, old.Average, MetricFormat.Decimal, true),
+                new("FirstNine", now.FirstNineAverage, old.FirstNineAverage, MetricFormat.Decimal, true),
+                new("CheckoutRate", now.CheckoutRate, old.CheckoutRate, MetricFormat.Percent, true),
+                Count("CheckoutAttempts", now.CheckoutAttempts, Old(old.CheckoutAttempts)),
+                new("Tripleless", now.TriplelessRate, old.TriplelessRate, MetricFormat.Percent, false),
+                new("HighFinish", now.HighFinish, old.HighFinish, MetricFormat.Integer, true),
+                new("HighestVisit", now.HighestVisit, old.HighestVisit, MetricFormat.Integer, true),
+                Count("Count180", now.Count180, Old(old.Count180)),
+                Count("Count140", now.Count140, Old(old.Count140)),
+                Count("Count100", now.Count100, Old(old.Count100)),
+                Count("Count60", now.Count60, Old(old.Count60)),
+                new("WinRate", WinRate(matches), WinRate(before), MetricFormat.Percent, true),
+                Count("Matches", matches.Count, Old(before.Count)),
+                Count("Legs", now.Legs, Old(old.Legs)),
+                Count("LegsWon", now.LegsWon, Old(old.LegsWon)),
+                Count("Darts", now.Darts, Old(old.Darts)),
+            ],
+            [
+                ByDay("Average", MetricFormat.Decimal, matches, m => m.Session, g => X01Statistics.Calculate(Legs(g)).Average),
+                ByDay("CheckoutRate", MetricFormat.Percent, matches, m => m.Session, g => X01Statistics.Calculate(Legs(g)).CheckoutRate),
+            ],
+            [
+                new("BestLegs", ["StartScore", "Darts"],
+                    [.. now.BestLegs.OrderBy(b => b.Key).Select(b => (IReadOnlyList<TableCell>)[new($"{b.Key}"), new(null, b.Value)])]),
+            ]);
+    }
+
+    public async Task<StatisticsReport> GetBoardAsync(Guid profileId, StatisticsFilter filter)
+    {
+        var (current, previous) = await LoadAsync(profileId, SessionCategory.BoardTraining, filter);
+        var now = BoardStatistics.Calculate(Runs(current));
+        var old = BoardStatistics.Calculate(Runs(previous));
+        double? Old(int value) => filter.Days is null ? null : value;
+        return new StatisticsReport(
+            [
+                new("BoardHitRate", now.HitRate, old.HitRate, MetricFormat.Percent, true),
+                new("BestRunDarts", now.BestRunDarts, old.BestRunDarts, MetricFormat.Integer, false),
+                new("AverageRunDarts", now.AverageRunDarts, old.AverageRunDarts, MetricFormat.Decimal, false),
+                new("ScoringAverage", now.ScoringAverage, old.ScoringAverage, MetricFormat.Decimal, true),
+                new("BestScoringVisit", now.BestScoringVisit, old.BestScoringVisit, MetricFormat.Integer, true),
+                new("CheckoutSuccess", now.CheckoutRate, old.CheckoutRate, MetricFormat.Percent, true),
+                Count("Runs", now.Runs, Old(old.Runs)),
+                Count("Darts", now.Darts, Old(old.Darts)),
+            ],
+            [
+                ByDay("BoardHitRate", MetricFormat.Percent, current, g => BoardStatistics.Calculate(Runs(g)).HitRate),
+                ByDay("ScoringAverage", MetricFormat.Decimal, current, g => BoardStatistics.Calculate(Runs(g)).ScoringAverage),
+                ByDay("CheckoutSuccess", MetricFormat.Percent, current, g => BoardStatistics.Calculate(Runs(g)).CheckoutRate),
+            ],
+            [
+                new("Targets", ["Target", "Darts", "Hits", "HitRate", "FrequentMiss"],
+                [
+                    .. now.Targets.Select(t => (IReadOnlyList<TableCell>)
+                    [
+                        new(t.Target.ToString()), new(null, t.Darts), new(null, t.Hits), new(null, t.HitRate, MetricFormat.Percent), new(t.MostFrequentMiss ?? "–"),
+                    ]),
+                ]),
+            ]);
+    }
+
+    public async Task<StatisticsReport> GetMentalAsync(Guid profileId, StatisticsFilter filter)
+    {
+        var mode = filter.ModeKey ?? ModeKeys.MentalRemaining;
+        var (current, previous) = await LoadAsync(profileId, SessionCategory.Mental, filter with { ModeKey = mode });
+        var now = Mental(current, mode);
+        var old = Mental(previous, mode);
+        return new StatisticsReport(
+            [
+                new("FirstTry", now.FirstTryRate, old.FirstTryRate, MetricFormat.Percent, true),
+                new("ErrorsPerTask", now.ErrorsPerTask, old.ErrorsPerTask, MetricFormat.Decimal, false),
+                new("MedianTime", now.MedianSeconds, old.MedianSeconds, MetricFormat.Seconds, false),
+                new("MeanTime", now.MeanSeconds, old.MeanSeconds, MetricFormat.Seconds, false),
+                Count("Tasks", now.Tasks, filter.Days is null ? null : old.Tasks),
+                Count("Solved", now.Solved, filter.Days is null ? null : old.Solved),
+            ],
+            [
+                ByDay("MedianTime", MetricFormat.Seconds, current, g => Mental(g, mode).MedianSeconds),
+                ByDay("FirstTry", MetricFormat.Percent, current, g => Mental(g, mode).FirstTryRate),
+            ],
+            [
+                new("Ranges", ["Range", "Tasks", "FirstTry", "MedianTime"],
+                [
+                    .. now.Ranges.Select(r => (IReadOnlyList<TableCell>)
+                    [
+                        new($"{r.From}–{r.To}"), new(null, r.Tasks), new(null, r.FirstTryRate, MetricFormat.Percent), new(null, r.MedianSeconds, MetricFormat.Seconds),
+                    ]),
+                ]),
+                new("Hardest", ["Task", "Errors"],
+                    [.. now.Hardest.Select(h => (IReadOnlyList<TableCell>)[new(h.Label), new(null, h.Errors)])]),
+            ]);
+    }
+
+    public async Task<IReadOnlyList<HistoryEntry>> GetHistoryAsync(Guid profileId, StatisticsFilter filter, int limit = 200)
+    {
+        var (sessions, _) = await LoadAsync(profileId, null, filter);
+        return [.. sessions.Reverse().Take(limit).Select(ToHistory)];
+    }
+
+    private static HistoryEntry ToHistory(PlayedSession session)
+    {
+        var header = session.Header;
+        IReadOnlyList<Metric> metrics = [];
+        IReadOnlyList<string> details = [];
+        var result = header.Status == SessionStatus.Aborted ? SessionResult.Aborted : SessionResult.None;
+        switch (header.Category)
+        {
+            case SessionCategory.Match when header.ModeKey == ModeKeys.X01:
+                var match = ToMatch(session);
+                var stats = X01Statistics.Calculate(match.Legs);
+                metrics =
+                [
+                    new("Average", stats.Average, null, MetricFormat.Decimal, true),
+                    new("CheckoutRate", stats.CheckoutRate, null, MetricFormat.Percent, true),
+                    new("HighFinish", stats.HighFinish, null, MetricFormat.Integer, true),
+                ];
+                details = [.. session.Legs.Where(l => l.Visits.Count > 0).Select(l => $"{l.SetNo}.{l.LegNo}{(l.Winner == session.OwnSeat ? " ✓" : "")}  {string.Join("  ", l.Visits.Select(Describe))}")];
+                if (match.IsVersus && result == SessionResult.None)
+                {
+                    result = match.IsWon ? SessionResult.Won : SessionResult.Lost;
+                }
+
+                break;
+            case SessionCategory.BoardTraining:
+                var board = BoardStatistics.Calculate(Runs([session]));
+                metrics = header.ModeKey switch
+                {
+                    ModeKeys.BoardScoring => [new("ScoringAverage", board.ScoringAverage, null, MetricFormat.Decimal, true)],
+                    ModeKeys.BoardCheckout => [new("CheckoutSuccess", board.CheckoutRate, null, MetricFormat.Percent, true)],
+                    _ => [new("BoardHitRate", board.HitRate, null, MetricFormat.Percent, true)],
+                };
+                metrics = [.. metrics, Count("Darts", board.Darts, null)];
+                details = [string.Join("  ", session.Legs.SelectMany(l => l.Visits).Select(Describe))];
+                break;
+            case SessionCategory.Mental:
+                var mental = Mental([session], header.ModeKey);
+                metrics =
+                [
+                    Count("Tasks", mental.Tasks, null),
+                    new("FirstTry", mental.FirstTryRate, null, MetricFormat.Percent, true),
+                    new("MedianTime", mental.MedianSeconds, null, MetricFormat.Seconds, false),
+                ];
+                break;
+        }
+
+        return new HistoryEntry(
+            header.Id, header.StartedAt, header.ModeKey, result, [.. header.Seats.Where(s => s.Seat != session.OwnSeat).Select(s => s.Name ?? "")], metrics, details);
+    }
+
+    private static string Describe(Visit visit) =>
+        $"[{string.Join(" ", visit.Darts.Select(d => d.Dart))}{(visit.IsBust ? " ✗" : "")}]";
+
+    private static Metric Count(string key, int value, double? previous) => new(key, value, previous, MetricFormat.Integer, null);
+
+    /// <summary>Loads the selected period and the preceding one of the same length.</summary>
+    private async Task<(IReadOnlyList<PlayedSession> Current, IReadOnlyList<PlayedSession> Previous)> LoadAsync(
+        Guid profileId, SessionCategory? category, StatisticsFilter filter)
+    {
+        var now = clock.GetUtcNow();
+        var start = filter.Days is { } days ? now.AddDays(-days) : (DateTimeOffset?)null;
+        var all = (await repository.LoadPlayedAsync(profileId, category, filter.Days is { } d ? now.AddDays(-2 * d) : null))
+            .Where(s => filter.ModeKey is null || s.Header.ModeKey == filter.ModeKey)
+            .ToList();
+        return start is null
+            ? (all, [])
+            : ([.. all.Where(s => s.Header.StartedAt >= start)], [.. all.Where(s => s.Header.StartedAt < start)]);
+    }
+
+    private static Match ToMatch(PlayedSession session)
+    {
+        var config = Json.Read<X01Config>(session.Header.ConfigJson);
+        return new Match(session, config, MatchService.PlayerLegs(session.Legs, session.OwnSeat, config));
+    }
+
+    private static List<Match> Matches(IEnumerable<PlayedSession> sessions, StatisticsFilter filter) =>
+    [
+        .. sessions.Where(s => s.Header.ModeKey == ModeKeys.X01).Select(ToMatch)
+            .Where(m => filter.StartScore is null || m.Config.StartScore == filter.StartScore)
+            .Where(m => filter.Opponents == OpponentFilter.All || m.IsVersus == (filter.Opponents == OpponentFilter.Versus)),
+    ];
+
+    private static List<PlayerLeg> Legs(IEnumerable<Match> matches) => [.. matches.SelectMany(m => m.Legs)];
+
+    private static List<BoardRun> Runs(IEnumerable<PlayedSession> sessions) =>
+    [
+        .. sessions.Where(s => s.Header.Category == SessionCategory.BoardTraining && BoardMode.All.Any(m => m.Key == s.Header.ModeKey))
+            .Select(s => new BoardRun(
+                s.Header.ModeKey,
+                s.Header.Status == SessionStatus.Finished,
+                s.Header.ModeKey is ModeKeys.BoardSingles or ModeKeys.BoardDoubles
+                    && Json.Read<BoardConfig>(s.Header.ConfigJson).Advance == AdvanceRule.UntilHit,
+                [.. s.Legs.SelectMany(l => l.Visits)])),
+    ];
+
+    private static MentalStatistics Mental(IEnumerable<PlayedSession> sessions, string modeKey) => MentalStatistics.Calculate(
+        [.. sessions.Where(s => s.Header.ModeKey == modeKey).SelectMany(s => MentalService.ToResults(modeKey, s.Tasks))],
+        modeKey == ModeKeys.MentalCheckout ? 20 : 100);
+
+    private static Trend ByDay(string key, MetricFormat format, IEnumerable<PlayedSession> sessions, Func<IReadOnlyList<PlayedSession>, double?> value) =>
+        ByDay(key, format, sessions, s => s, value);
+
+    private static Trend ByDay<T>(
+        string key, MetricFormat format, IEnumerable<T> items, Func<T, PlayedSession> session, Func<IReadOnlyList<T>, double?> value) => new(
+        key,
+        format,
+        [
+            .. items.GroupBy(i => DateOnly.FromDateTime(session(i).Header.StartedAt.ToLocalTime().DateTime))
+                .OrderBy(g => g.Key)
+                .Select(g => (Day: g.Key, Value: value([.. g])))
+                .Where(p => p.Value is not null)
+                .Select(p => new TrendPoint(p.Day, p.Value!.Value)),
+        ]);
+}

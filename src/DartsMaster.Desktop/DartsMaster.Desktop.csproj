@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>darts-master</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DartsMaster.UI/DartsMaster.UI.csproj" />
+    <ProjectReference Include="../DartsMaster.Server/DartsMaster.Server.csproj" />
+    <ProjectReference Include="../DartsMaster.RemoteClient/DartsMaster.RemoteClient.csproj" />
+    <ProjectReference Include="../DartsMaster.Storage/DartsMaster.Storage.csproj" />
+  </ItemGroup>
+</Project>

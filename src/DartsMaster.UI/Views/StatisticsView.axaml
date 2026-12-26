@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.StatisticsView"
+             x:DataType="vm:StatisticsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="1080" Margin="20">
+      <TabStrip SelectedIndex="{Binding Tab}">
+        <TabStripItem Content="{x:Static l:Strings.Tab_Overview}" FontSize="16" />
+        <TabStripItem Content="{x:Static l:Strings.Tab_Play}" FontSize="16" />
+        <TabStripItem Content="{x:Static l:Strings.Tab_Board}" FontSize="16" />
+        <TabStripItem Content="{x:Static l:Strings.Tab_Mental}" FontSize="16" />
+        <TabStripItem Content="{x:Static l:Strings.Tab_History}" FontSize="16" />
+      </TabStrip>
+      <WrapPanel>
+        <StackPanel Classes="field">
+          <TextBlock Text="{x:Static l:Strings.Filter_Period}" />
+          <ComboBox SelectedItem="{Binding Period}" ItemsSource="{Binding Periods}" />
+        </StackPanel>
+        <StackPanel Classes="field" IsVisible="{Binding IsPlay}">
+          <TextBlock Text="{x:Static l:Strings.MatchSetup_Start}" />
+          <ComboBox SelectedItem="{Binding StartScore}" ItemsSource="{Binding Scores}" />
+        </StackPanel>
+        <StackPanel Classes="field" IsVisible="{Binding IsPlay}">
+          <TextBlock Text="{x:Static l:Strings.Filter_Opponents}" />
+          <ComboBox SelectedItem="{Binding Opponents}" ItemsSource="{Binding OpponentOptions}" />
+        </StackPanel>
+        <StackPanel Classes="field" IsVisible="{Binding IsBoard}">
+          <TextBlock Text="{x:Static l:Strings.Setup_Exercise}" />
+          <ComboBox SelectedItem="{Binding BoardMode}" ItemsSource="{Binding BoardModes}" />
+        </StackPanel>
+        <StackPanel Classes="field" IsVisible="{Binding IsMental}">
+          <TextBlock Text="{x:Static l:Strings.Setup_Exercise}" />
+          <ComboBox SelectedItem="{Binding MentalMode}" ItemsSource="{Binding MentalModes}" />
+        </StackPanel>
+      </WrapPanel>
+      <TextBlock Classes="muted"
+                 Text="{x:Static l:Strings.Statistics_Empty}"
+                 IsVisible="{Binding IsEmpty}"
+                 FontSize="16" />
+      <Panel IsVisible="{Binding !IsEmpty}">
+        <v:ReportView DataContext="{Binding Report}"
+                      IsVisible="{Binding $parent[v:StatisticsView].((vm:StatisticsViewModel)DataContext).Report, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <ItemsControl ItemsSource="{Binding History}" IsVisible="{Binding IsHistory}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:HistoryItem">
+              <Border Classes="card" Margin="0,0,0,8">
+                <StackPanel Spacing="4">
+                  <DockPanel>
+                    <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Date}" />
+                    <TextBlock Classes="wrap" Text="{Binding Title}" FontWeight="SemiBold" />
+                  </DockPanel>
+                  <TextBlock Classes="muted wrap" Text="{Binding Summary}" />
+                  <Expander Header="{x:Static l:Strings.History_Details}" IsVisible="{Binding HasDetails}" HorizontalAlignment="Stretch">
+                    <ItemsControl ItemsSource="{Binding Details}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                          <TextBlock Classes="wrap" Text="{Binding}" Margin="0,2" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </Expander>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </Panel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

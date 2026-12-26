@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DartsMaster.UI.ViewModels"
+             xmlns:v="using:DartsMaster.UI.Views"
+             xmlns:c="using:DartsMaster.UI.Controls"
+             xmlns:l="using:DartsMaster.UI.Resources"
+             x:Class="DartsMaster.UI.Views.MentalSetupView"
+             x:DataType="vm:MentalSetupViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="16" MaxWidth="900" Margin="20">
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <StackPanel Classes="field">
+            <TextBlock Text="{x:Static l:Strings.Setup_Exercise}" />
+            <ComboBox SelectedItem="{Binding Mode}" ItemsSource="{Binding Modes}" />
+          </StackPanel>
+          <WrapPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Mental_Tasks}" />
+              <NumericUpDown Value="{Binding Tasks}" Minimum="0" Maximum="1000" Increment="5" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Mental_Minutes}" />
+              <NumericUpDown Value="{Binding Minutes}" Minimum="0" Maximum="120" Increment="1" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Mental_Min}" />
+              <NumericUpDown Value="{Binding Min}" Minimum="2" Maximum="{Binding MaxLimit}" Increment="10" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Mental_Max}" />
+              <NumericUpDown Value="{Binding Max}" Minimum="2" Maximum="{Binding MaxLimit}" Increment="10" />
+            </StackPanel>
+            <StackPanel Classes="field" IsVisible="{Binding IsRemaining}">
+              <TextBlock Text="{x:Static l:Strings.Mental_Ask}" />
+              <ComboBox SelectedItem="{Binding Ask}" ItemsSource="{x:Static vm:MentalSetupViewModel.AskOptions}" />
+            </StackPanel>
+            <StackPanel Classes="field" IsVisible="{Binding !IsRemaining}">
+              <TextBlock Text="{x:Static l:Strings.Mental_MaxDarts}" />
+              <NumericUpDown Value="{Binding MaxDarts}" Minimum="1" Maximum="3" Increment="1" />
+            </StackPanel>
+            <StackPanel Classes="field" IsVisible="{Binding !IsRemaining}">
+              <TextBlock Text="{x:Static l:Strings.Setup_Out}" />
+              <ComboBox SelectedItem="{Binding Out}" ItemsSource="{Binding OutOptions}" />
+            </StackPanel>
+          </WrapPanel>
+          <Button Classes="primary"
+                  Content="{x:Static l:Strings.Setup_Start}"
+                  Command="{Binding StartCommand}"
+                  HorizontalAlignment="Left"
+                  MinWidth="160" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

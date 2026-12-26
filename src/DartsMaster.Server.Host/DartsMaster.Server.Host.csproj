@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>darts-master-server</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DartsMaster.Server/DartsMaster.Server.csproj" />
+    <ProjectReference Include="../DartsMaster.Storage/DartsMaster.Storage.csproj" />
+  </ItemGroup>
+</Project>
