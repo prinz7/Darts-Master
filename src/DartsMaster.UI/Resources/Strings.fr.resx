@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> contre {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>Supprimer définitivement « {0} » du {1} ? Cette entrée ne comptera plus dans tes statistiques. À la prochaine synchronisation, elle disparaîtra aussi des autres appareils. Cette action est irréversible.</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>La partie sera aussi supprimée de l’historique et des statistiques de {0}.</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>Mes fléchettes</value>
   </data>

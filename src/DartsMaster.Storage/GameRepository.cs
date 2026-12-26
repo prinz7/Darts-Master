@@ -112,6 +112,17 @@ public sealed class GameRepository(DartsDatabase database) : IGameRepository
             args);
     });
 
+    public Task DeleteAsync(Guid sessionId) => database.RunAsync(c =>
+    {
+        var args = new { session = sessionId.ToString(), now = database.Now(), by = database.Device.Id };
+        if (c.ExecuteScalar<long>("SELECT count(*) FROM session WHERE id = @session AND status = 'active'", args) > 0)
+        {
+            throw new AppException(AppError.Conflict);
+        }
+
+        ProfileStore.DeleteSession(c, args);
+    });
+
     public Task AddTaskAsync(Guid sessionId, int taskNo, string promptJson) => database.RunAsync(c => c.Execute(
         """
         INSERT INTO task (id, session_id, participant_id, task_no, prompt_json, shown_at)

@@ -111,6 +111,25 @@ public class GameTests
     }
 
     [Fact]
+    public async Task Deleted_session_no_longer_counts_for_anyone()
+    {
+        using var db = new TestDatabase();
+        var max = await db.Profiles.CreateAsync("Max");
+        var eva = await db.Profiles.CreateAsync("Eva");
+        var test = await db.PlayAsync(TestDatabase.OneLeg with { StartScore = 40 }, [new(max.Id, null), new(eva.Id, null)], "S20", "0", "0", "D20");
+        await Assert.ThrowsAsync<AppException>(() => db.Statistics.DeleteSessionAsync(test.SessionId));
+        await db.Matches.CompleteAsync(test.SessionId);
+        var kept = await db.SoloAsync(max.Id);
+
+        await db.Statistics.DeleteSessionAsync(test.SessionId);
+        await db.Statistics.DeleteSessionAsync(test.SessionId);
+        Assert.Equal(kept, Assert.Single(await db.Statistics.GetHistoryAsync(max.Id, new StatisticsFilter())).SessionId);
+        Assert.Empty(await db.Statistics.GetHistoryAsync(eva.Id, new StatisticsFilter()));
+        Assert.Equal(167, Value(await db.Statistics.GetPlayAsync(max.Id, new StatisticsFilter()), "Average"));
+        Assert.Equal((1, 9), (await db.CountAsync("SELECT count(*) FROM leg"), await db.CountAsync("SELECT count(*) FROM dart")));
+    }
+
+    [Fact]
     public async Task Period_compares_with_the_previous_one()
     {
         using var db = new TestDatabase();

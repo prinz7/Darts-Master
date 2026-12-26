@@ -51,6 +51,22 @@ public class SyncTests
     }
 
     [Fact]
+    public async Task Deleted_session_disappears_everywhere_and_does_not_return()
+    {
+        using var pc = new TestDatabase("pc");
+        using var phone = new TestDatabase("phone");
+        var max = await pc.Profiles.CreateAsync("Max");
+        var test = await pc.SoloAsync(max.Id);
+        await pc.SoloAsync(max.Id);
+        await SyncRunner.RunAsync(phone.Sync, pc.Sync);
+
+        await phone.Statistics.DeleteSessionAsync(test);
+        await SyncRunner.RunAsync(phone.Sync, pc.Sync);
+        Assert.Equal((1.0, 1.0), (await SessionsAsync(pc, max.Id), await SessionsAsync(phone, max.Id)));
+        Assert.Equal(new SyncResult(0, 0), await SyncRunner.RunAsync(pc.Sync, phone.Sync));
+    }
+
+    [Fact]
     public async Task Later_rename_wins_on_both_sides()
     {
         using var pc = new TestDatabase("pc");

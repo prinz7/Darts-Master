@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> gegen {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>„{0}“ vom {1} endgültig löschen? Der Eintrag zählt dann nicht mehr für deine Statistiken. Beim nächsten Abgleich verschwindet er auch auf den anderen Geräten. Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>Das Spiel wird auch aus dem Verlauf und den Statistiken von {0} gelöscht.</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>Eigene Würfe</value>
   </data>

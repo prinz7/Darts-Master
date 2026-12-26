@@ -151,12 +151,12 @@ You choose the score range and either a number of tasks or a time limit. The app
 </picture>
 </div>
 
-- **Matches:** 3-dart average, first 9 average, checkout rate and attempts, visits without a triple, high finish, highest visit, 60+/100+/140+/180, win rate and best legs.
+- **Matches:** 3-dart average, first 9 average, checkout rate with hits and attempts such as 3/4, visits without a triple, high finish, highest visit, 60+/100+/140+/180, win rate and best legs.
 - **Board training:** hit rate overall and per target, where your misses land most often, darts per run and scoring average.
 - **Mental training:** share correct at the first attempt, errors and time per task, results by score range and the tasks you get wrong most often.
 - **Filters** for the period, start score, exercise, and playing alone or against others.
 - **Comparison** of every metric with the period before, plus trends over time.
-- **History** of all sessions, including your own darts from matches and board training.
+- **History** of all sessions, including your own darts from matches and board training. Entries you do not want to count, for example because you only tried something out, can be deleted here one by one.
 
 | Trends | History |
 |---|---|

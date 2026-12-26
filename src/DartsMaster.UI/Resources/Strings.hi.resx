@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> बनाम {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>“{0}” ({1}) को हमेशा के लिए मिटाएँ? यह आपके आँकड़ों में नहीं गिना जाएगा। अगले सिंक में यह अन्य डिवाइस से भी हट जाएगा। इसे वापस नहीं लिया जा सकता।</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>यह मैच {0} के इतिहास और आँकड़ों से भी मिट जाएगा।</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>मेरे डार्ट</value>
   </data>

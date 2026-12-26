@@ -18,7 +18,15 @@
           <Border Classes="card" Width="200" MinHeight="112" Margin="0,0,10,10" Padding="14,10">
             <StackPanel Spacing="2">
               <TextBlock Classes="muted wrap" FontSize="13" Text="{Binding Label}" />
-              <TextBlock Text="{Binding Value}" FontSize="26" FontWeight="SemiBold" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding Value}" FontSize="26" FontWeight="SemiBold" />
+                <TextBlock Classes="muted"
+                           Text="{Binding Ratio}"
+                           IsVisible="{Binding Ratio, Converter={x:Static ObjectConverters.IsNotNull}}"
+                           FontSize="16"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,3" />
+              </StackPanel>
               <TextBlock Classes="muted"
                          Classes.good="{Binding IsBetter}"
                          Classes.bad="{Binding IsWorse}"

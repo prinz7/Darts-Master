@@ -109,14 +109,17 @@ public sealed class ProfileStore(DartsDatabase database) : IProfileService
                 continue;
             }
 
-            c.Execute(
-                """
-                INSERT OR IGNORE INTO tombstone (entity, entity_id, deleted_at, deleted_by) VALUES ('session', @session, @now, @by);
-                DELETE FROM session WHERE id = @session;
-                """,
-                args);
+            DeleteSession(c, args);
         }
     }
+
+    /// <summary>Deletes a session and records that. Expects the values session, now and by.</summary>
+    internal static void DeleteSession(SqliteConnection c, object args) => c.Execute(
+        """
+        INSERT OR IGNORE INTO tombstone (entity, entity_id, deleted_at, deleted_by) VALUES ('session', @session, @now, @by);
+        DELETE FROM session WHERE id = @session;
+        """,
+        args);
 
     /// <summary>Records a change to the session so that the sync notices it.</summary>
     internal static void Touch(SqliteConnection c, DartsDatabase database, string session) => c.Execute(

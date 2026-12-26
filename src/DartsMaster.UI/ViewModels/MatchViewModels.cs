@@ -222,7 +222,7 @@ public sealed record PlayerPanel(PlayerView Player, bool IsCurrent, bool ShowSet
 
     public string Average => Texts.Format(Strings.Match_Average, Texts.Number(Player.Average, MetricFormat.Decimal));
 
-    public string Checkout => Texts.Format(Strings.Match_Checkout, Texts.Number(Player.CheckoutRate, MetricFormat.Percent));
+    public string Checkout => Texts.Format(Strings.Match_Checkout, Texts.Number(Player.CheckoutRate, MetricFormat.Percent, Player.CheckoutRatio));
 
     public string Last => Texts.Format(Strings.Match_Last, Player.LastVisit?.ToString(Texts.Culture) ?? "–", Player.DartsInLeg);
 }

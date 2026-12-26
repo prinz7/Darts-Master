@@ -31,7 +31,7 @@ public sealed class Composition : IAsyncDisposable
             clock);
         _sync = new SyncController(
             config, syncStore, new FileSync(_database, config.Device).ImportAsync, DeviceIdentity.CurrentPlatform, DartsDatabase.LatestVersion, clock);
-        notifier.SessionClosed += SyncInBackground;
+        notifier.SessionsChanged += SyncInBackground;
         Services = new DartsServices(
             new ProfileStore(_database),
             new SettingsStore(_database),
@@ -39,7 +39,7 @@ public sealed class Composition : IAsyncDisposable
             new MatchService(games, clock, notifier),
             new BoardService(games, clock, notifier, Random.Shared),
             new MentalService(games, notifier, Random.Shared),
-            new StatisticsService(games, clock),
+            new StatisticsService(games, clock, notifier),
             _host,
             _sync,
             config);

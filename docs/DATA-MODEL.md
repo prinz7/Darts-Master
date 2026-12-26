@@ -71,6 +71,7 @@ Sets have no table of their own; their result follows from the legs.
 
 - **Deleting a profile** initially only sets `deleted_at`. The profile disappears from the selection and can be restored.
 - **Deleting permanently** removes the profile's settings, darts and answers. In shared matches its seat becomes an unnamed guest so that the other players keep their matches. Sessions without another profile are deleted entirely. Both are recorded in `tombstone`. If a session of this profile arrives later, it is anonymised or discarded in the same way when it is imported.
+- **Deleting a single entry of the history** removes the whole session for everyone who took part and records it in `tombstone`. Only closed sessions can be deleted. A sync passes the deletion on to the other devices.
 - **Guests** are treated the same way when the match ends (D-10).
 
 ## Verified

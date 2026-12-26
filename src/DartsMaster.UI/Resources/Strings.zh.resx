@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> 对 {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>要永久删除“{0}”（{1}）吗？它将不再计入你的统计。下次同步时，其他设备上的这条记录也会消失。此操作无法撤销。</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>这场比赛也会从 {0} 的历史和统计中删除。</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>我的飞镖</value>
   </data>

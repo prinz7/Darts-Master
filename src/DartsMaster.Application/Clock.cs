@@ -5,10 +5,10 @@ public static class ClockExtensions
     public static long UnixNow(this TimeProvider clock) => clock.GetUtcNow().ToUnixTimeMilliseconds();
 }
 
-/// <summary>Signals that a session has been closed. Triggers the automatic sync.</summary>
+/// <summary>Signals that a session has been closed or deleted. Triggers the automatic sync.</summary>
 public sealed class SessionNotifier
 {
-    public event Action? SessionClosed;
+    public event Action? SessionsChanged;
 
-    public void Raise() => SessionClosed?.Invoke();
+    public void Raise() => SessionsChanged?.Invoke();
 }

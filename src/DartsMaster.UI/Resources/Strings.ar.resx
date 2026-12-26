@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> ضد {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>هل تريد حذف «{0}» بتاريخ {1} نهائيًا؟ لن يُحتسب بعد ذلك في إحصاءاتك. سيختفي أيضًا من الأجهزة الأخرى عند المزامنة التالية. لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>ستُحذف المباراة أيضًا من سجل وإحصاءات {0}.</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>رمياتي</value>
   </data>

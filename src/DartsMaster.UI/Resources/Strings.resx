@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> against {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>Permanently delete “{0}” from {1}? It will no longer count towards your statistics. The next sync will remove it from your other devices as well. This cannot be undone.</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>The match will also be deleted from the history and statistics of {0}.</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>Own darts</value>
   </data>

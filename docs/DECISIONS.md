@@ -66,7 +66,7 @@ The user interface is available in Arabic, Chinese, English, French, German, Hin
 - **Switching** is possible in the main menu and the profile selection. Both pages have no unsaved state and are simply built again; all other pages are created anew when opened.
 - **Flags are drawn**, because Windows does not show flag emojis. Where a language is spoken in many countries, the flag matches the variant used: Portugal for Portuguese, China for simplified characters. Arabic has no flag of its own and shows that of the United Arab Emirates, whose number and date formats are used.
 - **Fonts are bundled** for Arabic, Hindi, Chinese and Japanese (Noto, SIL Open Font License), because Linux systems often lack them. The Chinese and Japanese ones only contain the characters used in the texts, which saves about 40 MB. Other characters, for example in names, come from the system.
-- **Arabic runs from right to left**, including the layout. The dart pad, the order of the darts and the charts stay left to right.
+- **Arabic runs from right to left**, including the layout. The dart pad, the order of the darts and the charts stay left to right. So does the header, so that the language selection does not jump away when it is used.
 - **The dedicated server** follows the language of the system.
 
 Code, comments, tables, keys and project documentation are in English.

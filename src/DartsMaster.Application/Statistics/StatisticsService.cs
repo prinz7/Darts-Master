@@ -15,7 +15,8 @@ public enum MetricFormat
 }
 
 /// <summary>A metric with the value from the preceding period of the same length for comparison.</summary>
-public sealed record Metric(string Key, double? Value, double? Previous, MetricFormat Format, bool? HigherIsBetter);
+/// <param name="Ratio">Absolute numbers shown next to a rate.</param>
+public sealed record Metric(string Key, double? Value, double? Previous, MetricFormat Format, bool? HigherIsBetter, Ratio? Ratio = null);
 
 public sealed record TrendPoint(DateOnly Day, double Value);
 
@@ -65,9 +66,12 @@ public interface IStatisticsService
 
     /// <summary>Most recent sessions first.</summary>
     Task<IReadOnlyList<HistoryEntry>> GetHistoryAsync(Guid profileId, StatisticsFilter filter, int limit = 200);
+
+    /// <summary>Permanently deletes one entry of the history, for everyone who took part.</summary>
+    Task DeleteSessionAsync(Guid sessionId);
 }
 
-public sealed class StatisticsService(IGameRepository repository, TimeProvider clock) : IStatisticsService
+public sealed class StatisticsService(IGameRepository repository, TimeProvider clock, SessionNotifier notifier) : IStatisticsService
 {
     private sealed record Match(PlayedSession Session, X01Config Config, IReadOnlyList<PlayerLeg> Legs)
     {
@@ -93,7 +97,7 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 Count("Sessions", current.Count, hasPrevious ? previous.Count : null),
                 Count("Darts", x01.Now.Darts + board.Now.Darts, hasPrevious ? x01.Before.Darts + board.Before.Darts : null),
                 new("Average", x01.Now.Average, x01.Before.Average, MetricFormat.Decimal, true),
-                new("CheckoutRate", x01.Now.CheckoutRate, x01.Before.CheckoutRate, MetricFormat.Percent, true),
+                new("CheckoutRate", x01.Now.CheckoutRate, x01.Before.CheckoutRate, MetricFormat.Percent, true, x01.Now.CheckoutRatio),
                 new("BoardHitRate", board.Now.HitRate, board.Before.HitRate, MetricFormat.Percent, true),
                 new("RemainingFirstTry", remaining.Now.FirstTryRate, remaining.Before.FirstTryRate, MetricFormat.Percent, true),
                 new("RemainingMedian", remaining.Now.MedianSeconds, remaining.Before.MedianSeconds, MetricFormat.Seconds, false),
@@ -119,7 +123,7 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
             [
                 new("Average", now.Average, old.Average, MetricFormat.Decimal, true),
                 new("FirstNine", now.FirstNineAverage, old.FirstNineAverage, MetricFormat.Decimal, true),
-                new("CheckoutRate", now.CheckoutRate, old.CheckoutRate, MetricFormat.Percent, true),
+                new("CheckoutRate", now.CheckoutRate, old.CheckoutRate, MetricFormat.Percent, true, now.CheckoutRatio),
                 Count("CheckoutAttempts", now.CheckoutAttempts, Old(old.CheckoutAttempts)),
                 new("Tripleless", now.TriplelessRate, old.TriplelessRate, MetricFormat.Percent, false),
                 new("HighFinish", now.HighFinish, old.HighFinish, MetricFormat.Integer, true),
@@ -215,6 +219,12 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
         return [.. sessions.Reverse().Take(limit).Select(ToHistory)];
     }
 
+    public async Task DeleteSessionAsync(Guid sessionId)
+    {
+        await repository.DeleteAsync(sessionId);
+        notifier.Raise();
+    }
+
     private static HistoryEntry ToHistory(PlayedSession session)
     {
         var header = session.Header;
@@ -229,7 +239,7 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 metrics =
                 [
                     new("Average", stats.Average, null, MetricFormat.Decimal, true),
-                    new("CheckoutRate", stats.CheckoutRate, null, MetricFormat.Percent, true),
+                    new("CheckoutRate", stats.CheckoutRate, null, MetricFormat.Percent, true, stats.CheckoutRatio),
                     new("HighFinish", stats.HighFinish, null, MetricFormat.Integer, true),
                 ];
                 details = [.. session.Legs.Where(l => l.Visits.Count > 0).Select(l => $"{l.SetNo}.{l.LegNo}{(l.Winner == session.OwnSeat ? " ✓" : "")}  {string.Join("  ", l.Visits.Select(Describe))}")];

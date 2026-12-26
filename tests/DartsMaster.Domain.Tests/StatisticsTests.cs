@@ -32,6 +32,7 @@ public class StatisticsTests
         Assert.Equal(36, stats.Average!.Value, 6);
         // Both second darts were thrown at 40, where a double was possible.
         Assert.Equal((2, 0.5), (stats.CheckoutAttempts, stats.CheckoutRate));
+        Assert.Equal("1/2", $"{stats.CheckoutRatio}");
     }
 
     [Fact]
@@ -65,6 +66,7 @@ public class StatisticsTests
         var stats = X01Statistics.Calculate([]);
         Assert.Null(stats.Average);
         Assert.Null(stats.CheckoutRate);
+        Assert.Null(stats.CheckoutRatio);
         Assert.Null(BoardStatistics.Calculate([]).HitRate);
         Assert.Null(MentalStatistics.Calculate([], 50).MedianSeconds);
     }

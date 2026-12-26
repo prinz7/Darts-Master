@@ -3,6 +3,12 @@ namespace DartsMaster.Domain.Statistics;
 /// <summary>A leg from the point of view of one player.</summary>
 public sealed record PlayerLeg(int StartScore, OutRule Out, bool IsWon, long StartedAt, IReadOnlyList<Visit> Visits, InRule In = InRule.Straight);
 
+/// <summary>Absolute numbers behind a rate, for example 3 of 4.</summary>
+public sealed record Ratio(int Hits, int Attempts)
+{
+    public override string ToString() => $"{Hits}/{Attempts}";
+}
+
 /// <summary>Metrics for X01. Rates are null if there is nothing to base them on.</summary>
 public sealed record X01Statistics
 {
@@ -23,6 +29,9 @@ public sealed record X01Statistics
     public int CheckoutHits { get; init; }
 
     public double? CheckoutRate { get; init; }
+
+    /// <summary>Null without attempts, like the rate.</summary>
+    public Ratio? CheckoutRatio => CheckoutAttempts == 0 ? null : new Ratio(CheckoutHits, CheckoutAttempts);
 
     public int ScoringVisits { get; init; }
 

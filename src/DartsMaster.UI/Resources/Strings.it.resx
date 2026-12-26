@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> contro {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>Eliminare definitivamente “{0}” del {1}? Non conterà più per le tue statistiche. Alla prossima sincronizzazione sparirà anche dagli altri dispositivi. L’operazione non può essere annullata.</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>La partita verrà eliminata anche dalla cronologia e dalle statistiche di {0}.</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>Le mie freccette</value>
   </data>

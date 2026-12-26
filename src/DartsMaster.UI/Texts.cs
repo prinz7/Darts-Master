@@ -3,6 +3,7 @@ using System.Text.RegularExpressions;
 using DartsMaster.Application;
 using DartsMaster.Application.Statistics;
 using DartsMaster.Domain;
+using DartsMaster.Domain.Statistics;
 using DartsMaster.UI.Resources;
 
 namespace DartsMaster.UI;
@@ -49,6 +50,10 @@ public static partial class Texts
         MetricFormat.Percent => (number * 100).ToString("0.0", Culture) + (Language.Code is "de" or "fr" or "es" ? " %" : "%"),
         _ => number.ToString("0.0", Culture) + " s",
     });
+
+    /// <summary>Rate with the absolute numbers, for example "75.0% (3/4)".</summary>
+    public static string Number(double? value, MetricFormat format, Ratio? ratio) =>
+        ratio is null ? Number(value, format) : Ltr($"{Number(value, format)} ({ratio})");
 
     /// <summary>
     /// Keeps darts, paths and values with signs in their usual order within right-to-left

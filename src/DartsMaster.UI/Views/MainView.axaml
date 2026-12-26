@@ -12,16 +12,19 @@
              Background="{DynamicResource PageBrush}">
   <Panel>
     <DockPanel>
+      <!-- The header keeps its place and size in every language, so that nothing jumps when choosing one. -->
       <Border DockPanel.Dock="Top"
+              FlowDirection="LeftToRight"
               Background="{DynamicResource CardBrush}"
               BorderBrush="{DynamicResource LineBrush}"
               BorderThickness="0,0,0,1"
               Padding="12,8">
-        <DockPanel MinHeight="40">
+        <DockPanel Height="40">
           <Button DockPanel.Dock="Left"
                   Content="{Binding BackText}"
                   Command="{Binding BackCommand}"
                   IsVisible="{Binding Page.CanGoBack, FallbackValue=False}"
+                  Padding="16,0"
                   Margin="0,0,12,0" />
           <TextBlock DockPanel.Dock="Right"
                      Text="{Binding Profile.Name, FallbackValue=''}"
@@ -37,7 +40,8 @@
                     IsVisible="{Binding Page.CanChooseLanguage, FallbackValue=False}"
                     AutomationProperties.Name="{Binding LanguageText}"
                     ToolTip.Tip="{Binding LanguageText}"
-                    MinWidth="150">
+                    Width="160"
+                    Height="40">
             <ComboBox.ItemTemplate>
               <DataTemplate x:DataType="ui:Language">
                 <StackPanel Orientation="Horizontal" Spacing="10">

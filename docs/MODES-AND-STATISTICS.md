@@ -63,7 +63,7 @@ The formulas are in `DartsMaster.Domain` and are tested with fixed sample matche
 | 3-dart average | points scored ÷ darts thrown × 3. A bust visit counts as 0 points and 3 darts. |
 | First 9 average | as above, only the first 9 darts of each leg |
 | Checkout attempt | a dart that could have finished the leg with a double: an even score from 2 to 40. At 50 only if bull or outer bull was hit or it was the last dart of the visit. |
-| Checkout rate | legs finished with a double ÷ checkout attempts |
+| Checkout rate | legs finished with a double ÷ checkout attempts, shown together with both numbers, e.g. 75.0% (3/4) |
 | Triple-less visit | complete visit without a triple that started above 170 |
 | High visits | number of 60+, 100+, 140+ and 180 |
 | High finish | highest score checked out in one visit |
@@ -77,7 +77,7 @@ Three definitions are a matter of judgement:
 
 ## Statistics view
 
-- Areas: overview, play, training with a board, training without a board, session history.
+- Areas: overview, play, training with a board, training without a board, session history. Single sessions can be deleted in the history.
 - Filters: period, mode, start score, alone or against others.
 - For every metric the current value and the comparison with the previous period; trends for the most important ones.
 - Aborted matches: darts count towards averages and hit rates, not towards the win rate.

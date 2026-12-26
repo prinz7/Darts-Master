@@ -50,8 +50,14 @@
               <Border Classes="card" Margin="0,0,0,8">
                 <StackPanel Spacing="4">
                   <DockPanel>
-                    <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Date}" />
-                    <TextBlock Classes="wrap" Text="{Binding Title}" FontWeight="SemiBold" />
+                    <Button DockPanel.Dock="Right"
+                            Content="{x:Static l:Strings.Profile_Delete}"
+                            Command="{Binding $parent[v:StatisticsView].((vm:StatisticsViewModel)DataContext).DeleteCommand}"
+                            CommandParameter="{Binding}"
+                            VerticalAlignment="Top"
+                            Margin="12,0,0,0" />
+                    <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Date}" VerticalAlignment="Center" Margin="12,0,0,0" />
+                    <TextBlock Classes="wrap" Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
                   </DockPanel>
                   <TextBlock Classes="muted wrap" Text="{Binding Summary}" />
                   <Expander Header="{x:Static l:Strings.History_Details}" IsVisible="{Binding HasDetails}" HorizontalAlignment="Stretch">

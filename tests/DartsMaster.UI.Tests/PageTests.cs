@@ -10,10 +10,12 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using DartsMaster.Application;
+using DartsMaster.Application.Games;
 using DartsMaster.Application.Net;
 using DartsMaster.Application.Statistics;
 using DartsMaster.Domain;
 using DartsMaster.Domain.Mental;
+using DartsMaster.Domain.Play;
 using DartsMaster.UI.Controls;
 using DartsMaster.UI.ViewModels;
 using DartsMaster.UI.Views;
@@ -76,6 +78,10 @@ public sealed class PageTests
         await using var app = await TestApp.StartAsync(null);
         var box = app.Window.GetVisualDescendants().OfType<ComboBox>().Single(b => b.Name == "LanguageBox");
         Assert.True(box.IsEffectivelyVisible);
+        var profilesPlace = Place(box);
+        await ChooseAsync("ar", "ملف شخصي جديد");
+        Assert.Equal(profilesPlace, Place(box));
+        app.Capture("language-ar-ProfilesViewModel");
         app.Page<ProfilesViewModel>().NewName = "Anna";
         await ChooseAsync("fr", "Nouveau profil");
         Assert.Equal("Choisir un profil", app.Page<ProfilesViewModel>().Title);
@@ -83,6 +89,8 @@ public sealed class PageTests
         Assert.Contains("Français", app.VisibleTexts());
 
         await app.Page<ProfilesViewModel>().CreateCommand.ExecuteAsync(null);
+        app.Capture("language-fr");
+        var menuPlace = Place(box);
         foreach (var (code, menu, back, theme) in new[]
         {
             ("es", "Jugar", "‹ Atrás", "Como el sistema"), ("en", "Play", "‹ Back", "Same as the system"),
@@ -98,6 +106,12 @@ public sealed class PageTests
             Assert.Equal(code == "ar" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, app.Page<MenuViewModel>().Main.FlowDirection);
             app.Capture("language-" + code);
 
+            // Header and version stay where they are, even with a right-to-left layout.
+            Assert.Equal(menuPlace, Place(box));
+            var version = app.Window.GetVisualDescendants().OfType<TextBlock>().Single(t => t.Name == "VersionText");
+            Assert.Equal(Protocol.AppVersion, version.Text);
+            Assert.Equal(16, Place(version).X);
+
             // The choice also applies to option lists and the header of the other pages.
             var page = app.Page<MenuViewModel>();
             foreach (var open in new[] { page.PlayCommand, page.BoardCommand, page.MentalCommand, page.StatisticsCommand, page.SettingsCommand })
@@ -111,6 +125,12 @@ public sealed class PageTests
 
             Assert.Contains(theme, app.VisibleTexts());
             await app.Main.BackCommand.ExecuteAsync(null);
+        }
+
+        Rect Place(Control control)
+        {
+            app.Window.UpdateLayout();
+            return new Rect(control.Bounds.Size).TransformToAABB(control.TransformToVisual(app.Window)!.Value);
         }
 
         async Task ChooseAsync(string code, string expected)
@@ -213,6 +233,8 @@ public sealed class PageTests
         app.Capture("spiel-dunkel", ThemeVariant.Dark);
         await ThrowAsync(app, play, "t20", "t19", "d12");
         Assert.Equal("Anna gewinnt!", play.Winner);
+        Assert.Equal("Doppel 100,0 % (1/1)", play.Players[0].Checkout);
+        Assert.Equal("Doppel –", play.Players[1].Checkout);
         app.Capture("spiel-gewonnen");
 
         await play.CompleteCommand.ExecuteAsync(null);
@@ -383,6 +405,41 @@ public sealed class PageTests
         page.Tab = 1;
         page.Opponents = StatisticsViewModel.OpponentList[2];
         await TestApp.UntilAsync(() => page.IsEmpty);
+    }
+
+    [AvaloniaFact]
+    public async Task History_entry_is_deleted_after_confirmation()
+    {
+        await using var app = await TestApp.StartAsync();
+        await SampleData.FillAsync(app);
+        var ben = await app.Services.Profiles.CreateAsync("Ben");
+        var match = await app.Services.Matches.CreateAsync(new X01Config(), [new NewPlayer(app.Main.Profile!.Id, null), new NewPlayer(ben.Id, null)]);
+        await app.Services.Matches.ThrowAsync(match.SessionId, 0, "T20");
+        await app.Services.Matches.AbortAsync(match.SessionId);
+        await app.Main.GoAsync(new StatisticsViewModel(app.Main));
+        var page = app.Page<StatisticsViewModel>();
+        page.Tab = 4;
+        await TestApp.UntilAsync(() => page.History.Count == 4);
+
+        var item = page.History.Single(h => h.SessionId == match.SessionId);
+        var delete = page.DeleteCommand.ExecuteAsync(item);
+        Assert.Contains("Verlauf und den Statistiken von Ben", app.Main.Confirm!.Text, StringComparison.Ordinal);
+        app.Capture("verlauf-loeschen");
+        app.Main.Confirm.CancelCommand.Execute(null);
+        await delete;
+        Assert.Equal(4, page.History.Count);
+
+        delete = page.DeleteCommand.ExecuteAsync(item);
+        app.Main.Confirm!.AcceptCommand.Execute(null);
+        await delete;
+        Assert.Equal(3, page.History.Count);
+        Assert.DoesNotContain(page.History, h => h.SessionId == match.SessionId);
+
+        // A session without other profiles does not mention any.
+        delete = page.DeleteCommand.ExecuteAsync(page.History[0]);
+        Assert.DoesNotContain("\n", app.Main.Confirm!.Text, StringComparison.Ordinal);
+        app.Main.Confirm.CancelCommand.Execute(null);
+        await delete;
     }
 
     [AvaloniaTheory]

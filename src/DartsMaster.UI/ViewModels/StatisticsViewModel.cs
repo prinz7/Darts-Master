@@ -1,11 +1,12 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using DartsMaster.Application.Statistics;
 using DartsMaster.Domain;
 using DartsMaster.UI.Resources;
 
 namespace DartsMaster.UI.ViewModels;
 
-public sealed record MetricCard(string Label, string Value, string? Change, bool IsBetter, bool IsWorse)
+public sealed record MetricCard(string Label, string Value, string? Ratio, string? Change, bool IsBetter, bool IsWorse)
 {
     public static MetricCard From(Metric metric)
     {
@@ -15,7 +16,7 @@ public sealed record MetricCard(string Label, string Value, string? Change, bool
             : Texts.Ltr($"{(d > 0 ? "▲ +" : "▼ −")}{Texts.Number(Math.Abs(d), metric.Format)}");
         var isBetter = delta is not null && Math.Abs(delta.Value) >= 0.0005 && metric.HigherIsBetter == (delta > 0);
         var isWorse = delta is not null && Math.Abs(delta.Value) >= 0.0005 && metric.HigherIsBetter == (delta < 0);
-        return new MetricCard(Texts.Metric(metric.Key), Texts.Number(metric.Value, metric.Format), text, isBetter, isWorse);
+        return new MetricCard(Texts.Metric(metric.Key), Texts.Number(metric.Value, metric.Format), metric.Ratio?.ToString(), text, isBetter, isWorse);
     }
 }
 
@@ -36,7 +37,8 @@ public sealed record ReportItem(IReadOnlyList<MetricCard> Metrics, IReadOnlyList
         ]);
 }
 
-public sealed record HistoryItem(string Title, string Date, string Summary, IReadOnlyList<string> Details)
+public sealed record HistoryItem(
+    Guid SessionId, string Title, string Date, string Summary, IReadOnlyList<string> Details, string OtherProfiles)
 {
     public bool HasDetails => Details.Count > 0;
 
@@ -54,10 +56,12 @@ public sealed record HistoryItem(string Title, string Date, string Summary, IRea
         title += opponents.Count > 0 ? Texts.Format(Strings.History_Against, string.Join(", ", opponents)) : "";
         title += result is null ? "" : $" – {result}";
         return new HistoryItem(
+            entry.SessionId,
             title,
             Texts.Format("{0:g}", entry.StartedAt.LocalDateTime),
-            string.Join("   ", entry.Metrics.Where(m => m.Value is not null).Select(m => $"{Texts.Metric(m.Key)} {Texts.Number(m.Value, m.Format)}")),
-            [.. entry.Details.Select(d => Texts.Ltr(Texts.Darts(d)))]);
+            string.Join("   ", entry.Metrics.Where(m => m.Value is not null).Select(m => $"{Texts.Metric(m.Key)} {Texts.Number(m.Value, m.Format, m.Ratio)}")),
+            [.. entry.Details.Select(d => Texts.Ltr(Texts.Darts(d)))],
+            string.Join(", ", entry.Opponents.Where(o => o.Length > 0)));
     }
 }
 
@@ -180,6 +184,25 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
             Report = ReportItem.From(report);
             History = [];
             IsEmpty = report.Metrics.All(m => m.Value is null or 0);
+        }
+    }
+
+    [RelayCommand]
+    private async Task Delete(HistoryItem item)
+    {
+        var text = Texts.Format(Strings.History_DeleteConfirm, item.Title, item.Date);
+        if (item.OtherProfiles.Length > 0)
+        {
+            text += "\n\n" + Texts.Format(Strings.History_DeleteShared, item.OtherProfiles);
+        }
+
+        if (await Main.ConfirmAsync(text, Strings.Profile_PurgeAction))
+        {
+            await Main.TryAsync(async () =>
+            {
+                await Services.Statistics.DeleteSessionAsync(item.SessionId);
+                await LoadAsync();
+            });
         }
     }
 

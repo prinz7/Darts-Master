@@ -92,7 +92,7 @@ internal sealed class TestDatabase : IDisposable
         Matches = new MatchService(Games, Clock, notifier);
         Board = new BoardService(Games, Clock, notifier, new Random(1));
         Mental = new MentalService(Games, notifier, new Random(1));
-        Statistics = new StatisticsService(Games, Clock);
+        Statistics = new StatisticsService(Games, Clock, notifier);
         Sync = new SyncStore(Database);
     }
 }

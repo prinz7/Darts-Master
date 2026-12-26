@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
-    <Version Condition="'$(Version)' == ''">0.6.1</Version>
+    <Version Condition="'$(Version)' == ''">0.7.0</Version>
     <Product>Darts-Master</Product>
     <Copyright>MIT License</Copyright>
     <NeutralLanguage>en</NeutralLanguage>

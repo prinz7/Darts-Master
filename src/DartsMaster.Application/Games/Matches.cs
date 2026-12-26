@@ -18,7 +18,8 @@ public sealed record PlayerView(
     int DartsInLeg,
     int? LastVisit,
     double? Average,
-    double? CheckoutRate);
+    double? CheckoutRate,
+    Ratio? CheckoutRatio);
 
 public sealed record VisitView(int Seat, int Points, int Remaining, bool IsBust, IReadOnlyList<string> Darts);
 
@@ -181,7 +182,8 @@ public sealed class MatchService(IGameRepository repository, TimeProvider clock,
             own.Sum(v => v.Darts.Count),
             own.LastOrDefault(v => v.IsComplete)?.Points,
             stats.Average,
-            stats.CheckoutRate);
+            stats.CheckoutRate,
+            stats.CheckoutRatio);
     }
 
     internal static IReadOnlyList<PlayerLeg> PlayerLegs(IEnumerable<Leg> legs, int seat, X01Config config) =>

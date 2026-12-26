@@ -32,7 +32,7 @@ public sealed class ReadmeScreenshots
         var main = app.Main;
         var opponent = await app.Services.Profiles.CreateAsync("Ben");
         var height = app.Window.Height;
-        app.Window.Height = 450;
+        app.Window.Height = 500;
         app.Capture("menu", folder: Folder);
         app.Capture("menu-dark", ThemeVariant.Dark, Folder);
         app.Window.GetVisualDescendants().OfType<ComboBox>().Single(b => b.Name == "LanguageBox").IsDropDownOpen = true;

@@ -64,6 +64,12 @@ public interface IGameRepository
     /// </summary>
     Task CloseAsync(Guid sessionId, SessionStatus status, int? winnerSeat);
 
+    /// <summary>
+    /// Permanently deletes a closed session for all participants. The deletion is recorded,
+    /// so that a sync removes the session from other devices instead of bringing it back.
+    /// </summary>
+    Task DeleteAsync(Guid sessionId);
+
     Task AddTaskAsync(Guid sessionId, int taskNo, string promptJson);
 
     Task AddAnswerAsync(Guid sessionId, int taskNo, StoredAnswer answer, TaskOutcome? outcome);

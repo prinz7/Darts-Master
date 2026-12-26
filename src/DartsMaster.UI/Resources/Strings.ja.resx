@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> 対 {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>「{0}」（{1}）を完全に削除しますか？統計に含まれなくなります。次の同期で他の端末からも消えます。この操作は取り消せません。</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>この試合は{0}の履歴と統計からも削除されます。</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>自分のダーツ</value>
   </data>

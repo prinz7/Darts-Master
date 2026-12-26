@@ -225,6 +225,12 @@
   <data name="History_Against" xml:space="preserve">
     <value> contra {0}</value>
   </data>
+  <data name="History_DeleteConfirm" xml:space="preserve">
+    <value>Eliminar definitivamente “{0}” de {1}? Deixa de contar para as tuas estatísticas. Na próxima sincronização desaparece também dos outros dispositivos. Esta ação não pode ser anulada.</value>
+  </data>
+  <data name="History_DeleteShared" xml:space="preserve">
+    <value>A partida também será eliminada do histórico e das estatísticas de {0}.</value>
+  </data>
   <data name="History_Details" xml:space="preserve">
     <value>Os meus dardos</value>
   </data>

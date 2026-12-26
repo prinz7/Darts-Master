@@ -6,47 +6,53 @@
              xmlns:l="using:DartsMaster.UI.Resources"
              x:Class="DartsMaster.UI.Views.MenuView"
              x:DataType="vm:MenuViewModel">
-  <ScrollViewer>
-    <StackPanel Spacing="16" MaxWidth="900" Margin="20">
-      <UniformGrid Columns="2">
-        <Button Classes="menu" Command="{Binding PlayCommand}">
-          <StackPanel Spacing="4">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Play}" />
-            <TextBlock Classes="muted wrap" Text="{Binding PlayHint}" />
-          </StackPanel>
-        </Button>
-        <Button Classes="menu" Command="{Binding BoardCommand}">
-          <StackPanel Spacing="4">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Board}" />
-            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_BoardHint}" />
-          </StackPanel>
-        </Button>
-        <Button Classes="menu" Command="{Binding MentalCommand}">
-          <StackPanel Spacing="4">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Mental}" />
-            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_MentalHint}" />
-          </StackPanel>
-        </Button>
-        <Button Classes="menu" Command="{Binding StatisticsCommand}">
-          <StackPanel Spacing="4">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Statistics}" />
-            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_StatisticsHint}" />
-          </StackPanel>
-        </Button>
-        <Button Classes="menu" Command="{Binding SettingsCommand}">
-          <StackPanel Spacing="4">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Settings}" />
-            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_SettingsHint}" />
-          </StackPanel>
-        </Button>
-        <Button Classes="menu" Command="{Binding ProfilesCommand}">
-          <StackPanel Spacing="4">
-            <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Profiles}" />
-            <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_ProfilesHint}" />
-          </StackPanel>
-        </Button>
-      </UniformGrid>
-      <Button Content="{x:Static l:Strings.Menu_Exit}" Command="{Binding ExitCommand}" HorizontalAlignment="Right" Margin="6,0" />
-    </StackPanel>
-  </ScrollViewer>
+  <DockPanel>
+    <!-- Bottom left in every language. -->
+    <Border DockPanel.Dock="Bottom" FlowDirection="LeftToRight" Padding="16,8">
+      <TextBlock Name="VersionText" Classes="muted" Text="{x:Static vm:MenuViewModel.Version}" HorizontalAlignment="Left" />
+    </Border>
+    <ScrollViewer>
+      <StackPanel Spacing="16" MaxWidth="900" Margin="20">
+        <UniformGrid Columns="2">
+          <Button Classes="menu" Command="{Binding PlayCommand}">
+            <StackPanel Spacing="4">
+              <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Play}" />
+              <TextBlock Classes="muted wrap" Text="{Binding PlayHint}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="menu" Command="{Binding BoardCommand}">
+            <StackPanel Spacing="4">
+              <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Board}" />
+              <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_BoardHint}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="menu" Command="{Binding MentalCommand}">
+            <StackPanel Spacing="4">
+              <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Mental}" />
+              <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_MentalHint}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="menu" Command="{Binding StatisticsCommand}">
+            <StackPanel Spacing="4">
+              <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Statistics}" />
+              <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_StatisticsHint}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="menu" Command="{Binding SettingsCommand}">
+            <StackPanel Spacing="4">
+              <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Settings}" />
+              <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_SettingsHint}" />
+            </StackPanel>
+          </Button>
+          <Button Classes="menu" Command="{Binding ProfilesCommand}">
+            <StackPanel Spacing="4">
+              <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Profiles}" />
+              <TextBlock Classes="muted wrap" Text="{x:Static l:Strings.Menu_ProfilesHint}" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+        <Button Content="{x:Static l:Strings.Menu_Exit}" Command="{Binding ExitCommand}" HorizontalAlignment="Right" Margin="6,0" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
 </UserControl>

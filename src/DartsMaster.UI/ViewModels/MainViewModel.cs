@@ -3,6 +3,7 @@ using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DartsMaster.Application;
+using DartsMaster.Application.Net;
 using DartsMaster.UI.Resources;
 
 namespace DartsMaster.UI.ViewModels;
@@ -221,6 +222,8 @@ public sealed partial class MenuViewModel(MainViewModel main) : PageViewModel(ma
 
     [ObservableProperty]
     private string? _playHint;
+
+    public static string Version => Protocol.AppVersion;
 
     public override async Task LoadAsync()
     {
