@@ -159,6 +159,8 @@ public sealed partial class MentalPlayViewModel : PageViewModel
     /// <summary>Asks the view to place the cursor in the first input field.</summary>
     public event Action? FocusRequested;
 
+    public static string SubmitText => Texts.WithKey(Strings.Mental_Submit);
+
     public override string Title => Texts.Mode(_mode);
 
     public bool IsRemaining => _mode == ModeKeys.MentalRemaining;

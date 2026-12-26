@@ -180,6 +180,9 @@
   <data name="Edit_Paste" xml:space="preserve">
     <value>貼り付け</value>
   </data>
+  <data name="Error_CameraUnavailable" xml:space="preserve">
+    <value>カメラを使用できません。システム設定で許可するか、アドレスとコードを手で入力してください。</value>
+  </data>
   <data name="Error_ClientOutdated" xml:space="preserve">
     <value>この端末のDarts-Masterを更新してください。バージョン（この端末 / ホスト）：{0}</value>
   </data>
@@ -815,6 +818,9 @@
   <data name="Profiles_New" xml:space="preserve">
     <value>新しいプロフィール</value>
   </data>
+  <data name="Profiles_PairHint" xml:space="preserve">
+    <value>別の端末にすでにプロフィールがありますか？この端末をペアリングすると、ここでもデータを使えます。</value>
+  </data>
   <data name="Profiles_Title" xml:space="preserve">
     <value>プロフィールを選択</value>
   </data>
@@ -947,6 +953,9 @@
   <data name="Sync_Pair" xml:space="preserve">
     <value>ペアリング</value>
   </data>
+  <data name="Sync_PairConfirm" xml:space="preserve">
+    <value>この端末をホスト {0} とペアリングしますか？データが同期されます。</value>
+  </data>
   <data name="Sync_Port" xml:space="preserve">
     <value>ポート</value>
   </data>
@@ -955,6 +964,12 @@
   </data>
   <data name="Sync_Running" xml:space="preserve">
     <value>同期中…</value>
+  </data>
+  <data name="Sync_Scan" xml:space="preserve">
+    <value>QRコードを読み取る</value>
+  </data>
+  <data name="Sync_ScanHint" xml:space="preserve">
+    <value>ホストが端末の追加時に表示するQRコードにカメラを向けてください。</value>
   </data>
   <data name="Sync_Title" xml:space="preserve">
     <value>ホストと同期</value>

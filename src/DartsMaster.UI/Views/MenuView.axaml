@@ -15,8 +15,8 @@
       </DockPanel>
     </Border>
     <ScrollViewer>
-      <StackPanel Spacing="16" MaxWidth="900" Margin="20">
-        <UniformGrid Columns="2">
+      <StackPanel Classes="page" Spacing="16" MaxWidth="900">
+        <UniformGrid Classes="menu">
           <Button Classes="menu" Command="{Binding PlayCommand}">
             <StackPanel Spacing="4">
               <TextBlock FontSize="20" FontWeight="SemiBold" Text="{x:Static l:Strings.Menu_Play}" />
@@ -54,7 +54,7 @@
             </StackPanel>
           </Button>
         </UniformGrid>
-        <Button Content="{x:Static l:Strings.Menu_Exit}" Command="{Binding ExitCommand}" HorizontalAlignment="Right" Margin="6,0" />
+        <Button Content="{x:Static l:Strings.Menu_Exit}" Command="{Binding ExitCommand}" IsVisible="{Binding CanExit}" HorizontalAlignment="Right" Margin="6,0" />
       </StackPanel>
     </ScrollViewer>
   </DockPanel>

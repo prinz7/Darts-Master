@@ -180,6 +180,9 @@
   <data name="Edit_Paste" xml:space="preserve">
     <value>चिपकाएँ</value>
   </data>
+  <data name="Error_CameraUnavailable" xml:space="preserve">
+    <value>कैमरे का उपयोग नहीं किया जा सकता। सिस्टम सेटिंग में अनुमति दें या पता और कोड हाथ से दर्ज करें।</value>
+  </data>
   <data name="Error_ClientOutdated" xml:space="preserve">
     <value>कृपया इस डिवाइस पर Darts-Master अपडेट करें। संस्करण (यह डिवाइस / होस्ट): {0}</value>
   </data>
@@ -815,6 +818,9 @@
   <data name="Profiles_New" xml:space="preserve">
     <value>नई प्रोफ़ाइल</value>
   </data>
+  <data name="Profiles_PairHint" xml:space="preserve">
+    <value>क्या आपकी प्रोफ़ाइल पहले से किसी दूसरे डिवाइस पर है? इस डिवाइस को जोड़ें, तब आपका डेटा यहाँ भी मिलेगा।</value>
+  </data>
   <data name="Profiles_Title" xml:space="preserve">
     <value>प्रोफ़ाइल चुनें</value>
   </data>
@@ -947,6 +953,9 @@
   <data name="Sync_Pair" xml:space="preserve">
     <value>जोड़ें</value>
   </data>
+  <data name="Sync_PairConfirm" xml:space="preserve">
+    <value>इस डिवाइस को होस्ट {0} से जोड़ें? तब आपका डेटा उसके साथ सिंक होगा।</value>
+  </data>
   <data name="Sync_Port" xml:space="preserve">
     <value>पोर्ट</value>
   </data>
@@ -955,6 +964,12 @@
   </data>
   <data name="Sync_Running" xml:space="preserve">
     <value>सिंक हो रहा है…</value>
+  </data>
+  <data name="Sync_Scan" xml:space="preserve">
+    <value>QR कोड स्कैन करें</value>
+  </data>
+  <data name="Sync_ScanHint" xml:space="preserve">
+    <value>कैमरा उस QR कोड पर रखें जो होस्ट डिवाइस जोड़ते समय दिखाता है।</value>
   </data>
   <data name="Sync_Title" xml:space="preserve">
     <value>होस्ट के साथ सिंक करें</value>

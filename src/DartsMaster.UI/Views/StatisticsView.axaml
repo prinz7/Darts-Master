@@ -7,14 +7,16 @@
              x:Class="DartsMaster.UI.Views.StatisticsView"
              x:DataType="vm:StatisticsViewModel">
   <ScrollViewer>
-    <StackPanel Spacing="16" MaxWidth="1080" Margin="20">
-      <TabStrip SelectedIndex="{Binding Tab}">
-        <TabStripItem Content="{x:Static l:Strings.Tab_Overview}" FontSize="16" />
-        <TabStripItem Content="{x:Static l:Strings.Tab_Play}" FontSize="16" />
-        <TabStripItem Content="{x:Static l:Strings.Tab_Board}" FontSize="16" />
-        <TabStripItem Content="{x:Static l:Strings.Tab_Mental}" FontSize="16" />
-        <TabStripItem Content="{x:Static l:Strings.Tab_History}" FontSize="16" />
-      </TabStrip>
+    <StackPanel Classes="page" Spacing="16" MaxWidth="1080">
+      <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+        <TabStrip SelectedIndex="{Binding Tab}">
+          <TabStripItem Content="{x:Static l:Strings.Tab_Overview}" FontSize="16" />
+          <TabStripItem Content="{x:Static l:Strings.Tab_Play}" FontSize="16" />
+          <TabStripItem Content="{x:Static l:Strings.Tab_Board}" FontSize="16" />
+          <TabStripItem Content="{x:Static l:Strings.Tab_Mental}" FontSize="16" />
+          <TabStripItem Content="{x:Static l:Strings.Tab_History}" FontSize="16" />
+        </TabStrip>
+      </ScrollViewer>
       <WrapPanel>
         <StackPanel Classes="field">
           <TextBlock Text="{x:Static l:Strings.Filter_Period}" />

@@ -15,7 +15,7 @@
       </ItemsControl.ItemsPanel>
       <ItemsControl.ItemTemplate>
         <DataTemplate x:DataType="vm:MetricCard">
-          <Border Classes="card" Width="200" MinHeight="112" Margin="0,0,10,10" Padding="14,10">
+          <Border Classes="card metric">
             <StackPanel Spacing="2">
               <TextBlock Classes="muted wrap" FontSize="13" Text="{Binding Label}" />
               <StackPanel Orientation="Horizontal" Spacing="8">

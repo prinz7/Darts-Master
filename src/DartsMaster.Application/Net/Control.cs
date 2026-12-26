@@ -29,6 +29,9 @@ public interface IDeviceRegistry
 /// <summary>Controls the server of this device.</summary>
 public interface IHostControl
 {
+    /// <summary>False on devices that cannot act as a host.</summary>
+    bool IsSupported => true;
+
     bool IsRunning { get; }
 
     event Action? Changed;

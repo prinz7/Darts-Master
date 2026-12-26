@@ -71,6 +71,12 @@ public static partial class Texts
     /// <summary>Makes stored darts readable, even within a longer text: S20 becomes 20, D25 becomes Bull.</summary>
     public static string Darts(string text) => SingleDart().Replace(text, "$1").Replace("D25", "Bull", StringComparison.Ordinal);
 
+    /// <summary>Whether the app is normally used with a keyboard, so that hints about keys make sense.</summary>
+    public static bool HasKeyboard { get; } = !OperatingSystem.IsAndroid();
+
+    /// <summary>Label of a button that names its key in brackets, without the key on a phone.</summary>
+    public static string WithKey(string label) => HasKeyboard ? label : label[..label.LastIndexOfAny(['(', '（'])].TrimEnd();
+
     /// <summary>Readable text for expected errors, otherwise null.</summary>
     public static string? Error(Exception exception) => exception switch
     {

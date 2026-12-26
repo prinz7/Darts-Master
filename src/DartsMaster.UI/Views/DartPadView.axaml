@@ -1,5 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:DartsMaster.UI"
              xmlns:vm="using:DartsMaster.UI.ViewModels"
              xmlns:v="using:DartsMaster.UI.Views"
              xmlns:c="using:DartsMaster.UI.Controls"
@@ -29,12 +30,21 @@
     <UniformGrid FlowDirection="LeftToRight" Columns="4">
       <Button Classes="pad" Content="25" Command="{Binding OuterBullCommand}" />
       <Button Classes="pad" Content="Bull" Command="{Binding BullCommand}" />
-      <Button Classes="pad" Content="{x:Static l:Strings.Pad_Miss}" FontSize="15" Command="{Binding MissCommand}" />
-      <Button Classes="pad" Content="{x:Static l:Strings.Pad_Undo}" FontSize="15" Command="{Binding UndoCommand}" />
+      <Button Classes="pad small" Command="{Binding MissCommand}">
+        <Viewbox StretchDirection="DownOnly">
+          <TextBlock Text="{x:Static l:Strings.Pad_Miss}" />
+        </Viewbox>
+      </Button>
+      <Button Classes="pad small" Command="{Binding UndoCommand}">
+        <Viewbox StretchDirection="DownOnly">
+          <TextBlock Text="{x:Static l:Strings.Pad_Undo}" />
+        </Viewbox>
+      </Button>
     </UniformGrid>
     <TextBlock Classes="muted wrap"
                FontSize="12"
                Margin="4,6"
+               IsVisible="{x:Static ui:Texts.HasKeyboard}"
                Text="{x:Static l:Strings.Pad_Keys}" />
   </StackPanel>
 </UserControl>

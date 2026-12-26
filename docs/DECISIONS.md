@@ -109,7 +109,7 @@ The host generates its certificate itself. The devices trust exactly this key, w
 
 The public key is checked, not the certificate. The certificate can therefore be renewed without pairing again. Only TLS 1.2 or later and the cryptography of .NET are used, nothing home-made. The custom check applies exclusively to connections to the paired host.
 
-Implemented and tested on Linux, including against a foreign host with a different key. CI will check Windows, Android follows in M7.
+Implemented and tested on Linux, including against a foreign host with a different key. CI checks Windows. On Android it was tried in an emulator.
 
 ## D-18 Version check on every connection (handshake fixed, implementation proposal)
 
@@ -128,3 +128,10 @@ Two devices should show and control the same match. The host therefore offers th
 - **SignalR** only announces changes. It restores interrupted connections by itself and is part of ASP.NET Core; the client needs one additional package from Microsoft.
 - **Not a second database:** While working on the host, the own file is not changed. Otherwise the same match would exist twice.
 - **Interruptions** are not bridged with offline entries. Anyone who wants to play without a connection uses the own data and syncs later (D-14).
+
+## D-21 Android app (implementation proposal)
+
+- **Scanner:** The app reads the camera itself and decodes the QR code with ZXing.Net. Google's ready-made scanner would be less code but needs Google Play services, which not every device has. Pictures are neither stored nor sent.
+- **Android 9 (API 28) or later**, which covers almost all devices in use.
+- **No cloud backup:** Android would otherwise upload the database to the user's Google account. That contradicts "no cloud", and restored access data would let two devices appear as the same one. The data is safe on the host after a sync.
+- **APK instead of the Play Store:** The package is offered with the other downloads. The Play Store needs a paid account and can be added later.

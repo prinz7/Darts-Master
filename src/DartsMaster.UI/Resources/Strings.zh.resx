@@ -180,6 +180,9 @@
   <data name="Edit_Paste" xml:space="preserve">
     <value>粘贴</value>
   </data>
+  <data name="Error_CameraUnavailable" xml:space="preserve">
+    <value>无法使用相机。请在系统设置中允许访问，或手动输入地址和代码。</value>
+  </data>
   <data name="Error_ClientOutdated" xml:space="preserve">
     <value>请更新此设备上的 Darts-Master。版本（此设备 / 主机）：{0}</value>
   </data>
@@ -815,6 +818,9 @@
   <data name="Profiles_New" xml:space="preserve">
     <value>新建档案</value>
   </data>
+  <data name="Profiles_PairHint" xml:space="preserve">
+    <value>您在另一台设备上已有个人资料？配对此设备即可在这里使用您的数据。</value>
+  </data>
   <data name="Profiles_Title" xml:space="preserve">
     <value>选择档案</value>
   </data>
@@ -947,6 +953,9 @@
   <data name="Sync_Pair" xml:space="preserve">
     <value>配对</value>
   </data>
+  <data name="Sync_PairConfirm" xml:space="preserve">
+    <value>将此设备与主机 {0} 配对？您的数据将与其同步。</value>
+  </data>
   <data name="Sync_Port" xml:space="preserve">
     <value>端口</value>
   </data>
@@ -955,6 +964,12 @@
   </data>
   <data name="Sync_Running" xml:space="preserve">
     <value>正在同步…</value>
+  </data>
+  <data name="Sync_Scan" xml:space="preserve">
+    <value>扫描二维码</value>
+  </data>
+  <data name="Sync_ScanHint" xml:space="preserve">
+    <value>请将相机对准主机在添加设备时显示的二维码。</value>
   </data>
   <data name="Sync_Title" xml:space="preserve">
     <value>与主机同步</value>

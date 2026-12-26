@@ -180,6 +180,9 @@
   <data name="Edit_Paste" xml:space="preserve">
     <value>Coller</value>
   </data>
+  <data name="Error_CameraUnavailable" xml:space="preserve">
+    <value>L’appareil photo est inutilisable. Autorisez l’accès dans les réglages du système ou saisissez l’adresse et le code à la main.</value>
+  </data>
   <data name="Error_ClientOutdated" xml:space="preserve">
     <value>Mets à jour Darts-Master sur cet appareil. Versions (cet appareil / hôte) : {0}</value>
   </data>
@@ -815,6 +818,9 @@ Temps par exercice : {4}</value>
   <data name="Profiles_New" xml:space="preserve">
     <value>Nouveau profil</value>
   </data>
+  <data name="Profiles_PairHint" xml:space="preserve">
+    <value>Vous avez déjà un profil sur un autre appareil ? Associez cet appareil pour retrouver vos données ici.</value>
+  </data>
   <data name="Profiles_Title" xml:space="preserve">
     <value>Choisir un profil</value>
   </data>
@@ -947,6 +953,9 @@ Temps par exercice : {4}</value>
   <data name="Sync_Pair" xml:space="preserve">
     <value>Associer</value>
   </data>
+  <data name="Sync_PairConfirm" xml:space="preserve">
+    <value>Associer cet appareil à l’hôte {0} ? Vos données seront alors synchronisées avec lui.</value>
+  </data>
   <data name="Sync_Port" xml:space="preserve">
     <value>Port</value>
   </data>
@@ -955,6 +964,12 @@ Temps par exercice : {4}</value>
   </data>
   <data name="Sync_Running" xml:space="preserve">
     <value>Synchronisation en cours…</value>
+  </data>
+  <data name="Sync_Scan" xml:space="preserve">
+    <value>Scanner le code QR</value>
+  </data>
+  <data name="Sync_ScanHint" xml:space="preserve">
+    <value>Visez le code QR que l’hôte affiche sous « Ajouter un appareil ».</value>
   </data>
   <data name="Sync_Title" xml:space="preserve">
     <value>Synchroniser avec un hôte</value>

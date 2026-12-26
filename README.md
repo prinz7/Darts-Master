@@ -2,12 +2,12 @@
 
 # 🎯 Darts-Master
 
-**Play, practise and see your darts improve – on Windows and Linux, with all your data on your own device.**
+**Play, practise and see your darts improve – on Windows, Linux and Android, with all your data on your own device.**
 
 [![CI](https://github.com/prinz7/Darts-Master/actions/workflows/ci.yml/badge.svg)](https://github.com/prinz7/Darts-Master/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0b6b3a.svg)](LICENSE)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4.svg)
-![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux-555.svg)
+![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20Android-555.svg)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/match-dark.png">
@@ -42,7 +42,7 @@
 | 🧠 **Training without a board** | work out remaining scores and find checkout routes against the clock |
 | 📈 **Statistics** | averages, checkout rate, hit patterns and more, with filters, comparisons and trends |
 | 🌍 **Ten languages** | with a language selection in the main menu, including right-to-left layout for Arabic |
-| 🔄 **Several devices** | encrypted sync in your home network, paired with a code, or one match shown and controlled on several devices |
+| 🔄 **Several devices** | encrypted sync in your home network, paired by QR code, or one match shown and controlled on several devices |
 | 🔒 **Private** | one local database file, no account, no cloud |
 
 <div align="center">
@@ -56,14 +56,15 @@ The app follows the light or dark theme of your system, or the one you choose in
 
 ## Getting started
 
-Download the package for your system from the [releases page](https://github.com/prinz7/Darts-Master/releases) and extract it. Nothing has to be installed.
+Download the package for your system from the [releases page](https://github.com/prinz7/Darts-Master/releases). Extract the packages for Windows and Linux; nothing has to be installed there.
 
 | System | Package | Start |
 |---|---|---|
 | Windows | `darts-master-<version>-win-x64.zip` | double-click `darts-master.exe` |
 | Linux | `darts-master-<version>-linux-x64.tar.gz` | run `./darts-master` in the extracted folder |
+| Android 9 or later | `darts-master-<version>-android.apk` | open the file on the phone and install it |
 
-Windows may show a warning because the program is not signed. "More info" and then "Run anyway" starts it. You do not need the packages named `darts-master-dedicated-server` to play: they contain the optional [dedicated server](#dedicated-server) for syncing several devices.
+Windows may show a warning because the program is not signed. "More info" and then "Run anyway" starts it. Android asks once whether your browser or file manager may install apps. You do not need the packages named `darts-master-dedicated-server` to play: they contain the optional [dedicated server](#dedicated-server) for syncing several devices.
 
 On the first start you create a profile. After that, the app always opens the profile you used last.
 
@@ -191,9 +192,9 @@ Each device has its own complete database and works offline. When the devices se
 
 1. On one device, open the settings and switch on **Host for other devices**.
 2. Choose **Add device**. The host shows its address and a one-time code.
-3. Enter both on the other device under **Sync with a host**.
+3. Enter both on the other device under **Sync with a host**. On a phone, choose **Scan QR code** instead, which is also offered on the first start.
 
-From then on, the devices sync automatically at startup and after every session. All connections are encrypted, and there are no certificates to install. The QR code is intended for the planned Android app.
+From then on, the devices sync automatically at startup and after every session. All connections are encrypted, and there are no certificates to install. An Android device cannot be the host itself.
 
 <div align="center">
 <img src="docs/images/host.png" width="700" alt="Host settings with pairing code, QR code and a paired laptop">
@@ -237,6 +238,7 @@ Everything is stored in a single SQLite file:
 | Windows | `%LOCALAPPDATA%\DartsMaster\darts.db` | `%APPDATA%\DartsMaster\` |
 
 - The settings show the path and create a **backup** at the push of a button. The app also makes one before every change to the database format.
+- On Android, the data is in the private folder of the app and is deleted when you uninstall it. Pair the phone with another device to keep a copy.
 - With `--data-dir <folder>` or the environment variable `DARTSMASTER_DATA_DIR`, both locations move to a folder of your choice.
 
 ## Development
@@ -253,8 +255,15 @@ dotnet test
 | `src/DartsMaster.Application` | use cases and interfaces |
 | `src/DartsMaster.Storage` | SQLite, migrations, sync |
 | `src/DartsMaster.UI`, `src/DartsMaster.Desktop` | user interface and desktop app |
+| `src/DartsMaster.Android` | Android app |
 | `src/DartsMaster.Server`, `src/DartsMaster.Server.Host`, `src/DartsMaster.RemoteClient` | encrypted sync, live operation and dedicated server |
 | `tests` | tests for rules, storage, network and user interface |
+
+The Android app is built separately. It needs the Android SDK, JDK 21 and `dotnet workload install android`:
+
+```bash
+dotnet build src/DartsMaster.Android -c Release -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
+```
 
 The screenshots on this page are created from invented data by a test:
 
@@ -271,8 +280,8 @@ More background:
 - [Data model](docs/DATA-MODEL.md)
 - [Design decisions](docs/DECISIONS.md)
 
-**Status:** All features on this page are implemented and covered by automated tests on Linux. The app has not been tested on a real Windows computer yet. An Android app and shared live matches are planned.
+**Status:** All features on this page are implemented and covered by automated tests on Linux. The app has not been tested on a real Windows computer or a real phone yet; the Android app was tried in an emulator.
 
 ## License
 
-[MIT](LICENSE). The bundled Noto fonts are licensed under the [SIL Open Font License](src/DartsMaster.UI/Assets/Fonts/OFL.txt).
+[MIT](LICENSE). The bundled Noto fonts are licensed under the [SIL Open Font License](src/DartsMaster.UI/Assets/Fonts/OFL.txt). The Android app uses [ZXing.Net](https://github.com/micjahn/ZXing.Net) under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).

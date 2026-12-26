@@ -1,34 +1,30 @@
 using DartsMaster.Application;
+using DartsMaster.Application.Net;
 using DartsMaster.RemoteClient;
-using DartsMaster.Server;
 using DartsMaster.Storage;
 
-namespace DartsMaster.Desktop;
+namespace DartsMaster.Startup;
 
-/// <summary>Connects user interface, database and network.</summary>
-public sealed class Composition : IAsyncDisposable
+/// <summary>Creates the server of this device. Android has none.</summary>
+internal delegate IHostControl HostFactory(AppPaths paths, DartsDatabase database, SharedServices shared, IClientConfigStore config, TimeProvider clock);
+
+/// <summary>Connects user interface, database and network. Compiled into every app with a user interface.</summary>
+internal sealed class Composition : IAsyncDisposable
 {
     private readonly DartsDatabase _database;
-    private readonly HostController _host;
+    private readonly IHostControl _host;
     private readonly SyncController _sync;
     private readonly ClientController _client;
 
-    public Composition(AppPaths paths, TimeProvider? timeProvider = null)
+    public Composition(AppPaths paths, HostFactory createHost, TimeProvider? timeProvider = null, string? deviceName = null)
     {
         var clock = timeProvider ?? TimeProvider.System;
-        var config = new ClientConfigStore(paths.ConfigFile);
+        var config = new ClientConfigStore(paths.ConfigFile, deviceName);
         _database = DartsDatabase.Open(config.Current.DatabasePath ?? paths.DefaultDatabase, config.Device, clock);
         var notifier = new SessionNotifier();
         var shared = new LocalServices(_database, clock, notifier).Shared;
         var syncStore = new SyncStore(_database);
-        _host = new HostController(
-            () => HostIdentity.LoadOrCreate(paths.HostKeyFile, PrivateFile.Write),
-            syncStore,
-            shared,
-            new DeviceRegistry(_database),
-            () => config.Current.DeviceName,
-            DartsDatabase.LatestVersion,
-            clock);
+        _host = createHost(paths, _database, shared, config, clock);
         _sync = new SyncController(
             config, syncStore, new FileSync(_database, config.Device).ImportAsync, DeviceIdentity.CurrentPlatform, DartsDatabase.LatestVersion, clock);
         _client = new ClientController(config, _sync);
@@ -70,9 +66,14 @@ public sealed class Composition : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         await _client.DisposeAsync();
-        await _host.DisposeAsync();
+        if (_host is IAsyncDisposable host)
+        {
+            await host.DisposeAsync();
+        }
+
         _database.Dispose();
     }
 
-    private void SyncInBackground() => _ = Task.Run(_sync.TryAutoSyncAsync);
+    /// <summary>Syncs in the background if a host is paired and reachable.</summary>
+    public void SyncInBackground() => _ = Task.Run(_sync.TryAutoSyncAsync);
 }

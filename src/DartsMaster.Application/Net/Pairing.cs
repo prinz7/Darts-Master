@@ -50,6 +50,37 @@ public sealed record PairingCode(string FingerprintPrefix, string Secret)
     }
 }
 
+/// <summary>Content of the QR code: everything a device needs for pairing.</summary>
+public sealed record PairingLink(IReadOnlyList<string> Addresses, int Port, string Code)
+{
+    private const string Prefix = "dartsmaster://pair?";
+
+    public static bool TryParse(string? text, out PairingLink link)
+    {
+        link = new PairingLink([], 0, "");
+        if (text is null || !text.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var values = text[Prefix.Length..].Split('&').Select(p => p.Split('=', 2)).Where(p => p.Length == 2)
+            .GroupBy(p => p[0]).ToDictionary(g => g.Key, g => Uri.UnescapeDataString(g.First()[1]));
+        var addresses = values.GetValueOrDefault("host", "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        if (addresses.Length == 0
+            || !addresses.All(a => Uri.CheckHostName(a) != UriHostNameType.Unknown)
+            || !ushort.TryParse(values.GetValueOrDefault("port"), out var port)
+            || !PairingCode.TryParse(values.GetValueOrDefault("code"), out var code))
+        {
+            return false;
+        }
+
+        link = new PairingLink(addresses, port, code.ToString());
+        return true;
+    }
+
+    public override string ToString() => $"{Prefix}host={string.Join(',', Addresses)}&port={Port}&code={Code}";
+}
+
 public sealed record PairRequest(string Secret, string DeviceId, string DeviceName, string Platform);
 
 public sealed record PairResponse(string Token, string HostName);

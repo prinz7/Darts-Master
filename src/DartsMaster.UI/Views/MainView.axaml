@@ -10,7 +10,7 @@
              FlowDirection="{Binding FlowDirection}"
              FontFamily="{Binding FontFamily}"
              Background="{DynamicResource PageBrush}">
-  <Panel>
+  <Panel Container.Name="app" Container.Sizing="Width">
     <DockPanel>
       <!-- The header keeps its place and size in every language, so that nothing jumps when choosing one. -->
       <Border DockPanel.Dock="Top"
@@ -31,22 +31,23 @@
                      FontWeight="SemiBold"
                      VerticalAlignment="Center"
                      Margin="12,0"
-                     MaxWidth="260"
+                     Classes="profile"
+                     Classes.sub="{Binding Page.CanGoBack, FallbackValue=False}"
                      TextTrimming="CharacterEllipsis" />
           <ComboBox DockPanel.Dock="Right"
                     Name="LanguageBox"
+                    Classes="language"
                     ItemsSource="{Binding Languages}"
                     SelectedItem="{Binding Language}"
                     IsVisible="{Binding Page.CanChooseLanguage, FallbackValue=False}"
                     AutomationProperties.Name="{Binding LanguageText}"
                     ToolTip.Tip="{Binding LanguageText}"
-                    Width="160"
                     Height="40">
             <ComboBox.ItemTemplate>
               <DataTemplate x:DataType="ui:Language">
                 <StackPanel Orientation="Horizontal" Spacing="10">
                   <c:FlagIcon Code="{Binding Code}" VerticalAlignment="Center" />
-                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                  <TextBlock Classes="language" Text="{Binding Name}" VerticalAlignment="Center" />
                 </StackPanel>
               </DataTemplate>
             </ComboBox.ItemTemplate>

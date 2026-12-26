@@ -189,6 +189,8 @@ public sealed partial class BoardPlayViewModel : PageViewModel
         Show(board);
     }
 
+    public static string HitText => Texts.WithKey(Strings.Board_Hit);
+
     public override string Title => Texts.Mode(_board.ModeKey);
 
     public string GoalLabel => _board.ModeKey == ModeKeys.BoardCheckout ? Strings.Board_Rest : Strings.Board_Target;

@@ -7,7 +7,7 @@
              x:Class="DartsMaster.UI.Views.BoardPlayView"
              x:DataType="vm:BoardPlayViewModel">
   <ScrollViewer>
-    <StackPanel Spacing="16" MaxWidth="640" Margin="20">
+    <StackPanel Classes="page" Spacing="16" MaxWidth="640">
       <DockPanel>
         <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{Binding Progress}" Margin="12,0,0,0" />
         <ProgressBar Value="{Binding ProgressValue}" Height="8" />
@@ -31,11 +31,10 @@
       </Border>
       <DockPanel>
         <Button DockPanel.Dock="Right"
-                Classes="primary"
-                Content="{x:Static l:Strings.Board_Hit}"
+                Classes="primary hit"
+                Content="{x:Static vm:BoardPlayViewModel.HitText}"
                 Command="{Binding HitCommand}"
                 IsVisible="{Binding CanHit}"
-                MinWidth="160"
                 Margin="12,0,0,0" />
         <ItemsControl ItemsSource="{Binding Slots}" FlowDirection="LeftToRight">
           <ItemsControl.ItemsPanel>

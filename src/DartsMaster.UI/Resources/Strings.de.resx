@@ -180,6 +180,9 @@
   <data name="Edit_Paste" xml:space="preserve">
     <value>Einfügen</value>
   </data>
+  <data name="Error_CameraUnavailable" xml:space="preserve">
+    <value>Die Kamera lässt sich nicht verwenden. Erlaube den Zugriff in den Systemeinstellungen oder gib Adresse und Code von Hand ein.</value>
+  </data>
   <data name="Error_ClientOutdated" xml:space="preserve">
     <value>Bitte aktualisiere Darts-Master auf diesem Gerät. Versionen (dieses Gerät / Host): {0}</value>
   </data>
@@ -815,6 +818,9 @@ Zeit pro Aufgabe: {4}</value>
   <data name="Profiles_New" xml:space="preserve">
     <value>Neues Profil</value>
   </data>
+  <data name="Profiles_PairHint" xml:space="preserve">
+    <value>Du hast schon ein Profil auf einem anderen Gerät? Koppele dieses Gerät, dann hast du deine Daten auch hier.</value>
+  </data>
   <data name="Profiles_Title" xml:space="preserve">
     <value>Profil wählen</value>
   </data>
@@ -947,6 +953,9 @@ Zeit pro Aufgabe: {4}</value>
   <data name="Sync_Pair" xml:space="preserve">
     <value>Koppeln</value>
   </data>
+  <data name="Sync_PairConfirm" xml:space="preserve">
+    <value>Dieses Gerät mit dem Host {0} koppeln? Deine Daten werden dann mit ihm abgeglichen.</value>
+  </data>
   <data name="Sync_Port" xml:space="preserve">
     <value>Port</value>
   </data>
@@ -955,6 +964,12 @@ Zeit pro Aufgabe: {4}</value>
   </data>
   <data name="Sync_Running" xml:space="preserve">
     <value>Abgleich läuft …</value>
+  </data>
+  <data name="Sync_Scan" xml:space="preserve">
+    <value>QR-Code scannen</value>
+  </data>
+  <data name="Sync_ScanHint" xml:space="preserve">
+    <value>Halte die Kamera auf den QR-Code, den der Host unter „Gerät hinzufügen“ zeigt.</value>
   </data>
   <data name="Sync_Title" xml:space="preserve">
     <value>Mit einem Host abgleichen</value>

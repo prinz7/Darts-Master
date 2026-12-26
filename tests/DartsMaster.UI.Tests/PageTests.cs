@@ -634,7 +634,8 @@ public sealed class PageTests
     {
         Dispatcher.UIThread.RunJobs();
         var button = app.Window.GetVisualDescendants().OfType<ContentControl>()
-            .First(b => b is Button && b.IsEffectivelyVisible && Equals(b.Content, label));
+            .First(b => b is Button && b.IsEffectivelyVisible
+                && (Equals(b.Content, label) || b.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Text == label)));
         var center = button.TranslatePoint(new Point(button.Bounds.Width / 2, button.Bounds.Height / 2), app.Window)!.Value;
         app.Window.MouseDown(center, MouseButton.Left);
         app.Window.MouseUp(center, MouseButton.Left);

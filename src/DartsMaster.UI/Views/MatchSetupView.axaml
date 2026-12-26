@@ -7,7 +7,7 @@
              x:Class="DartsMaster.UI.Views.MatchSetupView"
              x:DataType="vm:MatchSetupViewModel">
   <ScrollViewer>
-    <StackPanel Spacing="16" MaxWidth="900" Margin="20">
+    <StackPanel Classes="page" Spacing="16" MaxWidth="900">
       <StackPanel Spacing="8" IsVisible="{Binding HasActive}">
         <TextBlock Classes="section" Text="{x:Static l:Strings.Active_Title}" />
         <ItemsControl ItemsSource="{Binding Active}">
@@ -110,7 +110,7 @@
             <Button DockPanel.Dock="Right"
                     Margin="8,0,0,0"
                     Content="{x:Static l:Strings.MatchSetup_AddProfile}"
-                    MinWidth="170"
+                    Classes="add"
                     Command="{Binding AddProfileCommand}" />
             <ComboBox HorizontalAlignment="Stretch"
                       ItemsSource="{Binding Available}"
@@ -121,7 +121,7 @@
             <Button DockPanel.Dock="Right"
                     Margin="8,0,0,0"
                     Content="{x:Static l:Strings.MatchSetup_AddGuest}"
-                    MinWidth="170"
+                    Classes="add"
                     Command="{Binding AddGuestCommand}" />
             <TextBox Text="{Binding GuestName}" PlaceholderText="{x:Static l:Strings.MatchSetup_GuestName}" MaxLength="50" />
           </DockPanel>
@@ -136,7 +136,7 @@
             </StackPanel>
             <Button Content="{x:Static l:Strings.MatchSetup_AddBot}"
                     VerticalAlignment="Bottom"
-                    MinWidth="170"
+                    Classes="add"
                     Margin="0,0,0,12"
                     Command="{Binding AddBotCommand}" />
           </WrapPanel>

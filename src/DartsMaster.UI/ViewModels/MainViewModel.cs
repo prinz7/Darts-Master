@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DartsMaster.Application;
 using DartsMaster.Application.Net;
+using DartsMaster.Application.Sync;
 using DartsMaster.UI.Resources;
 
 namespace DartsMaster.UI.ViewModels;
@@ -63,6 +64,7 @@ public sealed partial class ConfirmViewModel(string text, string action, Action<
 public sealed partial class MainViewModel : ObservableObject
 {
     private readonly DartsServices _local;
+    private Task _start = Task.CompletedTask;
 
     [ObservableProperty]
     private PageViewModel? _page;
@@ -118,13 +120,104 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>Switches between light, dark and the system default. Set by the app.</summary>
     public Action<ThemeChoice>? ApplyTheme { get; set; }
 
-    public Task StartAsync() => TryAsync(async () =>
+    /// <summary>Scans a QR code and returns its text, or null if cancelled. Only set on devices with a camera scanner.</summary>
+    public Func<Task<string?>>? ScanCode { get; set; }
+
+    public Task StartAsync() => _start = TryAsync(async () =>
     {
         ApplyTheme?.Invoke(await Services.Settings.GetAsync<ThemeChoice>(SettingScope.Device, SettingKeys.Theme));
         var problem = Services.Config.Current is { WorkOnHost: true, Remote: not null } ? await TryConnectAsync() : null;
         await OpenLastAsync();
         Message = problem;
     });
+
+    /// <summary>Pairs with the host whose QR code is scanned.</summary>
+    public Task ScanAsync() => TryAsync(async () =>
+    {
+        if (ScanCode is { } scan && await scan() is { } text)
+        {
+            await PairAsync(PairingLink.TryParse(text, out var link) ? link : throw new AppException(AppError.PairingCodeInvalid));
+        }
+    });
+
+    /// <summary>
+    /// Opens a pairing link from another app, usually the camera. Any app or web page
+    /// can do this, so nothing happens without confirmation.
+    /// </summary>
+    public async Task OpenLinkAsync(string text)
+    {
+        await _start;
+        await TryAsync(async () =>
+        {
+            var link = PairingLink.TryParse(text, out var parsed) ? parsed : throw new AppException(AppError.PairingCodeInvalid);
+            if (Confirm is null && await ConfirmAsync(Texts.Format(Strings.Sync_PairConfirm, string.Join(", ", link.Addresses)), Strings.Sync_Pair))
+            {
+                await PairAsync(link);
+            }
+        });
+    }
+
+    /// <summary>First sync after pairing. Several profiles may belong to the same person, so they are shown afterwards.</summary>
+    public async Task<SyncResult?> FinishPairingAsync()
+    {
+        var result = await SyncAsync();
+        if (Profile is null || (await Services.Profiles.ListAsync()).Count > 1)
+        {
+            await GoAsync(new ProfilesViewModel(this, showMergeHint: Profile is not null));
+        }
+
+        return result;
+    }
+
+    /// <summary>Syncs and asks first if the clocks differ. Returns null if cancelled.</summary>
+    public async Task<SyncResult?> SyncAsync()
+    {
+        try
+        {
+            return await Task.Run(() => Services.Sync.SyncAsync());
+        }
+        catch (AppException e) when (e.Error == AppError.ClockSkew)
+        {
+            return await ConfirmAsync(Texts.Error(e)!, Strings.Sync_Anyway)
+                ? await Task.Run(() => Services.Sync.SyncAsync(ignoreClockSkew: true))
+                : null;
+        }
+    }
+
+    private async Task PairAsync(PairingLink link)
+    {
+        if (Services.Client.IsActive)
+        {
+            await SwitchAsync(false);
+        }
+
+        Connection = Strings.Sync_Running;
+        try
+        {
+            await Task.Run(() => PairWithAnyAsync(link));
+            await FinishPairingAsync();
+        }
+        finally
+        {
+            ShowConnection();
+        }
+    }
+
+    /// <summary>A host can have several addresses, not all of which are reachable from here.</summary>
+    private async Task PairWithAnyAsync(PairingLink link)
+    {
+        foreach (var address in link.Addresses)
+        {
+            try
+            {
+                await _local.Sync.PairAsync(address, link.Port, link.Code);
+                return;
+            }
+            catch (AppException e) when (e.Error == AppError.HostUnreachable && address != link.Addresses[^1])
+            {
+            }
+        }
+    }
 
     /// <summary>Switches between the data of this device and client mode.</summary>
     public async Task SwitchAsync(bool toHost)
@@ -325,6 +418,9 @@ public sealed partial class MenuViewModel(MainViewModel main) : PageViewModel(ma
 
     [RelayCommand]
     private Task Profiles() => Open(new ProfilesViewModel(Main));
+
+    /// <summary>On Android, apps are not closed by a button.</summary>
+    public bool CanExit => Main.Exit is not null;
 
     [RelayCommand]
     private void Exit() => Main.Exit?.Invoke();

@@ -1,4 +1,8 @@
 using Avalonia;
+using DartsMaster.Application;
+using DartsMaster.Application.Net;
+using DartsMaster.Server;
+using DartsMaster.Startup;
 using DartsMaster.Storage;
 using DartsMaster.UI;
 
@@ -16,7 +20,7 @@ public static class Program
 
             // Before the database is opened, so that an error is already shown in the right language.
             Texts.Use(Language.Find(new ClientConfigStore(paths.ConfigFile).Current.Language));
-            composition = new Composition(paths);
+            composition = new Composition(paths, CreateHost);
             _ = Task.Run(composition.StartNetworkAsync);
             return composition.Services;
         };
@@ -34,6 +38,16 @@ public static class Program
     }
 
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>().UsePlatformDetect().WithAppFonts().LogToTrace();
+
+    internal static IHostControl CreateHost(
+        AppPaths paths, DartsDatabase database, SharedServices shared, IClientConfigStore config, TimeProvider clock) => new HostController(
+            () => HostIdentity.LoadOrCreate(paths.HostKeyFile, PrivateFile.Write),
+            new SyncStore(database),
+            shared,
+            new DeviceRegistry(database),
+            () => config.Current.DeviceName,
+            DartsDatabase.LatestVersion,
+            clock);
 
     /// <summary>Folder for database and configuration: --data-dir, then DARTSMASTER_DATA_DIR, then the default.</summary>
     private static string? DataFolder(string[] args)

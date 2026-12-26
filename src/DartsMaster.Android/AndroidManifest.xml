@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-feature android:name="android.hardware.camera" android:required="false" />
+  <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+  <!-- No backup to a cloud: the data stays on the user's devices, and the files contain the access token. -->
+  <application android:label="Darts-Master"
+               android:icon="@mipmap/icon"
+               android:allowBackup="false"
+               android:dataExtractionRules="@xml/no_backup"
+               android:usesCleartextTraffic="false"
+               android:supportsRtl="true" />
+</manifest>

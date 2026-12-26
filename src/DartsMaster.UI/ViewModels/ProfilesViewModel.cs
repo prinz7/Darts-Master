@@ -84,6 +84,9 @@ public sealed partial class ProfilesViewModel(MainViewModel main, bool showMerge
 
     public string? Hint { get; } = showMergeHint ? Strings.Profiles_MergeHint : null;
 
+    /// <summary>Someone who already has a profile on another device does not need a new one.</summary>
+    public bool OffersPairing => Main.ScanCode is not null && !Main.HasProfile && Services.Sync.Host is null;
+
     public ObservableCollection<ProfileItem> Profiles { get; } = [];
 
     public ObservableCollection<ProfileItem> Inactive { get; } = [];
@@ -120,6 +123,9 @@ public sealed partial class ProfilesViewModel(MainViewModel main, bool showMerge
         await change(Services.Profiles);
         await LoadAsync();
     });
+
+    [RelayCommand]
+    private Task Scan() => Main.ScanAsync();
 
     [RelayCommand]
     private Task Create() => Main.TryAsync(async () => await Main.OpenProfileAsync(await Services.Profiles.CreateAsync(NewName)));

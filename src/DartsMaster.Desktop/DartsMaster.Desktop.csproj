@@ -8,6 +8,10 @@
     <PackageReference Include="Avalonia.Desktop" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="../Shared/Composition.cs" Link="Composition.cs" />
+    <InternalsVisibleTo Include="DartsMaster.UI.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../DartsMaster.UI/DartsMaster.UI.csproj" />
     <ProjectReference Include="../DartsMaster.Server/DartsMaster.Server.csproj" />
     <ProjectReference Include="../DartsMaster.RemoteClient/DartsMaster.RemoteClient.csproj" />

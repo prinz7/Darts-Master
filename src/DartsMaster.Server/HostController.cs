@@ -116,7 +116,7 @@ public sealed class HostController(
 
         var (code, expiresAt) = _desk.Open(_identity!.Fingerprint);
         var addresses = LocalAddresses();
-        var link = $"dartsmaster://pair?host={string.Join(',', addresses)}&port={Port}&code={code}";
+        var link = new PairingLink(addresses, Port, code.ToString()).ToString();
         using var data = QRCodeGenerator.GenerateQrCode(link, QRCodeGenerator.ECCLevel.M);
         using var qr = new PngByteQRCode(data);
         return new PairingOffer(addresses, Port, code.ToString(), qr.GetGraphic(8), expiresAt);

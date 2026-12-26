@@ -7,7 +7,7 @@
              x:Class="DartsMaster.UI.Views.ProfilesView"
              x:DataType="vm:ProfilesViewModel">
   <ScrollViewer>
-    <StackPanel Spacing="16" MaxWidth="720" Margin="20">
+    <StackPanel Classes="page" Spacing="16" MaxWidth="720">
       <Border Classes="card" IsVisible="{Binding Hint, Converter={x:Static ObjectConverters.IsNotNull}}">
         <TextBlock Classes="wrap" Text="{Binding Hint}" />
       </Border>
@@ -53,6 +53,12 @@
           </DataTemplate>
         </ItemsControl.ItemTemplate>
       </ItemsControl>
+      <Border Classes="card" IsVisible="{Binding OffersPairing}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="wrap" Text="{x:Static l:Strings.Profiles_PairHint}" />
+          <Button Content="{x:Static l:Strings.Sync_Scan}" Command="{Binding ScanCommand}" />
+        </StackPanel>
+      </Border>
       <Border Classes="card">
         <StackPanel Spacing="8">
           <TextBlock Classes="section" Text="{x:Static l:Strings.Profiles_New}" />

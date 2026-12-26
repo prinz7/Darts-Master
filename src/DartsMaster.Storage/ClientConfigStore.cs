@@ -25,14 +25,16 @@ public sealed class ClientConfigStore : IClientConfigStore
     private readonly string _path;
     private readonly Lock _lock = new();
 
-    public ClientConfigStore(string path)
+    /// <param name="path">Path of client.json.</param>
+    /// <param name="deviceName">Name for a new device, the computer name by default.</param>
+    public ClientConfigStore(string path, string? deviceName = null)
     {
         _path = path;
         var config = File.Exists(path) ? Json.Read<ClientConfig>(File.ReadAllText(path)) : new ClientConfig();
         Current = config with
         {
             DeviceId = config.DeviceId.Length > 0 ? config.DeviceId : Guid.CreateVersion7().ToString(),
-            DeviceName = config.DeviceName.Length > 0 ? config.DeviceName : Environment.MachineName,
+            DeviceName = config.DeviceName.Length > 0 ? config.DeviceName : deviceName ?? Environment.MachineName,
         };
         if (Current != config)
         {

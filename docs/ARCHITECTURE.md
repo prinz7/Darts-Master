@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-26. Android is planned; everything else is implemented. The reasons are given in [DECISIONS.md](DECISIONS.md) (D numbers).
+Last updated: 2026-12-26. The reasons are given in [DECISIONS.md](DECISIONS.md) (D numbers).
 
 ## Operating modes
 
@@ -41,14 +41,16 @@ Only one process opens the database file: the local one, the host or the server.
 | `DartsMaster.RemoteClient` | sync and the application interfaces over HTTPS | Application |
 | `DartsMaster.UI` | Avalonia views and view models for all devices | Application, Domain |
 | `DartsMaster.Desktop` | startup program for Windows/Linux, wires everything together | everything except Server.Host |
-| `DartsMaster.Android` (later) | startup program for Android | UI, RemoteClient, Storage |
+| `DartsMaster.Android` | startup program for Android with the QR code scanner, not part of the solution because it needs the Android SDK | UI, RemoteClient, Storage |
+
+`src/Shared/Composition.cs` wires the parts together. The desktop and Android programs both compile it in.
 
 Two rules make client mode possible without the UI knowing about it:
 
 1. `DartsMaster.UI` references neither `Storage` nor `Server`. An architecture test checks this.
 2. Application interfaces are asynchronous and only exchange serialisable DTOs, not domain objects with behaviour.
 
-**Android:** ASP.NET Core does not run there. An Android device therefore works locally with its own file and syncs it with a host. It can also be a client, but never a host.
+**Android:** ASP.NET Core does not run there. An Android device therefore works locally with its own file and syncs it with a host. It can also be a client, but never a host. The user interface is the same; below a width of 600 the views switch to a narrow layout (`Styles.axaml`). `PhoneTests` checks that every page fits a phone in all languages.
 
 ## Game modes as building blocks
 
@@ -143,7 +145,7 @@ Device                                            Host
 ### Pairing
 
 1. When the server is switched on for the first time, the host creates a key and a self-signed certificate.
-2. "Gerät hinzufügen" (add device) shows the host's address, a 20-character pairing code and the same content as a QR code. On a PC, address and code are typed in once. The phone app will scan the QR code (M7).
+2. "Gerät hinzufügen" (add device) shows the host's address, a 20-character pairing code and the same content as a QR code. On a PC, address and code are typed in once. The Android app scans the QR code. It contains a link (`dartsmaster://pair?host=…&port=…&code=…`), which the app also opens from other apps, but then only pairs after confirmation.
 3. The code contains 16 characters (80 bits) of the host key's fingerprint and 4 characters (20 bits) of one-time secret.
 4. The device first compares the fingerprint with the key from the TLS connection. Only if it matches does it send the one-time secret. A foreign computer in the same network therefore cannot pose as the host.
 5. The host issues a device token and stores only its hash. The device remembers the token and the full fingerprint.
@@ -184,6 +186,8 @@ It runs on the first and on every later connection, because either side may have
 | `client.json` | `~/.config/DartsMaster/` | `%APPDATA%\DartsMaster\` | database path, language, device ID and name, host settings, address, token and fingerprint of the paired host |
 | `host.key` | same as `client.json` | same as `client.json` | host only: private key and certificate, on Linux readable only by the user |
 
+On Android, `darts.db`, `backups/` and `client.json` are in the private folder of the app, which other apps cannot read. Uninstalling the app deletes them. They are excluded from Google's cloud backup (D-21).
+
 `client.json` and `host.key` are the only exceptions to "everything in one file". `client.json` tells the app *where* the data is. `host.key` is kept out of the database so that the private key does not travel along when the file is copied or passed on. If both are lost, no game data is affected; the devices only have to be paired again.
 
 ## Tests
@@ -207,12 +211,23 @@ The code is public on GitHub under the MIT licence (`prinz7/Darts-Master`), and 
 | `codeql.yml` | pull request, `main`, weekly | security analysis of the C# code | M0 |
 | Dependabot | weekly | pull requests for NuGet packages and actions, related ones grouped | M0 |
 | `release.yml` | tag `v*` | tests, packages for Windows and Linux that need no .NET installation, checksums, provenance attestation, draft GitHub release | M3 |
-| `release.yml`, extension | tag `v*` | signed Android package | M7 |
+| `ci.yml`, job `android` | as above | builds the Android app and checks its formatting | M7 |
+| `release.yml`, job `android` | tag `v*` | signed Android package, skipped without a signing key | M7 |
 
 - **Same commands locally and in CI:** `dotnet format --verify-no-changes`, `dotnet build`, `dotnet test`. `global.json` determines the SDK version, `Directory.Packages.props` the package versions.
 - **`main` stays runnable:** Changes should arrive as pull requests that are only merged once CI is green. This rule has to be enabled once in the GitHub settings.
 - **Minimal permissions:** By default, workflows may only read. Only the release workflow may create releases. Third-party actions are pinned to a commit and kept up to date by Dependabot.
-- **Secrets** such as the Android signing key will only be stored in GitHub secrets. Pull requests from forks do not receive them, and `pull_request_target` is not used.
+- **Secrets** such as the Android signing key are only stored in GitHub secrets. Pull requests from forks do not receive them, and `pull_request_target` is not used.
 - **No personal data in the repository:** `darts.db`, `client.json` and `host.key` are listed in `.gitignore`. Test data only contains invented profiles.
 - **Simple packages:** `tools/package/package.sh` builds them, locally as well. Each contains a single compressed program file, a README and the licenses. Unused parts of .NET are left out, which makes the program about 80 % smaller (`src/Package.targets`). The app's own code and libraries that use reflection, such as Dapper, stay complete. Native libraries are unpacked to a cache folder of the user on first start.
 - **Publishing remains manual:** The workflow creates a draft, which is released by hand. The version comes from the Git tag and is the same one shown by the handshake.
+
+### Signing key for Android
+
+Android only installs signed packages, and updates only if they are signed with the same key. The key is therefore created once and must be kept safe. If it is lost, users have to uninstall the app, including its data, before they can install a new version.
+
+```bash
+keytool -genkeypair -keystore darts-master.keystore -alias darts-master -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Darts-Master"
+```
+
+The release workflow expects two GitHub secrets: `ANDROID_KEYSTORE_BASE64` (output of `base64 -w0 darts-master.keystore`) and `ANDROID_KEYSTORE_PASSWORD`. The key file does not belong in the repository. `tools/package/android.sh` builds the same package locally.

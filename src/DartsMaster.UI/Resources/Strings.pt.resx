@@ -180,6 +180,9 @@
   <data name="Edit_Paste" xml:space="preserve">
     <value>Colar</value>
   </data>
+  <data name="Error_CameraUnavailable" xml:space="preserve">
+    <value>Não é possível usar a câmara. Permita o acesso nas definições do sistema ou introduza o endereço e o código à mão.</value>
+  </data>
   <data name="Error_ClientOutdated" xml:space="preserve">
     <value>Atualiza o Darts-Master neste dispositivo. Versões (este dispositivo / anfitrião): {0}</value>
   </data>
@@ -815,6 +818,9 @@ Tempo por tarefa: {4}</value>
   <data name="Profiles_New" xml:space="preserve">
     <value>Novo perfil</value>
   </data>
+  <data name="Profiles_PairHint" xml:space="preserve">
+    <value>Já tem um perfil noutro dispositivo? Emparelhe este dispositivo para ter os seus dados também aqui.</value>
+  </data>
   <data name="Profiles_Title" xml:space="preserve">
     <value>Escolher perfil</value>
   </data>
@@ -947,6 +953,9 @@ Tempo por tarefa: {4}</value>
   <data name="Sync_Pair" xml:space="preserve">
     <value>Emparelhar</value>
   </data>
+  <data name="Sync_PairConfirm" xml:space="preserve">
+    <value>Emparelhar este dispositivo com o host {0}? Os seus dados serão sincronizados com ele.</value>
+  </data>
   <data name="Sync_Port" xml:space="preserve">
     <value>Porta</value>
   </data>
@@ -955,6 +964,12 @@ Tempo por tarefa: {4}</value>
   </data>
   <data name="Sync_Running" xml:space="preserve">
     <value>A sincronizar…</value>
+  </data>
+  <data name="Sync_Scan" xml:space="preserve">
+    <value>Ler código QR</value>
+  </data>
+  <data name="Sync_ScanHint" xml:space="preserve">
+    <value>Aponte a câmara ao código QR que o host mostra ao adicionar um dispositivo.</value>
   </data>
   <data name="Sync_Title" xml:space="preserve">
     <value>Sincronizar com um anfitrião</value>

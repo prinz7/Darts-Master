@@ -17,6 +17,7 @@ public enum AppError
     NotADartsMasterHost,
     PortInUse,
     ClockSkew,
+    CameraUnavailable,
 }
 
 /// <summary>Expected error for which the user interface has a readable message.</summary>

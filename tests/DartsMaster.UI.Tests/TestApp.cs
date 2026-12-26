@@ -7,6 +7,7 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using DartsMaster.Application;
 using DartsMaster.Desktop;
+using DartsMaster.Startup;
 using DartsMaster.Storage;
 using DartsMaster.UI.Tests;
 using DartsMaster.UI.ViewModels;
@@ -34,7 +35,7 @@ public sealed class TestApp : IAsyncDisposable
     private TestApp(string language, TimeProvider? clock, Func<DartsServices, DartsServices>? replace)
     {
         Texts.Use(Language.Find(language));
-        _composition = new Composition(AppPaths.Create(_folder), clock);
+        _composition = new Composition(AppPaths.Create(_folder), Program.CreateHost, clock);
         Services = replace?.Invoke(_composition.Services) ?? _composition.Services;
         Main = new MainViewModel(Services) { ApplyTheme = ((App)Avalonia.Application.Current!).SetTheme };
         Window = new MainWindow { DataContext = Main };

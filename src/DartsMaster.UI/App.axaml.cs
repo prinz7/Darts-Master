@@ -13,20 +13,36 @@ public partial class App : Avalonia.Application
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
+    /// <summary>The running app, null if it could not start.</summary>
+    public MainViewModel? Main { get; private set; }
+
     public override void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop && ServiceFactory is { } factory)
+        if (ServiceFactory is { } factory)
         {
+            string? error = null;
             try
             {
-                var main = new MainViewModel(factory()) { Exit = () => desktop.Shutdown(), ApplyTheme = SetTheme };
-                desktop.MainWindow = new MainWindow { DataContext = main };
-                _ = main.StartAsync();
+                Main = new MainViewModel(factory()) { ApplyTheme = SetTheme };
             }
             catch (Exception e) when (Texts.Error(e) is { } text)
             {
-                desktop.MainWindow = new StartErrorWindow(text);
+                error = text;
             }
+
+            switch (ApplicationLifetime)
+            {
+                case IClassicDesktopStyleApplicationLifetime desktop:
+                    Main?.Exit = () => desktop.Shutdown();
+                    desktop.MainWindow = error is null ? new MainWindow { DataContext = Main } : new StartErrorWindow(error);
+                    break;
+                case IActivityApplicationLifetime activity:
+                    // Android may create the view again at any time, for example after rotating. The state is kept in Main.
+                    activity.MainViewFactory = () => error is null ? new MainView { DataContext = Main } : new StartErrorView(error);
+                    break;
+            }
+
+            _ = Main?.StartAsync();
         }
 
         base.OnFrameworkInitializationCompleted();

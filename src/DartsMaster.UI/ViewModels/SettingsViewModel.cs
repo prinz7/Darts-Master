@@ -51,6 +51,13 @@ public sealed partial class SettingsViewModel : PageViewModel
     /// <summary>Client mode: the data is on the host, so there is nothing to sync or to back up here.</summary>
     public bool IsOnHost => Services.Client.IsActive;
 
+    public bool ShowsHost => !IsOnHost && Services.Host.IsSupported;
+
+    public bool CanScan => Main.ScanCode is not null;
+
+    /// <summary>On Android, the app's folder is not accessible, so a path or a backup in it would be of no use.</summary>
+    public bool HasFolder => !OperatingSystem.IsAndroid();
+
     public string OnHostText => Texts.Format(Strings.Client_Active, Main.HostName);
 
     [ObservableProperty]
@@ -201,17 +208,14 @@ public sealed partial class SettingsViewModel : PageViewModel
     {
         await Services.Sync.PairAsync(HostAddress, (int)HostPort, PairingCode);
         PairingCode = "";
-        await SyncWithConfirmationAsync();
-        if ((await Services.Profiles.ListAsync()).Count > 1)
-        {
-            await Main.GoAsync(new ProfilesViewModel(
-                Main,
-                showMergeHint: true));
-        }
+        ShowResult(await Main.FinishPairingAsync());
     });
 
     [RelayCommand]
-    private Task Sync() => Main.TryAsync(SyncWithConfirmationAsync);
+    private Task Scan() => Main.ScanAsync();
+
+    [RelayCommand]
+    private Task Sync() => Main.TryAsync(async () => ShowResult(await Main.SyncAsync()));
 
     [RelayCommand]
     private async Task Unpair()
@@ -254,23 +258,6 @@ public sealed partial class SettingsViewModel : PageViewModel
         SetQr(new Bitmap(stream));
     }
 
-    private async Task SyncWithConfirmationAsync()
-    {
-        SyncResult result;
-        try
-        {
-            result = await Task.Run(() => Services.Sync.SyncAsync());
-        }
-        catch (AppException e) when (e.Error == AppError.ClockSkew)
-        {
-            if (!await Main.ConfirmAsync(Texts.Error(e)!, Strings.Sync_Anyway))
-            {
-                return;
-            }
-
-            result = await Task.Run(() => Services.Sync.SyncAsync(ignoreClockSkew: true));
-        }
-
-        Info = Texts.Format(Strings.Sync_Result, result.Received, result.Sent);
-    }
+    private void ShowResult(SyncResult? result) =>
+        Info = result is null ? null : Texts.Format(Strings.Sync_Result, result.Received, result.Sent);
 }

@@ -4,7 +4,7 @@ Last updated: 2026-12-26
 
 ## Goal
 
-An application that supports playing darts: keep score, offer training and show progress. It starts as a desktop app for Windows and Linux; multiple devices and Android follow.
+An application that supports playing darts: keep score, offer training and show progress. It runs on Windows, Linux and Android, and several devices can share their data.
 
 | Document | Content |
 |---|---|
@@ -31,11 +31,11 @@ The user interface is available in Arabic, Chinese, English, French, German, Hin
 
 ## Implementation status
 
-M0 to M6, live operation (M8) and the simulated opponent (D-16) are implemented. All automated tests pass on Linux. Still open:
+All milestones and the simulated opponent (D-16) are implemented. All automated tests pass on Linux. The Android app was tried in an emulator: pairing by QR code, syncing a mental training to a host and live operation. Still open:
 
-- Android (M7) has not been started.
+- The Android app has not been tried on a real phone.
+- A signed Android package needs a signing key in the GitHub secrets, see [ARCHITECTURE.md](ARCHITECTURE.md#signing-key-for-android).
 - Syncing and live operation have only been tried between instances on the same computer, not between two real devices in a home network.
-- Whether the certificate works with Android will be seen in M7.
 
 ## Milestones
 

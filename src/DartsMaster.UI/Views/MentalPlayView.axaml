@@ -7,7 +7,7 @@
              x:Class="DartsMaster.UI.Views.MentalPlayView"
              x:DataType="vm:MentalPlayViewModel">
   <ScrollViewer>
-    <StackPanel Spacing="16" MaxWidth="640" Margin="20">
+    <StackPanel Classes="page" Spacing="16" MaxWidth="640">
       <DockPanel>
         <Button DockPanel.Dock="Right" Content="{x:Static l:Strings.Mental_Pause}" Command="{Binding PauseCommand}" IsVisible="{Binding CanPause}" />
         <TextBlock DockPanel.Dock="Right" Text="{Binding Clock}" FontSize="20" VerticalAlignment="Center" Margin="0,0,16,0" />
@@ -49,11 +49,11 @@
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="16" IsVisible="{Binding IsRemaining}">
             <StackPanel Spacing="4" IsVisible="{Binding AsksSum}">
               <TextBlock Classes="muted" Text="{x:Static l:Strings.Ask_Sum}" />
-              <TextBox Name="SumBox" Text="{Binding Sum}" Width="150" FontSize="28" TextAlignment="Center" MaxLength="4" />
+              <TextBox Name="SumBox" Text="{Binding Sum}" Classes="answer" TextInputOptions.ContentType="Digits" FontSize="28" TextAlignment="Center" MaxLength="4" />
             </StackPanel>
             <StackPanel Spacing="4" IsVisible="{Binding AsksRemaining}">
               <TextBlock Classes="muted" Text="{x:Static l:Strings.Ask_Remaining}" />
-              <TextBox Name="RemainingBox" Text="{Binding Remaining}" Width="150" FontSize="28" TextAlignment="Center" MaxLength="4" />
+              <TextBox Name="RemainingBox" Text="{Binding Remaining}" Classes="answer" TextInputOptions.ContentType="Digits" FontSize="28" TextAlignment="Center" MaxLength="4" />
             </StackPanel>
           </StackPanel>
           <StackPanel Spacing="12" IsVisible="{Binding IsCheckout}">
@@ -75,7 +75,7 @@
           </StackPanel>
           <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
             <Button Content="{x:Static l:Strings.Mental_Skip}" Command="{Binding SkipCommand}" />
-            <Button Classes="primary" Content="{x:Static l:Strings.Mental_Submit}" Command="{Binding SubmitCommand}" MinWidth="160" />
+            <Button Classes="primary" Content="{x:Static vm:MentalPlayViewModel.SubmitText}" Command="{Binding SubmitCommand}" MinWidth="160" />
           </StackPanel>
         </StackPanel>
       </Border>

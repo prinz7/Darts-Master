@@ -431,3 +431,6 @@ client.json
 host.key
 /publish/
 /dist/
+
+# Signing key of the Android app
+*.keystore

@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Not part of the solution, because it needs the .NET workload "android" and the Android SDK. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>28</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>io.github.prinz7.dartsmaster</ApplicationId>
+    <ApplicationDisplayVersion>$(Version)</ApplicationDisplayVersion>
+    <!-- 1.2.3 becomes 10203. Android only installs updates with a higher number. -->
+    <ApplicationVersion>$([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse($(Version.Split('-')[0])).Major), 10000)), $([MSBuild]::Add($([MSBuild]::Multiply($([System.Version]::Parse($(Version.Split('-')[0])).Minor), 100)), $([System.Version]::Parse($(Version.Split('-')[0])).Build)))))</ApplicationVersion>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifiers Condition="'$(ForEmulator)' == 'true'">android-x64</RuntimeIdentifiers>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="ZXing.Net" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/Composition.cs" Link="Composition.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DartsMaster.UI/DartsMaster.UI.csproj" />
+    <ProjectReference Include="../DartsMaster.RemoteClient/DartsMaster.RemoteClient.csproj" />
+    <ProjectReference Include="../DartsMaster.Storage/DartsMaster.Storage.csproj" />
+  </ItemGroup>
+</Project>

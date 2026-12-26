@@ -180,6 +180,9 @@
   <data name="Edit_Paste" xml:space="preserve">
     <value>Paste</value>
   </data>
+  <data name="Error_CameraUnavailable" xml:space="preserve">
+    <value>The camera cannot be used. Allow access to it in the system settings or enter the address and code by hand.</value>
+  </data>
   <data name="Error_ClientOutdated" xml:space="preserve">
     <value>Please update Darts-Master on this device. Versions (this device / host): {0}</value>
   </data>
@@ -815,6 +818,9 @@ Time per task: {4}</value>
   <data name="Profiles_New" xml:space="preserve">
     <value>New profile</value>
   </data>
+  <data name="Profiles_PairHint" xml:space="preserve">
+    <value>Do you already have a profile on another device? Pair this device to use your data here as well.</value>
+  </data>
   <data name="Profiles_Title" xml:space="preserve">
     <value>Choose a profile</value>
   </data>
@@ -947,6 +953,9 @@ Time per task: {4}</value>
   <data name="Sync_Pair" xml:space="preserve">
     <value>Pair</value>
   </data>
+  <data name="Sync_PairConfirm" xml:space="preserve">
+    <value>Pair this device with the host {0}? Your data will then be synced with it.</value>
+  </data>
   <data name="Sync_Port" xml:space="preserve">
     <value>Port</value>
   </data>
@@ -955,6 +964,12 @@ Time per task: {4}</value>
   </data>
   <data name="Sync_Running" xml:space="preserve">
     <value>Syncing …</value>
+  </data>
+  <data name="Sync_Scan" xml:space="preserve">
+    <value>Scan QR code</value>
+  </data>
+  <data name="Sync_ScanHint" xml:space="preserve">
+    <value>Point the camera at the QR code that the host shows under “Add device”.</value>
   </data>
   <data name="Sync_Title" xml:space="preserve">
     <value>Sync with a host</value>
