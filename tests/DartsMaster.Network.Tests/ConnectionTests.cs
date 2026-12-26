@@ -269,6 +269,50 @@ public sealed class ConnectionTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Changed_history_is_announced_to_the_host_and_its_clients()
+    {
+        await PairAsync();
+        var eva = await _phone.Profiles.CreateAsync("Eva");
+        var remote = await _phone.Client.ConnectAsync(_phone.CreateServices());
+        var shared = _host.Services.Shared;
+        var (host, client) = (0, 0);
+        shared.Statistics.Changed += () => Interlocked.Increment(ref host);
+        Action onClient = () => Interlocked.Increment(ref client);
+        remote.Statistics.Changed += onClient;
+
+        // Ended on the host, deleted on the client.
+        var match = await shared.Matches.CreateAsync(new X01Config(), [new(eva.Id, null)]);
+        await shared.Matches.ThrowAsync(match.SessionId, 0, "T20");
+        await shared.Matches.AbortAsync(match.SessionId);
+        await UntilAsync(() => host == 1 && client == 1);
+        await remote.Statistics.DeleteSessionAsync(match.SessionId);
+        await UntilAsync(() => host == 2 && client == 2);
+
+        // Received by a sync. A sync without news is not announced.
+        var own = _phone.Services.Shared.Matches;
+        match = await own.CreateAsync(new X01Config(), [new(eva.Id, null)]);
+        await own.ThrowAsync(match.SessionId, 0, "T20");
+        await own.AbortAsync(match.SessionId);
+        await _phone.Sync.SyncAsync();
+        await UntilAsync(() => host == 3 && client == 3);
+        await _phone.Sync.SyncAsync();
+
+        // After an interruption, something may have been missed.
+        var port = _host.Host.Port;
+        await _host.Host.StopAsync();
+        await UntilAsync(() => !_phone.Client.IsConnected);
+        await _host.Host.StartAsync(port);
+        await UntilAsync(() => client == 4);
+        Assert.Equal(3, host);
+
+        remote.Statistics.Changed -= onClient;
+        await remote.Statistics.DeleteSessionAsync(match.SessionId);
+        await UntilAsync(() => host == 4);
+        await Task.Delay(200);
+        Assert.Equal(4, client);
+    }
+
+    [Fact]
     public async Task Only_shared_methods_can_be_called()
     {
         await PairAsync();
@@ -339,6 +383,8 @@ public sealed class ConnectionTests : IAsyncLifetime
 
     private sealed class Side : IAsyncDisposable
     {
+        private readonly SessionNotifier _notifier = new();
+
         public Side(string name)
         {
             Paths = AppPaths.Create(Directory.CreateTempSubdirectory("darts-net-").FullName);
@@ -346,10 +392,10 @@ public sealed class ConnectionTests : IAsyncLifetime
             Config.Update(c => c with { DeviceName = name });
             Database = DartsDatabase.Open(Paths.DefaultDatabase, Config.Device);
             Profiles = new ProfileStore(Database);
-            Services = new LocalServices(Database, Clock, new SessionNotifier());
+            Services = new LocalServices(Database, Clock, _notifier);
             Host = CreateHost();
             Sync = new SyncController(
-                Config, new SyncStore(Database), new FileSync(Database, Config.Device).ImportAsync, "test", DartsDatabase.LatestVersion, Clock);
+                Config, new SyncStore(Database, _notifier), new FileSync(Database, Config.Device, _notifier).ImportAsync, "test", DartsDatabase.LatestVersion, Clock);
             Client = new ClientController(Config, Sync);
         }
 
@@ -386,7 +432,7 @@ public sealed class ConnectionTests : IAsyncLifetime
 
         public HostController CreateHost() => new(
             () => HostIdentity.LoadOrCreate(Paths.HostKeyFile, PrivateFile.Write),
-            new SyncStore(Database),
+            new SyncStore(Database, _notifier),
             Services.Shared,
             new DeviceRegistry(Database),
             () => Config.Current.DeviceName,

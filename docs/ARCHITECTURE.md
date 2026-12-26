@@ -85,7 +85,7 @@ The sequence number prevents a repeated call from entering the same dart twice.
 A paired device can work directly with the data of its host. "Direkt auf dem Host arbeiten" (work directly on the host) in the settings switches it on, and the choice is remembered for the next start (D-20).
 
 - **Calls:** `POST /api/v2/call/{service}/{method}` with the arguments as a JSON array. Only the interfaces listed in `RemoteCall` can be called: matches, board and mental training, statistics, profiles and settings. Database maintenance, host control and syncing cannot. Expected errors come back with their code, so the UI shows the same message as locally.
-- **Live:** The host announces every change of a match over SignalR (`/api/v2/live`). Each game state carries an increasing revision, so a late message never replaces a newer state. Clients cannot send anything over this connection.
+- **Live:** The host announces every change of a match over SignalR (`/api/v2/live`). Each game state carries an increasing revision, so a late message never replaces a newer state. It also announces that sessions have been closed, deleted or received by a sync, so that open statistics reload on every device, including the host itself. Clients cannot send anything over this connection.
 - **Two devices at once:** The sequence number decides. The slower one gets a conflict and then shows the current state.
 - **Simulated opponent:** Its turn is requested by every device showing the match, but the sequence number makes sure that each dart is thrown only once.
 - **Interruption:** The app shows it, keeps trying to reconnect and then loads the current state. If the host is not reachable at startup, the app works with its own data and says so.

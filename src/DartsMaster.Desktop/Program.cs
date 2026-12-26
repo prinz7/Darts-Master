@@ -1,6 +1,7 @@
 using Avalonia;
 using DartsMaster.Application;
 using DartsMaster.Application.Net;
+using DartsMaster.Application.Sync;
 using DartsMaster.Server;
 using DartsMaster.Startup;
 using DartsMaster.Storage;
@@ -40,9 +41,9 @@ public static class Program
     public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>().UsePlatformDetect().WithAppFonts().LogToTrace();
 
     internal static IHostControl CreateHost(
-        AppPaths paths, DartsDatabase database, SharedServices shared, IClientConfigStore config, TimeProvider clock) => new HostController(
+        AppPaths paths, DartsDatabase database, ISyncStore syncStore, SharedServices shared, IClientConfigStore config, TimeProvider clock) => new HostController(
             () => HostIdentity.LoadOrCreate(paths.HostKeyFile, PrivateFile.Write),
-            new SyncStore(database),
+            syncStore,
             shared,
             new DeviceRegistry(database),
             () => config.Current.DeviceName,

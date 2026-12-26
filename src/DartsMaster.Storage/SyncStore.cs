@@ -1,11 +1,12 @@
 using Dapper;
+using DartsMaster.Application;
 using DartsMaster.Application.Sync;
 using Microsoft.Data.Sqlite;
 
 namespace DartsMaster.Storage;
 
 /// <summary>Record-based sync. updated_at and updated_by decide which revision wins.</summary>
-public sealed class SyncStore(DartsDatabase database) : ISyncStore
+public sealed class SyncStore(DartsDatabase database, SessionNotifier? notifier = null) : ISyncStore
 {
     private const char KeySeparator = '\n';
 
@@ -59,7 +60,18 @@ public sealed class SyncStore(DartsDatabase database) : ISyncStore
         },
         cancellation);
 
-    public Task<int> ImportAsync(SyncBundle bundle, CancellationToken cancellation = default) => database.RunAsync(
+    public async Task<int> ImportAsync(SyncBundle bundle, CancellationToken cancellation = default)
+    {
+        var changes = await ImportBundleAsync(bundle, cancellation);
+        if (changes > 0)
+        {
+            notifier?.RaiseReceived();
+        }
+
+        return changes;
+    }
+
+    private Task<int> ImportBundleAsync(SyncBundle bundle, CancellationToken cancellation) => database.RunAsync(
         c =>
         {
             c.Execute("PRAGMA defer_foreign_keys = ON");

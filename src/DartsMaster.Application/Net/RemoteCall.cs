@@ -42,6 +42,9 @@ public static class RemoteCall
     /// <summary>Message with a <see cref="MatchUpdate"/>.</summary>
     public const string MatchChanged = "matchChanged";
 
+    /// <summary>Message without content: the stored sessions have changed. Older clients ignore it.</summary>
+    public const string SessionsChanged = "sessionsChanged";
+
     public static IReadOnlyDictionary<string, Type> Services { get; } = new[]
     {
         typeof(IMatchService),

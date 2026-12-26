@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DartsMaster.Application.Statistics;
@@ -74,6 +75,7 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
     private const int HistoryTab = 4;
 
     private int _version;
+    private IStatisticsService? _source;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsPlay), nameof(IsBoard), nameof(IsMental), nameof(IsHistory))]
@@ -150,6 +152,12 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
 
     public override async Task LoadAsync()
     {
+        if (_source is null)
+        {
+            _source = Services.Statistics;
+            _source.Changed += OnDataChanged;
+        }
+
         var version = ++_version;
         var filter = new StatisticsFilter(
             Period.Value,
@@ -187,6 +195,23 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
             IsEmpty = report.Metrics.All(m => m.Value is null or 0);
         }
     }
+
+    public override void Leave()
+    {
+        if (_source is { } source)
+        {
+            source.Changed -= OnDataChanged;
+        }
+    }
+
+    /// <summary>A session was closed, deleted or received, possibly on another device.</summary>
+    private void OnDataChanged() => Dispatcher.UIThread.Post(() =>
+    {
+        if (Main.Page == this)
+        {
+            Reload();
+        }
+    });
 
     [RelayCommand]
     private async Task Delete(HistoryItem item)

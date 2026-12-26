@@ -57,6 +57,9 @@ public sealed record HistoryEntry(
 
 public interface IStatisticsService
 {
+    /// <summary>Sessions have been closed, deleted or received, on any device that works with this data.</summary>
+    event Action? Changed;
+
     Task<StatisticsReport> GetOverviewAsync(Guid profileId, StatisticsFilter filter);
 
     Task<StatisticsReport> GetPlayAsync(Guid profileId, StatisticsFilter filter);
@@ -74,6 +77,12 @@ public interface IStatisticsService
 
 public sealed class StatisticsService(IGameRepository repository, TimeProvider clock, SessionNotifier notifier) : IStatisticsService
 {
+    public event Action? Changed
+    {
+        add => notifier.DataChanged += value;
+        remove => notifier.DataChanged -= value;
+    }
+
     private sealed record Match(PlayedSession Session, X01Config Config, IReadOnlyList<PlayerLeg> Legs)
     {
         public bool IsVersus => Session.Header.Seats.Count > 1;

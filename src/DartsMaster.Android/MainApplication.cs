@@ -21,7 +21,7 @@ public sealed class MainApplication(IntPtr handle, JniHandleOwnership transfer) 
         {
             var paths = AppPaths.Create(FilesDir!.AbsolutePath);
             Texts.Use(Language.Find(new ClientConfigStore(paths.ConfigFile, Build.Model).Current.Language));
-            Composition = new Composition(paths, (_, _, _, _, _) => new NoHost(), deviceName: Build.Model);
+            Composition = new Composition(paths, (_, _, _, _, _, _) => new NoHost(), deviceName: Build.Model);
             _ = Task.Run(Composition.StartNetworkAsync);
             return Composition.Services;
         };

@@ -37,6 +37,7 @@ public sealed class HostController(
     private HostIdentity? _identity;
     private WebApplication? _app;
     private Action<MatchUpdate>? _announce;
+    private Action? _announceSessions;
 
     public event Action? Changed;
 
@@ -89,6 +90,8 @@ public sealed class HostController(
         var hub = app.Services.GetRequiredService<IHubContext<LiveHub>>();
         _announce = update => _ = hub.Clients.All.SendAsync(RemoteCall.MatchChanged, update);
         shared.Matches.Changed += _announce;
+        _announceSessions = () => _ = hub.Clients.All.SendAsync(RemoteCall.SessionsChanged);
+        shared.Statistics.Changed += _announceSessions;
         Changed?.Invoke();
     }
 
@@ -101,6 +104,7 @@ public sealed class HostController(
 
         _app = null;
         shared.Matches.Changed -= _announce;
+        shared.Statistics.Changed -= _announceSessions;
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(3));
         await app.StopAsync(timeout.Token).ConfigureAwait(false);
         await app.DisposeAsync().ConfigureAwait(false);

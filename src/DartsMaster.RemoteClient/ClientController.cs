@@ -36,12 +36,18 @@ public sealed class ClientController(IClientConfigStore config, SyncController s
                 throw new AppException(AppError.HostOutdated, $"{own.AppVersion} / {host.AppVersion}");
             }
 
-            var events = new MatchEvents();
+            var events = new HostEvents();
             live = Build(connection, remote);
-            live.On<MatchUpdate>(RemoteCall.MatchChanged, events.Raise);
+            live.On<MatchUpdate>(RemoteCall.MatchChanged, events.RaiseMatch);
+            live.On(RemoteCall.SessionsChanged, events.RaiseSessions);
             live.Reconnecting += Notify;
             live.Closed += Notify;
-            live.Reconnected += _ => Notify(null);
+            live.Reconnected += _ =>
+            {
+                // Messages sent during the interruption are lost.
+                events.RaiseSessions();
+                return Notify(null);
+            };
 
             // The first call checks the device token and reports the reason if it is no longer valid.
             var profiles = RemoteService.Create<IProfileService>(connection, events);

@@ -49,10 +49,11 @@ try
     }
 
     using var database = DartsDatabase.Open(config.Current.DatabasePath ?? paths.DefaultDatabase, config.Device);
+    var notifier = new SessionNotifier();
     await using var host = new HostController(
         () => HostIdentity.LoadOrCreate(paths.HostKeyFile, PrivateFile.Write),
-        new SyncStore(database),
-        new LocalServices(database, TimeProvider.System, new SessionNotifier()).Shared,
+        new SyncStore(database, notifier),
+        new LocalServices(database, TimeProvider.System, notifier).Shared,
         new DeviceRegistry(database),
         () => config.Current.DeviceName,
         DartsDatabase.LatestVersion,

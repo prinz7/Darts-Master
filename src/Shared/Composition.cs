@@ -1,12 +1,13 @@
 using DartsMaster.Application;
 using DartsMaster.Application.Net;
+using DartsMaster.Application.Sync;
 using DartsMaster.RemoteClient;
 using DartsMaster.Storage;
 
 namespace DartsMaster.Startup;
 
 /// <summary>Creates the server of this device. Android has none.</summary>
-internal delegate IHostControl HostFactory(AppPaths paths, DartsDatabase database, SharedServices shared, IClientConfigStore config, TimeProvider clock);
+internal delegate IHostControl HostFactory(AppPaths paths, DartsDatabase database, ISyncStore syncStore, SharedServices shared, IClientConfigStore config, TimeProvider clock);
 
 /// <summary>Connects user interface, database and network. Compiled into every app with a user interface.</summary>
 internal sealed class Composition : IAsyncDisposable
@@ -23,10 +24,10 @@ internal sealed class Composition : IAsyncDisposable
         _database = DartsDatabase.Open(config.Current.DatabasePath ?? paths.DefaultDatabase, config.Device, clock);
         var notifier = new SessionNotifier();
         var shared = new LocalServices(_database, clock, notifier).Shared;
-        var syncStore = new SyncStore(_database);
-        _host = createHost(paths, _database, shared, config, clock);
+        var syncStore = new SyncStore(_database, notifier);
+        _host = createHost(paths, _database, syncStore, shared, config, clock);
         _sync = new SyncController(
-            config, syncStore, new FileSync(_database, config.Device).ImportAsync, DeviceIdentity.CurrentPlatform, DartsDatabase.LatestVersion, clock);
+            config, syncStore, new FileSync(_database, config.Device, notifier).ImportAsync, DeviceIdentity.CurrentPlatform, DartsDatabase.LatestVersion, clock);
         _client = new ClientController(config, _sync);
         notifier.SessionsChanged += SyncInBackground;
         Services = new DartsServices(

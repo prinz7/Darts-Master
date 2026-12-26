@@ -245,6 +245,24 @@ public sealed class PageTests
     }
 
     [AvaloniaFact]
+    public async Task Open_statistics_follow_changes_made_elsewhere()
+    {
+        await using var app = await TestApp.StartAsync();
+        await app.Page<MenuViewModel>().StatisticsCommand.ExecuteAsync(null);
+        var page = app.Page<StatisticsViewModel>();
+        page.Tab = 4;
+        await TestApp.UntilAsync(() => page.IsEmpty);
+
+        // The same way as calls from other devices, without involving the page.
+        var match = await app.Services.Matches.CreateAsync(new X01Config(), [new(app.Main.Profile!.Id, null)]);
+        await app.Services.Matches.ThrowAsync(match.SessionId, 0, "T20");
+        await app.Services.Matches.AbortAsync(match.SessionId);
+        await TestApp.UntilAsync(() => page.History.Count == 1);
+        await app.Services.Statistics.DeleteSessionAsync(match.SessionId);
+        await TestApp.UntilAsync(() => page.History.Count == 0 && page.IsEmpty);
+    }
+
+    [AvaloniaFact]
     public async Task Simulated_opponent_takes_its_turn()
     {
         MatchPlayViewModel.BotDelay = TimeSpan.FromMilliseconds(1);
@@ -464,7 +482,7 @@ public sealed class PageTests
         delete = page.DeleteCommand.ExecuteAsync(item);
         app.Main.Confirm!.AcceptCommand.Execute(null);
         await delete;
-        Assert.Equal(3, page.History.Count);
+        await TestApp.UntilAsync(() => page.History.Count == 3);
         Assert.DoesNotContain(page.History, h => h.SessionId == match.SessionId);
 
         // A session without other profiles does not mention any.
