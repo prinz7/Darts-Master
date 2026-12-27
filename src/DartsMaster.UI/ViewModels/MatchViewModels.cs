@@ -320,7 +320,7 @@ public sealed partial class MatchPlayViewModel : PageViewModel
     /// <summary>Pause before every dart of a simulated opponent, so that people can follow.</summary>
     public static TimeSpan BotDelay { get; set; } = TimeSpan.FromMilliseconds(700);
 
-    public override string Title => $"{_match.Config.StartScore}, {Choices.Out.First(o => o.Value == _match.Config.Out).Label}";
+    public override string Title => $"{_match.Config.StartScore}, {Texts.WithoutBrackets(Choices.Out.First(o => o.Value == _match.Config.Out).Label)}";
 
     /// <summary>What it takes to win, like on television: "First to 3 sets · First to 3 legs".</summary>
     public string Goal

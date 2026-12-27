@@ -72,6 +72,13 @@ public sealed class PhoneTests
         await main.GoAsync(new MatchPlayViewModel(main, match));
         app.Window.GetVisualDescendants().OfType<Border>().Single(b => b.Classes.Contains("visits")).BringIntoView();
         Check(app, language, "match-visits");
+
+        // The title leaves out what master out means, for lack of space.
+        var master = await app.Services.Matches.CreateAsync(new X01Config { StartScore = 10001, Out = OutRule.Master }, [new(id, null)]);
+        await CheckAsync(app, language, "match-master", new MatchPlayViewModel(main, master));
+        Assert.StartsWith("10001, ", main.Page!.Title, StringComparison.Ordinal);
+        Assert.DoesNotContain(main.Page.Title, c => c is '(' or '（');
+        await app.Services.Matches.AbortAsync(master.SessionId);
         var board = await app.Services.Board.StartAsync(id, ModeKeys.BoardDoubles, new Domain.Board.BoardConfig());
         await CheckAsync(app, language, "board", new BoardPlayViewModel(main, board));
         var setup = new BoardSetupViewModel(main);

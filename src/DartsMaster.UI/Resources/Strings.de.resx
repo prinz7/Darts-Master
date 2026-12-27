@@ -717,7 +717,7 @@ Zeit pro Aufgabe: {4}</value>
     <value>Double Out</value>
   </data>
   <data name="Out_Master" xml:space="preserve">
-    <value>Master Out</value>
+    <value>Master Out (Double oder Triple)</value>
   </data>
   <data name="Out_Single" xml:space="preserve">
     <value>Single Out</value>

@@ -717,7 +717,7 @@ Time per task: {4}</value>
     <value>Double out</value>
   </data>
   <data name="Out_Master" xml:space="preserve">
-    <value>Master out</value>
+    <value>Master out (double or triple)</value>
   </data>
   <data name="Out_Single" xml:space="preserve">
     <value>Single out</value>

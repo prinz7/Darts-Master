@@ -75,7 +75,11 @@ public static partial class Texts
     public static bool HasKeyboard { get; } = !OperatingSystem.IsAndroid();
 
     /// <summary>Label of a button that names its key in brackets, without the key on a phone.</summary>
-    public static string WithKey(string label) => HasKeyboard ? label : label[..label.LastIndexOfAny(['(', '（'])].TrimEnd();
+    public static string WithKey(string label) => HasKeyboard ? label : WithoutBrackets(label);
+
+    /// <summary>Label without an explanation in brackets at its end.</summary>
+    public static string WithoutBrackets(string label) =>
+        label.LastIndexOfAny(['(', '（']) is > 0 and var start ? label[..start].TrimEnd() : label;
 
     /// <summary>Readable text for expected errors, otherwise null.</summary>
     public static string? Error(Exception exception) => exception switch
