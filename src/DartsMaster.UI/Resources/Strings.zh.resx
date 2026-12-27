@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>命中 {0}   镖数 {1}   命中率 {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>分数 {0}   最高 {1}   结镖 {2}   镖数 {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>得分 {0}   均分 {1}   命中率 {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>按顺序命中双倍 D1 到 D20。</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>每个分数投三镖：结镖成功则下一个分数加 10，否则减 1。</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>对一个目标投出固定轮数并累计得分。</value>
@@ -374,6 +380,12 @@
   <data name="Match_Average" xml:space="preserve">
     <value>均分 {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>总数最多 {0} 局</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>总数最多 {0} 盘</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>爆镖</value>
   </data>
@@ -392,6 +404,15 @@
   <data name="Match_Done" xml:space="preserve">
     <value>完成！</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>先胜 1 局</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>先胜 {0} 局</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>先胜 {0} 盘</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>结镖</value>
   </data>
@@ -402,10 +423,13 @@
     <value>上一轮 {0}   镖数 {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>局 {0}</value>
+    <value>局</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>上方的“返回”只会暂停比赛，之后可以继续。</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>得分</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>第 {0} 局</value>
@@ -413,8 +437,8 @@
   <data name="Match_PositionSet" xml:space="preserve">
     <value>第 {0} 盘，第 {1} 局</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>盘 {0}   局 {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>盘</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>本局先手</value>
@@ -596,6 +620,12 @@
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>单轮最高分</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1：最高结镖</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1：最终分数</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>局数</value>
   </data>
@@ -652,6 +682,9 @@
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>依次投双倍</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>得分练习</value>
@@ -712,6 +745,9 @@
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>最近 90 天</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>最近 {0} 场</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>最近 7 天</value>

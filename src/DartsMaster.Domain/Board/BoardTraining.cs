@@ -22,18 +22,22 @@ public sealed record BoardConfig
     /// <summary>Singles only: the double and triple of the number count as well.</summary>
     public bool AnyRing { get; init; }
 
-    // Scoring
+    // Scoring and ladder
     public int Visits { get; init; } = 10;
 
     public int TargetSegment { get; init; } = 20;
 
     public int TargetMultiplier { get; init; } = 3;
 
+    // Ladder
+    public int StartScore { get; init; } = 21;
+
     // Checkout
     public IReadOnlyList<int> Scores { get; init; } = [];
 
     public int VisitsPerScore { get; init; } = 1;
 
+    // Checkout and ladder
     public OutRule Out { get; init; } = OutRule.Double;
 
     // Records would otherwise compare lists by reference.
@@ -43,7 +47,8 @@ public sealed record BoardConfig
 }
 
 /// <summary>State of an exercise. All darts belong to a single leg.</summary>
-public sealed record BoardState(BoardConfig Config, Leg Leg, int Index, int Total, BoardTarget? Target, int? Rest, bool IsFinished)
+/// <param name="Level">Ladder only: the score to check out, at the end the one reached.</param>
+public sealed record BoardState(BoardConfig Config, Leg Leg, int Index, int Total, BoardTarget? Target, int? Rest, bool IsFinished, int? Level = null)
 {
     public int DartCount => Leg.Visits.Sum(v => v.Darts.Count);
 
@@ -53,13 +58,16 @@ public sealed record BoardState(BoardConfig Config, Leg Leg, int Index, int Tota
 
     public int Successes => Leg.Visits.Count(v => v.ScoreAfter == 0);
 
+    /// <summary>Highest score checked out in one visit.</summary>
+    public int? HighFinish => Leg.Visits.Where(v => v.ScoreAfter == 0).Max(v => v.ScoreBefore);
+
     public IReadOnlyList<ThrownDart> CurrentDarts => Leg.Visits is [.., { IsComplete: false } visit] ? visit.Darts : [];
 }
 
 public abstract class BoardMode : IGameMode<BoardConfig, BoardState, ThrownDart>
 {
     public static IReadOnlyList<BoardMode> All { get; } =
-        [new SequenceMode(ModeKeys.BoardSingles, 1), new SequenceMode(ModeKeys.BoardDoubles, 2), new ScoringMode(), new CheckoutMode()];
+        [new SequenceMode(ModeKeys.BoardSingles, 1), new SequenceMode(ModeKeys.BoardDoubles, 2), new ScoringMode(), new CheckoutMode(), new LadderMode()];
 
     public abstract string Key { get; }
 
@@ -110,6 +118,24 @@ public abstract class BoardMode : IGameMode<BoardConfig, BoardState, ThrownDart>
         visit = visit with { Darts = visit.Darts.Add(input), Points = visit.Points + points };
         visit = visit with { IsComplete = visit.Darts.Count == 3 };
         return (Replace(isNew ? leg with { Visits = leg.Visits.Add(visit) } : leg, visit), visit);
+    }
+
+    /// <summary>Throws at the remaining score. The visit ends with a checkout, a bust or the third dart.</summary>
+    protected static (Leg Leg, Visit Visit) ThrowAtRest(BoardState state, ThrownDart input)
+    {
+        var rest = state.Rest!.Value - input.Dart.Value;
+        var (leg, visit) = Append(state.Leg, input, 0, state.Rest);
+        var isWon = rest == 0 && Checkout.CanFinishWith(input.Dart, state.Config.Out);
+        var isBust = !isWon && (rest <= 0 || (rest == 1 && state.Config.Out != OutRule.Single));
+        var before = visit.ScoreBefore!.Value;
+        visit = visit with
+        {
+            IsBust = isBust,
+            ScoreAfter = isBust ? before : rest,
+            Points = isBust ? 0 : before - rest,
+            IsComplete = visit.IsComplete || isWon || isBust,
+        };
+        return (Replace(leg, visit), visit);
     }
 
     protected static Leg Replace(Leg leg, Visit visit) =>
@@ -198,20 +224,9 @@ public sealed class CheckoutMode : BoardMode
 
     protected override BoardState Throw(BoardState state, ThrownDart input)
     {
-        var rest = state.Rest!.Value - input.Dart.Value;
-        var (leg, visit) = Append(state.Leg, input, 0, state.Rest);
-        var isWon = rest == 0 && Checkout.CanFinishWith(input.Dart, state.Config.Out);
-        var isBust = !isWon && (rest <= 0 || (rest == 1 && state.Config.Out != OutRule.Single));
-        var before = visit.ScoreBefore!.Value;
-        visit = visit with
-        {
-            IsBust = isBust,
-            ScoreAfter = isBust ? before : rest,
-            Points = isBust ? 0 : before - rest,
-            IsComplete = visit.IsComplete || isWon || isBust,
-        };
-        state = state with { Leg = Replace(leg, visit), Rest = visit.ScoreAfter };
-        if (!visit.IsComplete || (!isWon && VisitsOnCurrentScore(state) < state.Config.VisitsPerScore))
+        var (leg, visit) = ThrowAtRest(state, input);
+        state = state with { Leg = leg, Rest = visit.ScoreAfter };
+        if (!visit.IsComplete || (visit.ScoreAfter != 0 && VisitsOnCurrentScore(state) < state.Config.VisitsPerScore))
         {
             return state;
         }
@@ -237,5 +252,51 @@ public sealed class CheckoutMode : BoardMode
         }
 
         return visits;
+    }
+}
+
+/// <summary>"+10/-1": one visit per score. A checkout raises the next score by 10, a miss lowers it by 1.</summary>
+public sealed class LadderMode : BoardMode
+{
+    public override string Key => ModeKeys.BoardLadder;
+
+    /// <summary>
+    /// Score after a visit. Scores that cannot be checked out with three darts are skipped downwards,
+    /// so 159 is followed by 167. At both ends the score stays as it is.
+    /// </summary>
+    public static int Next(int score, bool isSuccess, OutRule rule)
+    {
+        for (var next = score + (isSuccess ? 10 : -1); next > 0; next--)
+        {
+            if (Checkout.IsFinishable(next, 3, rule))
+            {
+                return next;
+            }
+        }
+
+        return score;
+    }
+
+    protected override BoardState Begin(BoardConfig config, Leg leg)
+    {
+        if (config.Visits is < 1 or > 1000 || !Checkout.IsFinishable(config.StartScore, 3, config.Out))
+        {
+            throw new GameRuleException(GameRule.NoCheckoutInRange);
+        }
+
+        return new(config, leg, 0, config.Visits, null, config.StartScore, false, config.StartScore);
+    }
+
+    protected override BoardState Throw(BoardState state, ThrownDart input)
+    {
+        var (leg, visit) = ThrowAtRest(state, input);
+        if (!visit.IsComplete)
+        {
+            return state with { Leg = leg, Rest = visit.ScoreAfter };
+        }
+
+        var level = Next(state.Level!.Value, visit.ScoreAfter == 0, state.Config.Out);
+        var index = state.Index + 1;
+        return state with { Leg = leg, Index = index, IsFinished = index == state.Total, Rest = level, Level = level };
     }
 }

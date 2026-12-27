@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>Treffer {0}   Darts {1}   Trefferquote {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>Stand {0}   Höchstes {1}   Ausgemacht {2}   Darts {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>Punkte {0}   Ø {1}   Trefferquote {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>Triff die Doubles D1 bis D20 der Reihe nach.</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>Drei Darts je Rest: Ausgemacht erhöht den nächsten Rest um 10, sonst sinkt er um 1.</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>Wirf eine feste Zahl an Aufnahmen auf ein Ziel und sammle Punkte.</value>
@@ -374,6 +380,12 @@ Gültig bis {2:t} Uhr, einmal verwendbar</value>
   <data name="Match_Average" xml:space="preserve">
     <value>Ø {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>Best of {0} Legs</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>Best of {0} Sätze</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>Überworfen</value>
   </data>
@@ -392,6 +404,15 @@ Gültig bis {2:t} Uhr, einmal verwendbar</value>
   <data name="Match_Done" xml:space="preserve">
     <value>Geschafft!</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>First to 1 Leg</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>First to {0} Legs</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>First to {0} Sätze</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>Checkout</value>
   </data>
@@ -402,10 +423,13 @@ Gültig bis {2:t} Uhr, einmal verwendbar</value>
     <value>Letzte {0}   Darts {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>Legs {0}</value>
+    <value>Legs</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>Mit „Zurück“ oben links unterbrichst du nur. Das Spiel lässt sich später fortsetzen.</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>Punkte</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>Leg {0}</value>
@@ -413,8 +437,8 @@ Gültig bis {2:t} Uhr, einmal verwendbar</value>
   <data name="Match_PositionSet" xml:space="preserve">
     <value>Satz {0}, Leg {1}</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>Sätze {0}   Legs {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>Sätze</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>Hat das Leg begonnen</value>
@@ -596,6 +620,12 @@ Zeit pro Aufgabe: {4}</value>
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>Höchste Aufnahme</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1: höchstes Checkout</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1: Endstand</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>Legs</value>
   </data>
@@ -652,6 +682,9 @@ Zeit pro Aufgabe: {4}</value>
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>Doubles der Reihe nach</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>Scoring</value>
@@ -712,6 +745,9 @@ Zeit pro Aufgabe: {4}</value>
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>Letzte 90 Tage</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>Letzte {0} Durchgänge</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>Letzte 7 Tage</value>

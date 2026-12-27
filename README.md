@@ -38,7 +38,7 @@
 | | |
 |---|---|
 | 🎯 **Play** | X01 alone, against other profiles, guests or the computer, with sets, legs and checkout suggestions |
-| 🏋️ **Training with a board** | singles, doubles, scoring and checkout practice |
+| 🏋️ **Training with a board** | singles, doubles, scoring, checkout practice and +10/−1 |
 | 🧠 **Training without a board** | work out remaining scores and find checkout routes against the clock |
 | 📈 **Statistics** | averages, checkout rate, hit patterns and more, with filters, comparisons and trends |
 | 🌍 **Ten languages** | with a language selection in the main menu, including right-to-left layout for Arabic |
@@ -92,6 +92,7 @@ dotnet run --project src/DartsMaster.Desktop
 - **World Championship preset:** pick a round of the PDC World Championship and the format is filled in for you.
 - **1 to 8 players:** profiles, guests, the computer or just you.
 - **Computer opponent:** you choose its average and its checkout rate. It throws dart by dart like everyone else.
+- **Scoreboard like on television:** the goal in sets and legs, the score of every player, and all visits of the leg in a table.
 - **Every dart counts:** each dart is entered individually, by mouse, touch or keyboard.
 - **Checkout suggestions** as soon as the score can be finished with the darts left.
 - **Mistakes are easy to fix:** undo dart by dart, even the winning one until you end the match.
@@ -122,6 +123,7 @@ dotnet run --project src/DartsMaster.Desktop
 | **Doubles in order** | hit D1 to D20, optionally followed by bull |
 | **Scoring** | throw a fixed number of visits at a target of your choice, such as T20 |
 | **Checkout practice** | finish random scores from a range you choose |
+| **+10/−1** | start at 21 with three darts per score: a checkout raises the next one by 10, a miss lowers it by 1 |
 
 For singles and doubles you decide whether to stay on a target until you hit it or to throw exactly three darts at each. Exercises can be interrupted and resumed, just like matches.
 
@@ -156,8 +158,8 @@ You choose the score range and either a number of tasks or a time limit. The app
 - **Matches:** 3-dart average, first 9 average, checkout rate with hits and attempts such as 3/4, visits without a triple, high finish, highest visit, 60+/100+/140+/180, win rate, separately against the computer, and best legs.
 - **Board training:** hit rate overall and per target, where your misses land most often, darts per run and scoring average.
 - **Mental training:** share correct at the first attempt, errors and time per task, results by score range and the tasks you get wrong most often.
-- **Filters** for the period, start score, exercise, and playing alone or against others.
-- **Comparison** of every metric with the period before, plus trends over time.
+- **Filters** for the period or the last 10 to 100 sessions, start score, exercise, and playing alone or against others.
+- **Comparison** of every metric with the period before, plus trends over time, by day or session by session.
 - **History** of all sessions, including your own darts from matches and board training. Entries you do not want to count, for example because you only tried something out, can be deleted here one by one.
 
 | Trends | History |

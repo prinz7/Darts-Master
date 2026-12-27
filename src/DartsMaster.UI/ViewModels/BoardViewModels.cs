@@ -17,7 +17,7 @@ public sealed record BoardSetup(BoardConfig Config, CheckoutRange? Range);
 public sealed partial class BoardSetupViewModel(MainViewModel main) : PageViewModel(main)
 {
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsSequence), nameof(IsSingles), nameof(IsScoring), nameof(IsCheckout), nameof(Description))]
+    [NotifyPropertyChangedFor(nameof(IsSequence), nameof(IsSingles), nameof(IsScoring), nameof(IsCheckout), nameof(IsLadder), nameof(Description))]
     private Option<string> _mode = new("", "");
 
     [ObservableProperty]
@@ -31,6 +31,9 @@ public sealed partial class BoardSetupViewModel(MainViewModel main) : PageViewMo
 
     [ObservableProperty]
     private decimal _visits = 10;
+
+    [ObservableProperty]
+    private decimal _startScore = 21;
 
     [ObservableProperty]
     private Option<string> _target = TargetList[0];
@@ -79,6 +82,8 @@ public sealed partial class BoardSetupViewModel(MainViewModel main) : PageViewMo
 
     public bool IsCheckout => Mode.Value == ModeKeys.BoardCheckout;
 
+    public bool IsLadder => Mode.Value == ModeKeys.BoardLadder;
+
     public string Description => Texts.Get("Description_" + Mode.Value.Replace('.', '_'));
 
     public override async Task LoadAsync()
@@ -116,12 +121,13 @@ public sealed partial class BoardSetupViewModel(MainViewModel main) : PageViewMo
     private async Task SelectAsync(Option<string> mode)
     {
         var setup = await Services.Settings.GetAsync<BoardSetup>(SettingScope.Profile, SettingKeys.Setup + mode.Value, ProfileId);
-        var config = setup?.Config ?? new BoardConfig();
+        var config = setup?.Config ?? new BoardConfig { Visits = mode.Value == ModeKeys.BoardLadder ? 20 : 10 };
         Mode = mode;
         Advance = AdvanceRules.First(o => o.Value == config.Advance);
         IncludeBull = config.IncludeBull;
         AnyRing = config.AnyRing;
         Visits = config.Visits;
+        StartScore = config.StartScore;
         Target = TargetList.First(t => t.Value == new Dart(config.TargetSegment, config.TargetMultiplier).ToString());
         VisitsPerScore = config.VisitsPerScore;
         Out = Choices.Out.First(o => o.Value == config.Out);
@@ -141,6 +147,7 @@ public sealed partial class BoardSetupViewModel(MainViewModel main) : PageViewMo
             IncludeBull = IncludeBull,
             AnyRing = AnyRing,
             Visits = (int)Visits,
+            StartScore = (int)StartScore,
             TargetSegment = target.Segment,
             TargetMultiplier = target.Multiplier,
             VisitsPerScore = (int)VisitsPerScore,
@@ -193,7 +200,7 @@ public sealed partial class BoardPlayViewModel : PageViewModel
 
     public override string Title => Texts.Mode(_board.ModeKey);
 
-    public string GoalLabel => _board.ModeKey == ModeKeys.BoardCheckout ? Strings.Board_Rest : Strings.Board_Target;
+    public string GoalLabel => _board.ModeKey is ModeKeys.BoardCheckout or ModeKeys.BoardLadder ? Strings.Board_Rest : Strings.Board_Target;
 
     public DartPadViewModel Pad { get; }
 
@@ -211,7 +218,7 @@ public sealed partial class BoardPlayViewModel : PageViewModel
 
     public override Task GoBackAsync() => Main.GoAsync(new BoardSetupViewModel(Main));
 
-    public bool CanHit => _board.ModeKey != ModeKeys.BoardCheckout;
+    public bool CanHit => _board.ModeKey is not (ModeKeys.BoardCheckout or ModeKeys.BoardLadder);
 
     [RelayCommand]
     private Task Hit() => ChangeAsync(b => b.Target is null
@@ -271,6 +278,8 @@ public sealed partial class BoardPlayViewModel : PageViewModel
                 Texts.Number(board.DartIndex == 0 ? null : board.Points * 3.0 / board.DartIndex, MetricFormat.Decimal),
                 rate),
             ModeKeys.BoardCheckout => Texts.Format(Strings.Board_ScoreCheckout, board.Successes, board.DartIndex),
+            ModeKeys.BoardLadder => Texts.Format(
+                Strings.Board_ScoreLadder, board.Level, Texts.Number(board.HighFinish, MetricFormat.Integer), board.Successes, board.DartIndex),
             _ => Texts.Format(Strings.Board_ScoreHits, board.Hits, board.DartIndex, rate),
         };
     }

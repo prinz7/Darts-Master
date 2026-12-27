@@ -106,25 +106,27 @@
               </DataTemplate>
             </ItemsControl.ItemTemplate>
           </ItemsControl>
-          <DockPanel>
-            <Button DockPanel.Dock="Right"
-                    Margin="8,0,0,0"
-                    Content="{x:Static l:Strings.MatchSetup_AddProfile}"
-                    Classes="add"
-                    Command="{Binding AddProfileCommand}" />
+          <!-- One grid, so that both buttons are as wide as the wider one in every language. -->
+          <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
             <ComboBox HorizontalAlignment="Stretch"
                       ItemsSource="{Binding Available}"
                       SelectedItem="{Binding ProfileToAdd}"
                       PlaceholderText="{x:Static l:Strings.MatchSetup_ChooseProfile}" />
-          </DockPanel>
-          <DockPanel>
-            <Button DockPanel.Dock="Right"
-                    Margin="8,0,0,0"
+            <Button Name="AddProfile"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
+                    Content="{x:Static l:Strings.MatchSetup_AddProfile}"
+                    Classes="add"
+                    Command="{Binding AddProfileCommand}" />
+            <TextBox Grid.Row="1" Text="{Binding GuestName}" PlaceholderText="{x:Static l:Strings.MatchSetup_GuestName}" MaxLength="50" />
+            <Button Name="AddGuest"
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    HorizontalAlignment="Stretch"
                     Content="{x:Static l:Strings.MatchSetup_AddGuest}"
                     Classes="add"
                     Command="{Binding AddGuestCommand}" />
-            <TextBox Text="{Binding GuestName}" PlaceholderText="{x:Static l:Strings.MatchSetup_GuestName}" MaxLength="50" />
-          </DockPanel>
+          </Grid>
           <WrapPanel>
             <StackPanel Classes="field">
               <TextBlock Text="{x:Static l:Strings.MatchSetup_BotAverage}" />

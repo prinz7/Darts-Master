@@ -16,7 +16,9 @@ public sealed record BoardView(
     int Hits,
     int Points,
     int Successes,
-    bool IsFinished);
+    bool IsFinished,
+    int? Level = null,
+    int? HighFinish = null);
 
 /// <summary>Range for the randomly picked scores in checkout practice.</summary>
 public sealed record CheckoutRange(int Count, int Min, int Max);
@@ -137,5 +139,7 @@ public sealed class BoardService(IGameRepository repository, TimeProvider clock,
         state.Hits,
         state.Points,
         state.Successes,
-        state.IsFinished);
+        state.IsFinished,
+        state.Level,
+        state.HighFinish);
 }

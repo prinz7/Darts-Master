@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>Centri {0}   Freccette {1}   Precisione {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>Livello {0}   Più alta {1}   Chiusi {2}   Freccette {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>Punti {0}   Media {1}   Precisione {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>Colpisci i doppi da D1 a D20 in ordine.</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>Tre freccette per resto: se lo chiudi, il successivo sale di 10, altrimenti scende di 1.</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>Lancia un numero fisso di turni su un obiettivo e accumula punti.</value>
@@ -374,6 +380,12 @@ Valido fino alle {2:t}, utilizzabile una sola volta</value>
   <data name="Match_Average" xml:space="preserve">
     <value>Media {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>Al meglio di {0} leg</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>Al meglio di {0} set</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>Sballato</value>
   </data>
@@ -392,6 +404,15 @@ Valido fino alle {2:t}, utilizzabile una sola volta</value>
   <data name="Match_Done" xml:space="preserve">
     <value>Fatto!</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>Primo a 1 leg</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>Primo a {0} leg</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>Primo a {0} set</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>Chiusura</value>
   </data>
@@ -402,10 +423,13 @@ Valido fino alle {2:t}, utilizzabile una sola volta</value>
     <value>Ultimo {0}   Freccette {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>Leg {0}</value>
+    <value>Leg</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>“Indietro”, in alto a sinistra, interrompe soltanto la partita. Potrai riprenderla più tardi.</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>Punti</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>Leg {0}</value>
@@ -413,8 +437,8 @@ Valido fino alle {2:t}, utilizzabile una sola volta</value>
   <data name="Match_PositionSet" xml:space="preserve">
     <value>Set {0}, leg {1}</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>Set {0}   Leg {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>Set</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>Ha iniziato il leg</value>
@@ -596,6 +620,12 @@ Tempo per quesito: {4}</value>
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>Turno più alto</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1: chiusura più alta</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1: resto finale</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>Leg</value>
   </data>
@@ -652,6 +682,9 @@ Tempo per quesito: {4}</value>
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>Doppi in ordine</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>Punteggio</value>
@@ -712,6 +745,9 @@ Tempo per quesito: {4}</value>
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>Ultimi 90 giorni</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>Ultime {0} sessioni</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>Ultimi 7 giorni</value>

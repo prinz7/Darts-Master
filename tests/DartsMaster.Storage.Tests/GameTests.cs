@@ -146,6 +146,40 @@ public class GameTests
     }
 
     [Fact]
+    public async Task Last_sessions_are_shown_one_by_one_and_compared_with_those_before()
+    {
+        using var db = new TestDatabase();
+        var max = await db.Profiles.CreateAsync("Max");
+        foreach (var score in new[] { 20, 5, 1 })
+        {
+            // All on the same day. The match against a guest does not use up one of the last matches played alone.
+            await PlayAsync([new(max.Id, null)], $"S{score}");
+            await PlayAsync([new(max.Id, null), new(null, "Gast")], "S7");
+        }
+
+        Assert.Single((await db.Statistics.GetPlayAsync(max.Id, new StatisticsFilter(Days: 7))).Trends[0].Points);
+        var solo = new StatisticsFilter(Opponents: OpponentFilter.Solo);
+        var two = await db.Statistics.GetPlayAsync(max.Id, solo with { Last = 2 });
+        Assert.Equal([15.0, 3.0], two.Trends[0].Points.Select(p => p.Value));
+        Assert.True(two.Trends[0].Points[0].At < two.Trends[0].Points[1].At);
+        var average = two.Metrics.Single(m => m.Key == "Average");
+        Assert.Equal((9.0, 60.0), (average.Value, average.Previous));
+        Assert.Null(two.Metrics.Single(m => m.Key == "Darts").Previous);
+
+        var one = await db.Statistics.GetPlayAsync(max.Id, solo with { Last = 1 });
+        Assert.Equal(3, one.Metrics.Single(m => m.Key == "Darts").Previous);
+        Assert.Equal(3, (await db.Statistics.GetPlayAsync(max.Id, solo with { Last = 10 })).Trends[0].Points.Count);
+        Assert.Equal(2, (await db.Statistics.GetHistoryAsync(max.Id, new StatisticsFilter(Last: 2))).Count);
+
+        async Task PlayAsync(IReadOnlyList<NewPlayer> players, string dart)
+        {
+            db.Clock.Advance(TimeSpan.FromMinutes(1));
+            var view = await db.PlayAsync(TestDatabase.OneLeg, players, dart, dart, dart);
+            await db.Matches.AbortAsync(view.SessionId);
+        }
+    }
+
+    [Fact]
     public async Task Board_training_is_stored_and_evaluated()
     {
         using var db = new TestDatabase();
@@ -168,6 +202,38 @@ public class GameTests
         var checkout = await db.Board.StartAsync(max.Id, ModeKeys.BoardCheckout, new BoardConfig(), new CheckoutRange(5, 40, 60));
         Assert.InRange(checkout.Rest!.Value, 40, 60);
         Assert.NotEmpty(checkout.CheckoutHint);
+    }
+
+    [Fact]
+    public async Task Ladder_is_evaluated_run_by_run()
+    {
+        using var db = new TestDatabase();
+        var max = await db.Profiles.CreateAsync("Max");
+        await PlayAsync("0", "0", "0", "0", "0", "0"); // 21, 20, 19
+        await PlayAsync("S5", "D8", "0", "0", "0"); // 21, 31, 30
+
+        var filter = new StatisticsFilter(ModeKey: ModeKeys.BoardLadder, Last: 10);
+        var report = await db.Statistics.GetBoardAsync(max.Id, filter);
+        Assert.Equal((24.5, 21.0, 0.25), (Value(report, "LadderEnd"), Value(report, "LadderBest"), Value(report, "CheckoutSuccess")));
+        Assert.Equal([19.0, 30.0], report.Trends.Single(t => t.Key == "LadderEnd").Points.Select(p => p.Value));
+        var entry = (await db.Statistics.GetHistoryAsync(max.Id, filter))[0];
+        Assert.Equal([30.0, 21.0, 5.0], entry.Metrics.Select(m => m.Value!.Value));
+        Assert.DoesNotContain((await db.Statistics.GetBoardAsync(max.Id, new StatisticsFilter(ModeKey: ModeKeys.BoardScoring))).Metrics, m => m.Key == "LadderEnd");
+
+        async Task PlayAsync(params string[] darts)
+        {
+            db.Clock.Advance(TimeSpan.FromMinutes(1));
+            var view = await db.Board.StartAsync(max.Id, ModeKeys.BoardLadder, new BoardConfig { Visits = 2 });
+            Assert.Equal((21, 21, 2), (view.Level, view.Rest, view.Total));
+            foreach (var dart in darts)
+            {
+                view = await db.Board.ThrowAsync(view.SessionId, view.DartIndex, dart);
+            }
+
+            Assert.True(view.IsFinished);
+            db.Reopen();
+            await db.Board.CompleteAsync(view.SessionId);
+        }
     }
 
     [Fact]

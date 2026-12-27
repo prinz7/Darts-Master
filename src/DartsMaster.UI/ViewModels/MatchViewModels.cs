@@ -250,6 +250,7 @@ public sealed partial class MatchSetupViewModel(MainViewModel main) : PageViewMo
     });
 }
 
+/// <summary>Line of a player on the scoreboard.</summary>
 public sealed record PlayerPanel(PlayerView Player, bool IsCurrent, bool ShowSets, bool IsWinner)
 {
     public string Name => Texts.Player(Player.Name, Player.Bot);
@@ -258,15 +259,23 @@ public sealed record PlayerPanel(PlayerView Player, bool IsCurrent, bool ShowSet
 
     public string Remaining => $"{Player.Remaining}";
 
-    public string Score => ShowSets
-        ? Texts.Format(Strings.Match_SetsLegs, Player.SetsWon, Player.LegsWon)
-        : Texts.Format(Strings.Match_Legs, Player.LegsWon);
-
     public string Average => Texts.Format(Strings.Match_Average, Texts.Number(Player.Average, MetricFormat.Decimal));
 
     public string Checkout => Texts.Format(Strings.Match_Checkout, Texts.Number(Player.CheckoutRate, MetricFormat.Percent, Player.CheckoutRatio));
 
     public string Last => Texts.Format(Strings.Match_Last, Player.LastVisit?.ToString(Texts.Culture) ?? "–", Player.DartsInLeg);
+}
+
+/// <summary>Line in the table of visits.</summary>
+public sealed record VisitRow(string Name, bool ShowName, IReadOnlyList<string> Darts, string Points, bool IsBust, string Remaining)
+{
+    public static VisitRow From(VisitView visit, string name, bool showName) => new(
+        name,
+        showName,
+        [.. visit.Darts.Select(Texts.Darts)],
+        visit.IsBust ? Strings.Match_Bust : visit.Points.ToString(Texts.Culture),
+        visit.IsBust,
+        visit.Remaining.ToString(Texts.Culture));
 }
 
 public sealed partial class MatchPlayViewModel : PageViewModel
@@ -289,7 +298,7 @@ public sealed partial class MatchPlayViewModel : PageViewModel
     private string? _hint;
 
     [ObservableProperty]
-    private IReadOnlyList<string> _history = [];
+    private IReadOnlyList<VisitRow> _history = [];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsFinished))]
@@ -312,6 +321,23 @@ public sealed partial class MatchPlayViewModel : PageViewModel
     public static TimeSpan BotDelay { get; set; } = TimeSpan.FromMilliseconds(700);
 
     public override string Title => $"{_match.Config.StartScore}, {Choices.Out.First(o => o.Value == _match.Config.Out).Label}";
+
+    /// <summary>What it takes to win, like on television: "First to 3 sets · First to 3 legs".</summary>
+    public string Goal
+    {
+        get
+        {
+            var (sets, legs) = (_match.Config.Sets, _match.Config.Legs);
+            var text = legs.Target == 1
+                ? Strings.Match_FirstToLeg
+                : Texts.Format(legs.Type == GoalType.FirstTo ? Strings.Match_FirstToLegs : Strings.Match_BestOfLegs, legs.Count);
+            return ShowSets
+                ? Texts.Format(sets.Type == GoalType.FirstTo ? Strings.Match_FirstToSets : Strings.Match_BestOfSets, sets.Count) + "  ·  " + text
+                : text;
+        }
+    }
+
+    public bool ShowSets => _match.Config.Sets.Target > 1;
 
     public DartPadViewModel Pad { get; }
 
@@ -453,17 +479,16 @@ public sealed partial class MatchPlayViewModel : PageViewModel
     {
         var match = _match;
         Pad.IsEnabled = match.WinnerSeat is null && !match.IsBotTurn;
-        Players = [.. match.Players.Select(p => new PlayerPanel(p, p.Seat == match.CurrentSeat && match.WinnerSeat is null, match.Config.Sets.Target > 1, p.Seat == match.WinnerSeat))];
+        Players = [.. match.Players.Select(p => new PlayerPanel(p, p.Seat == match.CurrentSeat && match.WinnerSeat is null, ShowSets, p.Seat == match.WinnerSeat))];
         Slots = [.. Enumerable.Range(0, 3).Select(i => i < match.CurrentDarts.Count ? Texts.Darts(match.CurrentDarts[i]) : "·")];
-        Position = match.Config.Sets.Target > 1
+        Position = ShowSets
             ? Texts.Format(Strings.Match_PositionSet, match.SetNo, match.LegNo)
             : Texts.Format(Strings.Match_PositionLeg, match.LegNo);
         Hint = match.CheckoutHint.Count == 0 ? null : Texts.Ltr(Texts.Darts(string.Join("   ", match.CheckoutHint)));
         var names = match.Players.ToDictionary(p => p.Seat, p => Texts.Player(p.Name, p.Bot));
         History =
         [
-            .. match.LegVisits.Reverse().Take(30).Select(v =>
-                Texts.Ltr($"{names[v.Seat]}:  {Texts.Darts(string.Join(" ", v.Darts))}  →  {(v.IsBust ? Strings.Match_Bust : v.Points)}  ({v.Remaining})")),
+            .. match.LegVisits.Reverse().Take(30).Select(v => VisitRow.From(v, names[v.Seat], names.Count > 1)),
         ];
         Winner = match.WinnerSeat is { } seat
             ? match.Players.Count > 1 ? Texts.Format(Strings.Match_Winner, names[seat]) : Strings.Match_Done

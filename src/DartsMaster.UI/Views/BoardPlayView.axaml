@@ -17,7 +17,7 @@
           <TextBlock Classes="muted" Text="{Binding GoalLabel}" HorizontalAlignment="Center" />
           <TextBlock Text="{Binding Goal}" FontSize="72" FontWeight="Bold" HorizontalAlignment="Center" />
           <TextBlock Classes="good" Text="{Binding Hint}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" />
-          <TextBlock Classes="muted" Text="{Binding Score}" HorizontalAlignment="Center" />
+          <TextBlock Classes="muted wrap" Text="{Binding Score}" HorizontalAlignment="Center" TextAlignment="Center" />
         </StackPanel>
       </Border>
       <Border Classes="card" IsVisible="{Binding IsFinished}">

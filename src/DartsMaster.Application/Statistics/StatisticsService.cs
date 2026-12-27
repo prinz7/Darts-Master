@@ -18,7 +18,8 @@ public enum MetricFormat
 /// <param name="Ratio">Absolute numbers shown next to a rate.</param>
 public sealed record Metric(string Key, double? Value, double? Previous, MetricFormat Format, bool? HigherIsBetter, Ratio? Ratio = null);
 
-public sealed record TrendPoint(DateOnly Day, double Value);
+/// <param name="At">Start of the session if the point stands for a single one, null if it summarizes a day.</param>
+public sealed record TrendPoint(DateOnly Day, double Value, DateTimeOffset? At = null);
 
 public sealed record Trend(string Key, MetricFormat Format, IReadOnlyList<TrendPoint> Points);
 
@@ -41,8 +42,9 @@ public enum OpponentFilter
 /// <param name="StartScore">X01 only.</param>
 /// <param name="Opponents">X01 only.</param>
 /// <param name="ModeKey">Only this exercise.</param>
+/// <param name="Last">Only this many of the most recent sessions, which the trends then show one by one.</param>
 public sealed record StatisticsFilter(
-    int? Days = null, int? StartScore = null, OpponentFilter Opponents = OpponentFilter.All, string? ModeKey = null);
+    int? Days = null, int? StartScore = null, OpponentFilter Opponents = OpponentFilter.All, string? ModeKey = null, int? Last = null);
 
 public enum SessionResult
 {
@@ -97,12 +99,11 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
 
     public async Task<StatisticsReport> GetOverviewAsync(Guid profileId, StatisticsFilter filter)
     {
-        var (current, previous) = await LoadAsync(profileId, null, filter);
-        var x01 = (Now: X01Statistics.Calculate(Legs(Matches(current, filter))), Before: X01Statistics.Calculate(Legs(Matches(previous, filter))));
+        var (current, previous, hasPrevious) = await LoadAsync(profileId, null, filter);
+        var x01 = (Now: X01Statistics.Calculate(Legs(Matches(current))), Before: X01Statistics.Calculate(Legs(Matches(previous))));
         var board = (Now: BoardStatistics.Calculate(Runs(current)), Before: BoardStatistics.Calculate(Runs(previous)));
         var remaining = (Now: Mental(current, ModeKeys.MentalRemaining), Before: Mental(previous, ModeKeys.MentalRemaining));
         var checkout = (Now: Mental(current, ModeKeys.MentalCheckout), Before: Mental(previous, ModeKeys.MentalCheckout));
-        var hasPrevious = filter.Days is not null;
         return new StatisticsReport(
             [
                 Count("Sessions", current.Count, hasPrevious ? previous.Count : null),
@@ -115,21 +116,22 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 new("CheckoutFirstTry", checkout.Now.FirstTryRate, checkout.Before.FirstTryRate, MetricFormat.Percent, true),
                 new("CheckoutMedian", checkout.Now.MedianSeconds, checkout.Before.MedianSeconds, MetricFormat.Seconds, false),
             ],
-            [ByDay("SessionsPerDay", MetricFormat.Integer, current, g => g.Count())],
+            [TrendOf("SessionsPerDay", MetricFormat.Integer, current, false, s => s, g => g.Count)],
             []);
     }
 
     public async Task<StatisticsReport> GetPlayAsync(Guid profileId, StatisticsFilter filter)
     {
-        var (current, previous) = await LoadAsync(profileId, SessionCategory.Match, filter);
-        var matches = Matches(current, filter);
-        var before = Matches(previous, filter);
+        var (current, previous, hasPrevious) = await LoadAsync(profileId, SessionCategory.Match, filter);
+        var matches = Matches(current);
+        var before = Matches(previous);
         var now = X01Statistics.Calculate(Legs(matches));
         var old = X01Statistics.Calculate(Legs(before));
+        var single = filter.Last is not null;
         double? WinRate(IReadOnlyList<Match> list, bool bots = false) =>
             list.Where(m => m.CountsForWins && m.HasBots == bots).Select(m => m.IsWon ? 1.0 : 0).Cast<double?>().Average();
 
-        double? Old(int value) => filter.Days is null ? null : value;
+        double? Old(int value) => hasPrevious ? value : null;
         IReadOnlyList<Metric> againstBots = matches.Any(m => m.HasBots)
             ? [new("WinRateBots", WinRate(matches, true), WinRate(before, true), MetricFormat.Percent, true)]
             : [];
@@ -154,8 +156,8 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 Count("Darts", now.Darts, Old(old.Darts)),
             ],
             [
-                ByDay("Average", MetricFormat.Decimal, matches, m => m.Session, g => X01Statistics.Calculate(Legs(g)).Average),
-                ByDay("CheckoutRate", MetricFormat.Percent, matches, m => m.Session, g => X01Statistics.Calculate(Legs(g)).CheckoutRate),
+                TrendOf("Average", MetricFormat.Decimal, matches, single, m => m.Session, g => X01Statistics.Calculate(Legs(g)).Average),
+                TrendOf("CheckoutRate", MetricFormat.Percent, matches, single, m => m.Session, g => X01Statistics.Calculate(Legs(g)).CheckoutRate),
             ],
             [
                 new("BestLegs", ["StartScore", "Darts"],
@@ -165,10 +167,13 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
 
     public async Task<StatisticsReport> GetBoardAsync(Guid profileId, StatisticsFilter filter)
     {
-        var (current, previous) = await LoadAsync(profileId, SessionCategory.BoardTraining, filter);
+        var (current, previous, hasPrevious) = await LoadAsync(profileId, SessionCategory.BoardTraining, filter);
         var now = BoardStatistics.Calculate(Runs(current));
         var old = BoardStatistics.Calculate(Runs(previous));
-        double? Old(int value) => filter.Days is null ? null : value;
+        double? Old(int value) => hasPrevious ? value : null;
+        IReadOnlyList<Metric> ladder = current.Any(s => s.Header.ModeKey == ModeKeys.BoardLadder)
+            ? [new("LadderEnd", now.LadderEnd, old.LadderEnd, MetricFormat.Decimal, true), new("LadderBest", now.LadderBest, old.LadderBest, MetricFormat.Integer, true)]
+            : [];
         return new StatisticsReport(
             [
                 new("BoardHitRate", now.HitRate, old.HitRate, MetricFormat.Percent, true),
@@ -177,13 +182,15 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 new("ScoringAverage", now.ScoringAverage, old.ScoringAverage, MetricFormat.Decimal, true),
                 new("BestScoringVisit", now.BestScoringVisit, old.BestScoringVisit, MetricFormat.Integer, true),
                 new("CheckoutSuccess", now.CheckoutRate, old.CheckoutRate, MetricFormat.Percent, true),
+                .. ladder,
                 Count("Runs", now.Runs, Old(old.Runs)),
                 Count("Darts", now.Darts, Old(old.Darts)),
             ],
             [
-                ByDay("BoardHitRate", MetricFormat.Percent, current, g => BoardStatistics.Calculate(Runs(g)).HitRate),
-                ByDay("ScoringAverage", MetricFormat.Decimal, current, g => BoardStatistics.Calculate(Runs(g)).ScoringAverage),
-                ByDay("CheckoutSuccess", MetricFormat.Percent, current, g => BoardStatistics.Calculate(Runs(g)).CheckoutRate),
+                TrendOf("BoardHitRate", MetricFormat.Percent, current, filter.Last is not null, s => s, g => BoardStatistics.Calculate(Runs(g)).HitRate),
+                TrendOf("ScoringAverage", MetricFormat.Decimal, current, filter.Last is not null, s => s, g => BoardStatistics.Calculate(Runs(g)).ScoringAverage),
+                TrendOf("CheckoutSuccess", MetricFormat.Percent, current, filter.Last is not null, s => s, g => BoardStatistics.Calculate(Runs(g)).CheckoutRate),
+                TrendOf("LadderEnd", MetricFormat.Decimal, current, filter.Last is not null, s => s, g => BoardStatistics.Calculate(Runs(g)).LadderEnd),
             ],
             [
                 new("Targets", ["Target", "Darts", "Hits", "HitRate", "FrequentMiss"],
@@ -199,7 +206,7 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
     public async Task<StatisticsReport> GetMentalAsync(Guid profileId, StatisticsFilter filter)
     {
         var mode = filter.ModeKey ?? ModeKeys.MentalRemaining;
-        var (current, previous) = await LoadAsync(profileId, SessionCategory.Mental, filter with { ModeKey = mode });
+        var (current, previous, hasPrevious) = await LoadAsync(profileId, SessionCategory.Mental, filter with { ModeKey = mode });
         var now = Mental(current, mode);
         var old = Mental(previous, mode);
         return new StatisticsReport(
@@ -208,12 +215,12 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 new("ErrorsPerTask", now.ErrorsPerTask, old.ErrorsPerTask, MetricFormat.Decimal, false),
                 new("MedianTime", now.MedianSeconds, old.MedianSeconds, MetricFormat.Seconds, false),
                 new("MeanTime", now.MeanSeconds, old.MeanSeconds, MetricFormat.Seconds, false),
-                Count("Tasks", now.Tasks, filter.Days is null ? null : old.Tasks),
-                Count("Solved", now.Solved, filter.Days is null ? null : old.Solved),
+                Count("Tasks", now.Tasks, hasPrevious ? old.Tasks : null),
+                Count("Solved", now.Solved, hasPrevious ? old.Solved : null),
             ],
             [
-                ByDay("MedianTime", MetricFormat.Seconds, current, g => Mental(g, mode).MedianSeconds),
-                ByDay("FirstTry", MetricFormat.Percent, current, g => Mental(g, mode).FirstTryRate),
+                TrendOf("MedianTime", MetricFormat.Seconds, current, filter.Last is not null, s => s, g => Mental(g, mode).MedianSeconds),
+                TrendOf("FirstTry", MetricFormat.Percent, current, filter.Last is not null, s => s, g => Mental(g, mode).FirstTryRate),
             ],
             [
                 new("Ranges", ["Range", "Tasks", "FirstTry", "MedianTime"],
@@ -230,7 +237,7 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
 
     public async Task<IReadOnlyList<HistoryEntry>> GetHistoryAsync(Guid profileId, StatisticsFilter filter, int limit = 200)
     {
-        var (sessions, _) = await LoadAsync(profileId, null, filter);
+        var (sessions, _, _) = await LoadAsync(profileId, null, filter);
         return [.. sessions.Reverse().Take(limit).Select(ToHistory)];
     }
 
@@ -270,6 +277,11 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
                 {
                     ModeKeys.BoardScoring => [new("ScoringAverage", board.ScoringAverage, null, MetricFormat.Decimal, true)],
                     ModeKeys.BoardCheckout => [new("CheckoutSuccess", board.CheckoutRate, null, MetricFormat.Percent, true)],
+                    ModeKeys.BoardLadder =>
+                    [
+                        new("LadderEnd", board.LadderEnd, null, MetricFormat.Integer, true),
+                        new("LadderBest", board.LadderBest, null, MetricFormat.Integer, true),
+                    ],
                     _ => [new("BoardHitRate", board.HitRate, null, MetricFormat.Percent, true)],
                 };
                 metrics = [.. metrics, Count("Darts", board.Darts, null)];
@@ -295,18 +307,48 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
 
     private static Metric Count(string key, int value, double? previous) => new(key, value, previous, MetricFormat.Integer, null);
 
-    /// <summary>Loads the selected period and the preceding one of the same length.</summary>
-    private async Task<(IReadOnlyList<PlayedSession> Current, IReadOnlyList<PlayedSession> Previous)> LoadAsync(
+    /// <summary>
+    /// Loads the selected sessions and the preceding ones for comparison: the period before of the same length,
+    /// or the same number of sessions. Absolute numbers are only comparable if there are enough of them.
+    /// </summary>
+    private async Task<(IReadOnlyList<PlayedSession> Current, IReadOnlyList<PlayedSession> Previous, bool HasPrevious)> LoadAsync(
         Guid profileId, SessionCategory? category, StatisticsFilter filter)
     {
         var now = clock.GetUtcNow();
-        var start = filter.Days is { } days ? now.AddDays(-days) : (DateTimeOffset?)null;
         var all = (await repository.LoadPlayedAsync(profileId, category, filter.Days is { } d ? now.AddDays(-2 * d) : null))
             .Where(s => filter.ModeKey is null || s.Header.ModeKey == filter.ModeKey)
+            .Where(s => s.Header.ModeKey != ModeKeys.X01 || IsSelected(s, filter))
             .ToList();
-        return start is null
-            ? (all, [])
-            : ([.. all.Where(s => s.Header.StartedAt >= start)], [.. all.Where(s => s.Header.StartedAt < start)]);
+        IReadOnlyList<PlayedSession> current = all;
+        IReadOnlyList<PlayedSession> previous = [];
+        if (filter.Days is { } days)
+        {
+            var start = now.AddDays(-days);
+            current = [.. all.Where(s => s.Header.StartedAt >= start)];
+            previous = [.. all.Where(s => s.Header.StartedAt < start)];
+        }
+
+        if (filter.Last is not { } last)
+        {
+            return (current, previous, filter.Days is not null);
+        }
+
+        previous = [.. current.SkipLast(last).TakeLast(last)];
+        return ([.. current.TakeLast(last)], previous, previous.Count == last);
+    }
+
+    private static bool IsSelected(PlayedSession session, StatisticsFilter filter)
+    {
+        var isVersus = session.Header.Seats.Count > 1;
+        var hasBots = session.Header.Seats.Any(s => s.IsBot);
+        return (filter.StartScore is null || Json.Read<X01Config>(session.Header.ConfigJson).StartScore == filter.StartScore)
+            && filter.Opponents switch
+            {
+                OpponentFilter.Solo => !isVersus,
+                OpponentFilter.Versus => isVersus && !hasBots,
+                OpponentFilter.Bots => hasBots,
+                _ => true,
+            };
     }
 
     private static Match ToMatch(PlayedSession session)
@@ -315,48 +357,45 @@ public sealed class StatisticsService(IGameRepository repository, TimeProvider c
         return new Match(session, config, MatchService.PlayerLegs(session.Legs, session.OwnSeat, config));
     }
 
-    private static List<Match> Matches(IEnumerable<PlayedSession> sessions, StatisticsFilter filter) =>
-    [
-        .. sessions.Where(s => s.Header.ModeKey == ModeKeys.X01).Select(ToMatch)
-            .Where(m => filter.StartScore is null || m.Config.StartScore == filter.StartScore)
-            .Where(m => filter.Opponents switch
-            {
-                OpponentFilter.Solo => !m.IsVersus,
-                OpponentFilter.Versus => m.IsVersus && !m.HasBots,
-                OpponentFilter.Bots => m.HasBots,
-                _ => true,
-            }),
-    ];
+    private static List<Match> Matches(IEnumerable<PlayedSession> sessions) =>
+        [.. sessions.Where(s => s.Header.ModeKey == ModeKeys.X01).Select(ToMatch)];
 
     private static List<PlayerLeg> Legs(IEnumerable<Match> matches) => [.. matches.SelectMany(m => m.Legs)];
 
     private static List<BoardRun> Runs(IEnumerable<PlayedSession> sessions) =>
     [
         .. sessions.Where(s => s.Header.Category == SessionCategory.BoardTraining && BoardMode.All.Any(m => m.Key == s.Header.ModeKey))
-            .Select(s => new BoardRun(
-                s.Header.ModeKey,
-                s.Header.Status == SessionStatus.Finished,
-                s.Header.ModeKey is ModeKeys.BoardSingles or ModeKeys.BoardDoubles
-                    && Json.Read<BoardConfig>(s.Header.ConfigJson).Advance == AdvanceRule.UntilHit,
-                [.. s.Legs.SelectMany(l => l.Visits)])),
+            .Select(ToRun),
     ];
+
+    private static BoardRun ToRun(PlayedSession session)
+    {
+        // Only read the settings of the exercises whose evaluation depends on them.
+        var key = session.Header.ModeKey;
+        var config = key is ModeKeys.BoardSingles or ModeKeys.BoardDoubles or ModeKeys.BoardLadder
+            ? Json.Read<BoardConfig>(session.Header.ConfigJson)
+            : new BoardConfig();
+        return new BoardRun(
+            key,
+            session.Header.Status == SessionStatus.Finished,
+            key is ModeKeys.BoardSingles or ModeKeys.BoardDoubles && config.Advance == AdvanceRule.UntilHit,
+            [.. session.Legs.SelectMany(l => l.Visits)],
+            config.Out);
+    }
 
     private static MentalStatistics Mental(IEnumerable<PlayedSession> sessions, string modeKey) => MentalStatistics.Calculate(
         [.. sessions.Where(s => s.Header.ModeKey == modeKey).SelectMany(s => MentalService.ToResults(modeKey, s.Tasks))],
         modeKey == ModeKeys.MentalCheckout ? 20 : 100);
 
-    private static Trend ByDay(string key, MetricFormat format, IEnumerable<PlayedSession> sessions, Func<IReadOnlyList<PlayedSession>, double?> value) =>
-        ByDay(key, format, sessions, s => s, value);
-
-    private static Trend ByDay<T>(
-        string key, MetricFormat format, IEnumerable<T> items, Func<T, PlayedSession> session, Func<IReadOnlyList<T>, double?> value) => new(
-        key,
-        format,
-        [
-            .. items.GroupBy(i => DateOnly.FromDateTime(session(i).Header.StartedAt.ToLocalTime().DateTime))
-                .OrderBy(g => g.Key)
-                .Select(g => (Day: g.Key, Value: value([.. g])))
-                .Where(p => p.Value is not null)
-                .Select(p => new TrendPoint(p.Day, p.Value!.Value)),
-        ]);
+    /// <summary>One point per session or per day, without those that have no value.</summary>
+    private static Trend TrendOf<T>(
+        string key, MetricFormat format, IReadOnlyList<T> items, bool single, Func<T, PlayedSession> session, Func<IReadOnlyList<T>, double?> value)
+    {
+        DateTimeOffset At(T item) => session(item).Header.StartedAt.ToLocalTime();
+        static DateOnly Day(DateTimeOffset time) => DateOnly.FromDateTime(time.DateTime);
+        var points = single
+            ? items.Select(i => (Day: Day(At(i)), Value: value([i]), At: (DateTimeOffset?)At(i)))
+            : items.GroupBy(i => Day(At(i))).OrderBy(g => g.Key).Select(g => (Day: g.Key, Value: value([.. g]), At: (DateTimeOffset?)null));
+        return new Trend(key, format, [.. points.Where(p => p.Value is not null).Select(p => new TrendPoint(p.Day, p.Value!.Value, p.At))]);
+    }
 }

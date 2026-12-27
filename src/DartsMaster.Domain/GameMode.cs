@@ -31,6 +31,7 @@ public static class ModeKeys
     public const string BoardDoubles = "board.doubles";
     public const string BoardScoring = "board.scoring";
     public const string BoardCheckout = "board.checkout";
+    public const string BoardLadder = "board.ladder";
     public const string MentalRemaining = "mental.remaining";
     public const string MentalCheckout = "mental.checkout";
 }

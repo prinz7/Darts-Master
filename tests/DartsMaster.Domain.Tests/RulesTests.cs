@@ -1,6 +1,7 @@
 using DartsMaster.Domain.Board;
 using DartsMaster.Domain.Mental;
 using DartsMaster.Domain.Play;
+using DartsMaster.Domain.Statistics;
 
 namespace DartsMaster.Domain.Tests;
 
@@ -202,6 +203,37 @@ public class RulesTests
         var state = Train(ModeKeys.BoardCheckout, new BoardConfig { Scores = [40, 40, 40], VisitsPerScore = 1 }, "0", "0", "0", "D20");
         Assert.Equal((2, 1), (state.Index, state.Successes));
     }
+
+    [Fact]
+    public void Ladder_goes_up_by_ten_and_down_by_one()
+    {
+        var config = new BoardConfig { Visits = 4 };
+        var state = Train(ModeKeys.BoardLadder, config, "S5");
+        Assert.Equal((21, 16, 0), (state.Level, state.Rest, state.Index));
+        state = Train(ModeKeys.BoardLadder, config, "S5", "D8");
+        Assert.Equal((31, 31, 1, 21), (state.Level, state.Rest, state.Index, state.HighFinish));
+        state = Train(ModeKeys.BoardLadder, config, "S5", "D8", "S15", "T20"); // Bust
+        Assert.Equal((30, 30, 2), (state.Level, state.Rest, state.Index));
+        state = Train(ModeKeys.BoardLadder, config, "S5", "D8", "S15", "T20", "S10", "0", "S10"); // 10 left
+        Assert.Equal((29, 3, false), (state.Level, state.Index, state.IsFinished));
+        state = Train(ModeKeys.BoardLadder, config, "S5", "D8", "S15", "T20", "S10", "0", "S10", "S9", "D10");
+        Assert.Equal((39, 2, 29, true), (state.Level, state.Successes, state.HighFinish, state.IsFinished));
+        Assert.Null(state.Rest);
+        Assert.Equal(39, new BoardRun(ModeKeys.BoardLadder, true, false, state.Leg.Visits).LadderEnd);
+        Assert.Null(new BoardRun(ModeKeys.BoardLadder, false, false, state.Leg.Visits).LadderEnd);
+        Assert.Throws<GameRuleException>(() => Train(ModeKeys.BoardLadder, new BoardConfig { StartScore = 169 }));
+    }
+
+    [Theory]
+    [InlineData(149, true, OutRule.Double, 158)]
+    [InlineData(159, true, OutRule.Double, 167)]
+    [InlineData(170, true, OutRule.Double, 170)]
+    [InlineData(170, false, OutRule.Double, 167)]
+    [InlineData(164, false, OutRule.Double, 161)]
+    [InlineData(2, false, OutRule.Double, 2)]
+    [InlineData(2, false, OutRule.Single, 1)]
+    public void Ladder_skips_scores_without_a_checkout(int score, bool isSuccess, OutRule rule, int next) =>
+        Assert.Equal(next, LadderMode.Next(score, isSuccess, rule));
 
     [Fact]
     public void Mental_tasks_are_always_solvable()

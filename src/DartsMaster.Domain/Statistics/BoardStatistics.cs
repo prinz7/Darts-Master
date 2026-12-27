@@ -1,3 +1,5 @@
+using DartsMaster.Domain.Board;
+
 namespace DartsMaster.Domain.Statistics;
 
 /// <summary>Hit pattern for one target.</summary>
@@ -7,7 +9,13 @@ public sealed record TargetStatistics(BoardTarget Target, int Darts, int Hits, s
 }
 
 /// <summary>An exercise from the point of view of the statistics.</summary>
-public sealed record BoardRun(string ModeKey, bool IsFinished, bool UntilHit, IReadOnlyList<Visit> Visits);
+public sealed record BoardRun(string ModeKey, bool IsFinished, bool UntilHit, IReadOnlyList<Visit> Visits, OutRule Out = OutRule.Double)
+{
+    /// <summary>Score reached at the end of a complete ladder.</summary>
+    public int? LadderEnd => ModeKey == ModeKeys.BoardLadder && IsFinished && Visits is [.., { ScoreBefore: { } before } last]
+        ? LadderMode.Next(before, last.ScoreAfter == 0, Out)
+        : null;
+}
 
 public sealed record BoardStatistics
 {
@@ -32,6 +40,11 @@ public sealed record BoardStatistics
 
     public double? CheckoutRate { get; init; }
 
+    /// <summary>Highest score checked out on the ladder.</summary>
+    public int? LadderBest { get; init; }
+
+    public double? LadderEnd { get; init; }
+
     public IReadOnlyList<TargetStatistics> Targets { get; init; } = [];
 
     public static BoardStatistics Calculate(IReadOnlyCollection<BoardRun> runs)
@@ -40,7 +53,7 @@ public sealed record BoardStatistics
         var untilHit = runs.Where(r => r is { UntilHit: true, IsFinished: true }).Select(r => r.Visits.Sum(v => v.Darts.Count)).ToList();
         var scoring = runs.Where(r => r.ModeKey == ModeKeys.BoardScoring).SelectMany(r => r.Visits).ToList();
         var scoringDarts = scoring.Sum(v => v.Darts.Count);
-        var checkouts = runs.Where(r => r.ModeKey == ModeKeys.BoardCheckout).SelectMany(r => r.Visits).Where(v => v.IsComplete).ToList();
+        var checkouts = runs.Where(r => r.ModeKey is ModeKeys.BoardCheckout or ModeKeys.BoardLadder).SelectMany(r => r.Visits).Where(v => v.IsComplete).ToList();
         var successes = checkouts.Count(v => v.ScoreAfter == 0);
 
         return new BoardStatistics
@@ -55,6 +68,8 @@ public sealed record BoardStatistics
             CheckoutVisits = checkouts.Count,
             CheckoutSuccesses = successes,
             CheckoutRate = checkouts.Count == 0 ? null : (double)successes / checkouts.Count,
+            LadderBest = runs.Where(r => r.ModeKey == ModeKeys.BoardLadder).SelectMany(r => r.Visits).Where(v => v.ScoreAfter == 0).Max(v => v.ScoreBefore),
+            LadderEnd = runs.Average(r => (double?)r.LadderEnd),
             Targets =
             [
                 .. aimed.GroupBy(d => d.Target!.Value)

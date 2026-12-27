@@ -66,6 +66,9 @@ public sealed record HistoryItem(
     }
 }
 
+/// <summary>Either a number of days or a number of sessions, or neither for everything.</summary>
+public sealed record StatisticsPeriod(int? Days = null, int? Last = null);
+
 public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewModel(main)
 {
     private const int OverviewTab = 0;
@@ -82,7 +85,7 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
     private int _tab;
 
     [ObservableProperty]
-    private Option<int?> _period = PeriodList[1];
+    private Option<StatisticsPeriod> _period = PeriodList.Single(p => p.Value.Last == 20);
 
     [ObservableProperty]
     private Option<int?> _startScore = ScoreList[0];
@@ -107,13 +110,14 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
 
     public override string Title => Strings.Statistics_Title;
 
-    public static IReadOnlyList<Option<int?>> PeriodList =>
+    public static IReadOnlyList<Option<StatisticsPeriod>> PeriodList =>
     [
-        new(7, Strings.Period_Week),
-        new(30, Strings.Period_Month),
-        new(90, Strings.Period_Quarter),
-        new(365, Strings.Period_Year),
-        new(null, Strings.Period_All),
+        new(new(7), Strings.Period_Week),
+        new(new(30), Strings.Period_Month),
+        new(new(90), Strings.Period_Quarter),
+        new(new(365), Strings.Period_Year),
+        new(new(), Strings.Period_All),
+        .. new[] { 10, 20, 50, 100 }.Select(n => new Option<StatisticsPeriod>(new(Last: n), Texts.Format(Strings.Period_Sessions, n))),
     ];
 
     public static IReadOnlyList<Option<int?>> ScoreList => [new(null, Strings.Score_All), new(301, "301"), new(501, "501"), new(701, "701")];
@@ -132,7 +136,7 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
     public static IReadOnlyList<Option<string?>> MentalList =>
         [new(ModeKeys.MentalRemaining, Texts.Mode(ModeKeys.MentalRemaining)), new(ModeKeys.MentalCheckout, Texts.Mode(ModeKeys.MentalCheckout))];
 
-    public IReadOnlyList<Option<int?>> Periods => PeriodList;
+    public IReadOnlyList<Option<StatisticsPeriod>> Periods => PeriodList;
 
     public IReadOnlyList<Option<int?>> Scores => ScoreList;
 
@@ -160,10 +164,11 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
 
         var version = ++_version;
         var filter = new StatisticsFilter(
-            Period.Value,
+            Period.Value.Days,
             IsPlay ? StartScore.Value : null,
             IsPlay ? Opponents.Value : OpponentFilter.All,
-            Tab switch { BoardTab => BoardMode.Value, MentalTab => MentalMode.Value, _ => null });
+            Tab switch { BoardTab => BoardMode.Value, MentalTab => MentalMode.Value, _ => null },
+            Period.Value.Last);
         if (IsHistory)
         {
             var history = await Services.Statistics.GetHistoryAsync(ProfileId, filter);
@@ -234,7 +239,7 @@ public sealed partial class StatisticsViewModel(MainViewModel main) : PageViewMo
 
     partial void OnTabChanged(int value) => Reload();
 
-    partial void OnPeriodChanged(Option<int?> value) => Reload();
+    partial void OnPeriodChanged(Option<StatisticsPeriod> value) => Reload();
 
     partial void OnStartScoreChanged(Option<int?> value) => Reload();
 

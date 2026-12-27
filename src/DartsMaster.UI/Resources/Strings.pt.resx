@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>Acertos {0}   Dardos {1}   Taxa {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>Nível {0}   Mais alto {1}   Fechados {2}   Dardos {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>Pontos {0}   Média {1}   Taxa {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>Acerta nos duplos D1 a D20 por ordem.</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>Três dardos por resto: se o fechares, o seguinte sobe 10; se não, desce 1.</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>Lança um número fixo de turnos a um alvo e soma pontos.</value>
@@ -374,6 +380,12 @@ Válido até às {2:t}, utilizável uma única vez</value>
   <data name="Match_Average" xml:space="preserve">
     <value>Média {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>À melhor de {0} legs</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>À melhor de {0} sets</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>Rebentou</value>
   </data>
@@ -392,6 +404,15 @@ Válido até às {2:t}, utilizável uma única vez</value>
   <data name="Match_Done" xml:space="preserve">
     <value>Conseguido!</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>Primeiro a 1 leg</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>Primeiro a {0} legs</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>Primeiro a {0} sets</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>Fecho</value>
   </data>
@@ -402,10 +423,13 @@ Válido até às {2:t}, utilizável uma única vez</value>
     <value>Último {0}   Dardos {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>Legs {0}</value>
+    <value>Legs</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>“Voltar”, no canto superior, apenas interrompe a partida. Podes retomá-la mais tarde.</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>Pontos</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>Leg {0}</value>
@@ -413,8 +437,8 @@ Válido até às {2:t}, utilizável uma única vez</value>
   <data name="Match_PositionSet" xml:space="preserve">
     <value>Set {0}, leg {1}</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>Sets {0}   Legs {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>Sets</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>Começou o leg</value>
@@ -596,6 +620,12 @@ Tempo por tarefa: {4}</value>
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>Turno mais alto</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1: fecho mais alto</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1: resto final</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>Legs</value>
   </data>
@@ -652,6 +682,9 @@ Tempo por tarefa: {4}</value>
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>Duplos por ordem</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>Pontuação</value>
@@ -712,6 +745,9 @@ Tempo por tarefa: {4}</value>
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>Últimos 90 dias</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>Últimas {0} sessões</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>Últimos 7 dias</value>

@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>命中 {0}   ダーツ {1}   命中率 {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>スコア {0}   最高 {1}   チェックアウト {2}   ダーツ {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>得点 {0}   平均 {1}   命中率 {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>ダブルのD1からD20まで順番に当てます。</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>各スコアに3本。チェックアウトすると次は+10、できなければ−1になります。</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>一つのターゲットに決まったラウンド数を投げて得点を重ねます。</value>
@@ -374,6 +380,12 @@
   <data name="Match_Average" xml:space="preserve">
     <value>平均 {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>最大{0}レッグ</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>最大{0}セット</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>バースト</value>
   </data>
@@ -392,6 +404,15 @@
   <data name="Match_Done" xml:space="preserve">
     <value>達成！</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>1レッグ先取</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>{0}レッグ先取</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>{0}セット先取</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>チェックアウト</value>
   </data>
@@ -402,10 +423,13 @@
     <value>前回 {0}   ダーツ {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>レッグ {0}</value>
+    <value>レッグ</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>上の「戻る」は試合を中断するだけです。あとで再開できます。</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>得点</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>第{0}レッグ</value>
@@ -413,8 +437,8 @@
   <data name="Match_PositionSet" xml:space="preserve">
     <value>第{0}セット、第{1}レッグ</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>セット {0}   レッグ {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>セット</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>このレッグの先攻</value>
@@ -596,6 +620,12 @@
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>最高ラウンド</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1：最高チェックアウト</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1：最終スコア</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>レッグ</value>
   </data>
@@ -652,6 +682,9 @@
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>ダブルを順番に</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>スコアリング</value>
@@ -712,6 +745,9 @@
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>過去90日</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>直近{0}セッション</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>過去7日</value>

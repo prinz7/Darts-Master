@@ -67,7 +67,7 @@ public sealed class ArchitectureTests
         }
 
         var source = File.ReadAllText(Path.Combine(root, "src/DartsMaster.Application/Statistics/StatisticsService.cs"));
-        foreach (Match match in Regex.Matches(source, @"(new|Count|ByDay)\(""(\w+)"", [^\[]"))
+        foreach (Match match in Regex.Matches(source, @"(new|Count|TrendOf)\(""(\w+)"", [^\[]"))
         {
             yield return "Metric_" + match.Groups[2].Value;
         }

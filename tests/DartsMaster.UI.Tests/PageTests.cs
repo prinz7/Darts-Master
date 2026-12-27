@@ -217,6 +217,8 @@ public sealed class PageTests
         await setup.StartCommand.ExecuteAsync(null);
         var play = app.Page<MatchPlayViewModel>();
         Dispatcher.UIThread.RunJobs();
+        Assert.Equal("First to 1 Leg", play.Goal);
+        Assert.False(play.ShowSets);
 
         await ThrowAsync(app, play, "t20", "t20", "t20");
         Assert.Equal("321", play.Players[0].Remaining);
@@ -229,6 +231,7 @@ public sealed class PageTests
         Assert.Equal("450", play.Players[1].Remaining);
         await ThrowAsync(app, play, "t20", "t20", "t20", "20", "20", "20");
         Assert.Equal("T20   T19   D12", play.Hint);
+        Assert.Equal(["60 390", "180 141", "51 450", "180 321"], play.History.Select(v => $"{v.Points} {v.Remaining}"));
         app.Capture("spiel");
         app.Capture("spiel-dunkel", ThemeVariant.Dark);
         await ThrowAsync(app, play, "t20", "t19", "d12");
@@ -280,7 +283,8 @@ public sealed class PageTests
         await ThrowAsync(app, play, "t20", "t20", "20");
         await TestApp.UntilAsync(() => play.Players[0].IsCurrent);
         Assert.Equal(3, play.Players[1].Player.DartsInLeg);
-        Assert.Contains(app.VisibleTexts(), t => t.StartsWith("Computer (65):", StringComparison.Ordinal));
+        Assert.Equal("Computer (65)", play.History[0].Name);
+        Assert.Equal(2, app.VisibleTexts().Count(t => t == "Computer (65)"));
         app.Capture("spiel-computer");
 
         // Undo leads back to the own last dart.
@@ -326,6 +330,7 @@ public sealed class PageTests
     [InlineData(ModeKeys.BoardDoubles, "D1")]
     [InlineData(ModeKeys.BoardScoring, "T20")]
     [InlineData(ModeKeys.BoardCheckout, null)]
+    [InlineData(ModeKeys.BoardLadder, null)]
     public async Task Board_training_runs(string mode, string? target)
     {
         await using var app = await TestApp.StartAsync();
@@ -453,6 +458,9 @@ public sealed class PageTests
         }
 
         page.Tab = 1;
+        Assert.Equal("Letzte 20 Durchgänge", page.Period.Label);
+        await TestApp.UntilAsync(() => page.Report?.Trends.Any(t => t.Trend.Points.All(p => p.At is not null)) == true);
+        app.Capture("statistik-letzte");
         page.Opponents = StatisticsViewModel.OpponentList[2];
         await TestApp.UntilAsync(() => page.IsEmpty);
     }
@@ -493,20 +501,23 @@ public sealed class PageTests
     }
 
     [AvaloniaTheory]
-    [InlineData(1)]
-    [InlineData(2)]
-    [InlineData(40)]
-    public async Task Chart_draws_any_number_of_points(int count)
+    [InlineData(1, false)]
+    [InlineData(2, false)]
+    [InlineData(40, false)]
+    [InlineData(1, true)]
+    [InlineData(20, true)]
+    [InlineData(100, true)]
+    public async Task Chart_draws_any_number_of_points(int count, bool single)
     {
         await using var app = await TestApp.StartAsync();
-        var points = Enumerable.Range(0, count).Select(i => new TrendPoint(new DateOnly(2026, 1, 1).AddDays(i * i), 45 + (10 * Math.Sin(i / 3.0)) + (i / 4.0))).ToList();
+        var points = Enumerable.Range(0, count).Select(i => new TrendPoint(new DateOnly(2026, 1, 1).AddDays(single ? 0 : i * i), 45 + (10 * Math.Sin(i / 3.0)) + (i / 4.0), single ? new DateTimeOffset(2026, 1, 1, 12, 0, 0, TimeSpan.Zero).AddMinutes(i) : null)).ToList();
         var item = new TrendItem("3-Dart-Average", new Trend("Average", MetricFormat.Decimal, points));
         app.Window.Content = new ReportView { DataContext = new ReportItem([], [item], []) };
         Dispatcher.UIThread.RunJobs();
         var chart = app.Window.GetVisualDescendants().OfType<TrendChart>().Single();
         app.Window.MouseMove(chart.TranslatePoint(new Point(chart.Bounds.Width / 2, 50), app.Window)!.Value);
-        app.Capture($"diagramm-{count}");
-        app.Capture($"diagramm-{count}-dunkel", ThemeVariant.Dark);
+        app.Capture($"diagramm-{count}-{single}");
+        app.Capture($"diagramm-{count}-{single}-dunkel", ThemeVariant.Dark);
     }
 
     [AvaloniaFact]

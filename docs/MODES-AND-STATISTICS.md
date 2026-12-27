@@ -27,9 +27,12 @@ The "Since" column refers to the milestones in [PLAN.md](PLAN.md).
 | `board.doubles` | Doubles in order | D1 to D20, optionally with bull | M5 |
 | `board.scoring` | Scoring | fixed number of visits at one target, e.g. T20 | M5 |
 | `board.checkout` | Checkout practice | check out random scores from a chosen range | M5 |
+| `board.ladder` | +10/−1 | one visit per score, starting at 21: a checkout raises the next score by 10, otherwise it falls by 1; ends after a fixed number of visits | 0.9 |
 | `board.bobs27` | Bob's 27 | well-known doubles training with a score | later |
 
 In the "in order" modes the player chooses whether to stay on a target until it is hit or to throw exactly three darts at each.
+
+In +10/−1, scores that cannot be checked out with three darts are skipped downwards: 159 is followed by 167, 164 by 161. The score never falls below the lowest or rises above the highest possible checkout. The final score is the one that would come next after the last visit.
 
 **Statistics:** hit rate overall and per target, darts per run, best values, trend. Because the target is stored, the statistics also show where misses go.
 
@@ -78,6 +81,7 @@ Three definitions are a matter of judgement:
 ## Statistics view
 
 - Areas: overview, play, training with a board, training without a board, session history. Single sessions can be deleted in the history.
-- Filters: period, mode, start score, alone or against others.
-- For every metric the current value and the comparison with the previous period; trends for the most important ones.
+- Filters: period or the last 10, 20, 50 or 100 sessions, mode, start score, alone or against others. The number applies after the other filters. The page opens with the last 20 sessions.
+- For every metric the current value and the comparison with the previous period, or with the same number of sessions before; trends for the most important ones.
+- Trends show one point per day for a period, and one point per session for the last sessions.
 - Aborted matches: darts count towards averages and hit rates, not towards the win rate.

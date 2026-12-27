@@ -25,11 +25,6 @@
     <Setter Property="CornerRadius" Value="8" />
     <Setter Property="Padding" Value="16" />
   </Style>
-  <Style Selector="Border.current">
-    <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
-    <Setter Property="BorderThickness" Value="3" />
-    <Setter Property="Padding" Value="14" />
-  </Style>
   <Style Selector="Button">
     <Setter Property="MinHeight" Value="40" />
     <Setter Property="Padding" Value="16,8" />
@@ -84,12 +79,70 @@
   <Style Selector="UniformGrid.menu">
     <Setter Property="Columns" Value="2" />
   </Style>
-  <Style Selector="UniformGrid.players">
-    <Setter Property="Rows" Value="1" />
+  <!-- Scoreboard of a match -->
+  <Style Selector="Border.board, Border.visits">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.goal">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Padding" Value="20,10" />
+  </Style>
+  <Style Selector="Border.goal TextBlock">
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <Style Selector="Grid.columns">
+    <Setter Property="Margin" Value="0,6,0,4" />
+  </Style>
+  <Style Selector="StackPanel.who">
+    <Setter Property="Margin" Value="20,10,8,10" />
+  </Style>
+  <Style Selector="TextBlock.name">
+    <Setter Property="FontSize" Value="22" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.detail">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Margin" Value="0,0,14,0" />
+  </Style>
+  <Style Selector="TextBlock.count">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="MinWidth" Value="64" />
+    <Setter Property="Margin" Value="6,0" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.won">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.player, Border.line">
+    <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+    <Setter Property="BorderThickness" Value="0,1,0,0" />
+  </Style>
+  <Style Selector="Border.rest">
+    <Setter Property="MinWidth" Value="150" />
+    <Setter Property="Padding" Value="16,4" />
+  </Style>
+  <Style Selector="Border.throwing Border.rest">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
   </Style>
   <Style Selector="TextBlock.remaining">
-    <Setter Property="FontSize" Value="56" />
+    <Setter Property="FontSize" Value="52" />
     <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.throwing TextBlock.remaining">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="Grid.visit">
+    <Setter Property="Margin" Value="12,6" />
+  </Style>
+  <Style Selector="TextBlock.number">
+    <Setter Property="TextAlignment" Value="Right" />
+    <Setter Property="Margin" Value="14,0,0,0" />
   </Style>
   <Style Selector="TextBlock.profile">
     <Setter Property="MaxWidth" Value="260" />
@@ -175,8 +228,31 @@
     <Style Selector="Border.card">
       <Setter Property="Padding" Value="12" />
     </Style>
-    <Style Selector="Border.current">
-      <Setter Property="Padding" Value="10" />
+    <Style Selector="Border.board, Border.visits">
+      <Setter Property="Padding" Value="0" />
+    </Style>
+    <Style Selector="Border.goal">
+      <Setter Property="Padding" Value="12,8" />
+    </Style>
+    <Style Selector="Border.goal TextBlock">
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="StackPanel.who">
+      <Setter Property="Margin" Value="12,8,4,8" />
+    </Style>
+    <Style Selector="TextBlock.name">
+      <Setter Property="FontSize" Value="17" />
+    </Style>
+    <Style Selector="TextBlock.count">
+      <Setter Property="MinWidth" Value="36" />
+      <Setter Property="Margin" Value="3,0" />
+    </Style>
+    <Style Selector="TextBlock.won">
+      <Setter Property="FontSize" Value="20" />
+    </Style>
+    <Style Selector="Border.rest">
+      <Setter Property="MinWidth" Value="90" />
+      <Setter Property="Padding" Value="8,4" />
     </Style>
     <Style Selector="Border.metric">
       <Setter Property="Width" Value="158" />
@@ -184,12 +260,8 @@
     <Style Selector="UniformGrid.menu">
       <Setter Property="Columns" Value="1" />
     </Style>
-    <Style Selector="UniformGrid.players">
-      <Setter Property="Rows" Value="0" />
-      <Setter Property="Columns" Value="2" />
-    </Style>
     <Style Selector="TextBlock.remaining">
-      <Setter Property="FontSize" Value="44" />
+      <Setter Property="FontSize" Value="38" />
     </Style>
     <Style Selector="TextBlock.profile">
       <Setter Property="MaxWidth" Value="110" />

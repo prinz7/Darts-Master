@@ -77,6 +77,20 @@
               <ComboBox SelectedItem="{Binding Out}" ItemsSource="{Binding OutOptions}" />
             </StackPanel>
           </WrapPanel>
+          <WrapPanel IsVisible="{Binding IsLadder}">
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.MatchSetup_Start}" />
+              <NumericUpDown Value="{Binding StartScore}" Minimum="2" Maximum="180" Increment="10" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Board_Visits}" />
+              <NumericUpDown Value="{Binding Visits}" Minimum="1" Maximum="1000" Increment="5" />
+            </StackPanel>
+            <StackPanel Classes="field">
+              <TextBlock Text="{x:Static l:Strings.Setup_Out}" />
+              <ComboBox SelectedItem="{Binding Out}" ItemsSource="{Binding OutOptions}" />
+            </StackPanel>
+          </WrapPanel>
           <Button Classes="primary" Content="{x:Static l:Strings.Setup_Start}" Command="{Binding StartCommand}" MinWidth="160" />
         </StackPanel>
       </Border>

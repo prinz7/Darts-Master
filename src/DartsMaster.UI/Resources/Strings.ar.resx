@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>الإصابات {0}   السهام {1}   نسبة الإصابة {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>النتيجة {0}   الأعلى {1}   تم إنهاء {2}   السهام {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>النقاط {0}   المتوسط {1}   نسبة الإصابة {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>أصب المزدوجات من D1 إلى D20 بالترتيب.</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>ثلاثة أسهم لكل نتيجة: إن أنهيتها ارتفعت التالية بمقدار 10، وإلا انخفضت بمقدار 1.</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>ارمِ عددًا ثابتًا من الجولات على هدف واحد واجمع النقاط.</value>
@@ -374,6 +380,12 @@
   <data name="Match_Average" xml:space="preserve">
     <value>المتوسط {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>الأشواط: الأفضل من {0}</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>المجموعات: الأفضل من {0}</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>تجاوز</value>
   </data>
@@ -392,6 +404,15 @@
   <data name="Match_Done" xml:space="preserve">
     <value>أحسنت!</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>الأشواط: أول من يصل إلى 1</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>الأشواط: أول من يصل إلى {0}</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>المجموعات: أول من يصل إلى {0}</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>الإنهاء</value>
   </data>
@@ -402,10 +423,13 @@
     <value>الأخيرة {0}   السهام {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>الأشواط {0}</value>
+    <value>الأشواط</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>زر «رجوع» في الأعلى يوقف المباراة مؤقتًا فقط. يمكنك متابعتها لاحقًا.</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>النقاط</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>الشوط {0}</value>
@@ -413,8 +437,8 @@
   <data name="Match_PositionSet" xml:space="preserve">
     <value>المجموعة {0}، الشوط {1}</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>المجموعات {0}   الأشواط {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>المجموعات</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>بدأ الشوط</value>
@@ -596,6 +620,12 @@
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>أعلى جولة</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>⁦+10/−1⁩: أعلى إنهاء</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>⁦+10/−1⁩: النتيجة النهائية</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>الأشواط</value>
   </data>
@@ -652,6 +682,9 @@
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>المزدوجات بالترتيب</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>⁦+10/−1⁩</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>التسجيل</value>
@@ -712,6 +745,9 @@
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>آخر 90 يومًا</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>آخر {0} جلسة</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>آخر 7 أيام</value>

@@ -41,14 +41,52 @@ public sealed class PhoneTests
 
         var match = await app.Services.Matches.CreateAsync(new X01Config(), [new(id, null), new(null, null, new BotLevel(60, 30))]);
         await CheckAsync(app, language, "match-setup", new MatchSetupViewModel(main));
+        var add = app.Window.GetVisualDescendants().OfType<Button>().Where(b => b.Name is "AddProfile" or "AddGuest").ToList();
+        Assert.Equal(2, add.Count);
+        Assert.Equal(add[0].Bounds.Width, add[1].Bounds.Width);
+        Assert.Equal(add[0].Bounds.X, add[1].Bounds.X);
+        add[1].BringIntoView();
+        app.Capture($"phone-{language}-match-setup-players");
         foreach (var dart in new[] { "T20", "D20" })
         {
             match = await app.Services.Matches.ThrowAsync(match.SessionId, match.DartIndex, dart);
         }
 
         await CheckAsync(app, language, "match", new MatchPlayViewModel(main, match));
+        match = await app.Services.Matches.ThrowAsync(match.SessionId, match.DartIndex, "T20");
+        // 341 left: 180, and in the next visit too much.
+        for (var visit = 0; visit < 2; visit++)
+        {
+            while (match.CurrentSeat == 2)
+            {
+                match = await app.Services.Matches.ThrowBotAsync(match.SessionId, match.DartIndex);
+            }
+
+            foreach (var dart in new[] { "T20", "T20", "T20" })
+            {
+                match = await app.Services.Matches.ThrowAsync(match.SessionId, match.DartIndex, dart);
+            }
+        }
+
+        Assert.Contains(match.LegVisits, v => v.IsBust);
+        await main.GoAsync(new MatchPlayViewModel(main, match));
+        app.Window.GetVisualDescendants().OfType<Border>().Single(b => b.Classes.Contains("visits")).BringIntoView();
+        Check(app, language, "match-visits");
         var board = await app.Services.Board.StartAsync(id, ModeKeys.BoardDoubles, new Domain.Board.BoardConfig());
         await CheckAsync(app, language, "board", new BoardPlayViewModel(main, board));
+        var setup = new BoardSetupViewModel(main);
+        await main.GoAsync(setup);
+        setup.Mode = setup.Modes.Single(m => m.Value == ModeKeys.BoardLadder);
+        await TestApp.UntilAsync(() => setup.Visits == 20);
+        Check(app, language, "ladder-setup");
+        var ladder = await app.Services.Board.StartAsync(id, ModeKeys.BoardLadder, new Domain.Board.BoardConfig { StartScore = 161 });
+        foreach (var dart in new[] { "T20", "T17", "D25" })
+        {
+            ladder = await app.Services.Board.ThrowAsync(ladder.SessionId, ladder.DartIndex, dart);
+        }
+
+        await CheckAsync(app, language, "ladder", new BoardPlayViewModel(main, ladder));
+        await app.Services.Board.AbortAsync(ladder.SessionId);
         foreach (var mode in new[] { ModeKeys.MentalRemaining, ModeKeys.MentalCheckout })
         {
             var config = new MentalConfig { Ask = AskFor.Both };

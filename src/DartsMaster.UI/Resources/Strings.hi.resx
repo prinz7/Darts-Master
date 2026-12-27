@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>निशाने {0}   डार्ट {1}   सफलता दर {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>स्कोर {0}   सबसे ऊँचा {1}   चेकआउट {2}   डार्ट {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>अंक {0}   औसत {1}   सफलता दर {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>डबल D1 से D20 पर क्रम से निशाना लगाएँ।</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>हर स्कोर के लिए तीन डार्ट: चेकआउट करने पर अगला स्कोर 10 बढ़ता है, नहीं तो 1 घटता है।</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>एक लक्ष्य पर तय संख्या में बारियाँ फेंकें और अंक जुटाएँ।</value>
@@ -374,6 +380,12 @@
   <data name="Match_Average" xml:space="preserve">
     <value>औसत {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>बेस्ट ऑफ़ {0} लेग</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>बेस्ट ऑफ़ {0} सेट</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>बस्ट</value>
   </data>
@@ -392,6 +404,15 @@
   <data name="Match_Done" xml:space="preserve">
     <value>हो गया!</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>पहले 1 लेग जीतें</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>पहले {0} लेग जीतें</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>पहले {0} सेट जीतें</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>चेकआउट</value>
   </data>
@@ -402,10 +423,13 @@
     <value>पिछली बारी {0}   डार्ट {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>लेग {0}</value>
+    <value>लेग</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>ऊपर “वापस” दबाने से मैच केवल रुकता है। आप उसे बाद में जारी रख सकते हैं।</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>अंक</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>लेग {0}</value>
@@ -413,8 +437,8 @@
   <data name="Match_PositionSet" xml:space="preserve">
     <value>सेट {0}, लेग {1}</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>सेट {0}   लेग {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>सेट</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>लेग इन्होंने शुरू किया</value>
@@ -596,6 +620,12 @@
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>सबसे ऊँची बारी</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1: सबसे ऊँचा चेकआउट</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1: अंतिम स्कोर</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>लेग</value>
   </data>
@@ -652,6 +682,9 @@
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>क्रम से डबल</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>स्कोरिंग</value>
@@ -712,6 +745,9 @@
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>पिछले 90 दिन</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>पिछले {0} सत्र</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>पिछले 7 दिन</value>

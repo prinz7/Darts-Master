@@ -106,17 +106,18 @@ public sealed class TrendChart : Control
             context.DrawLine(pen, points[i - 1], points[i]);
         }
 
-        // With many days, only mark the last and the selected point.
+        // If the points are too close together, only mark the last and the selected one.
+        var hasSpace = (Bounds.Width - Left - Right) / points.Count >= 11;
         for (var i = 0; i < points.Count; i++)
         {
-            if (points.Count <= 31 || i == points.Count - 1 || i == _hover)
+            if (hasSpace || i == points.Count - 1 || i == _hover)
             {
                 context.DrawEllipse(Line, new Pen(Surface, 2), points[i], 5, 5);
             }
         }
 
         var shown = _hover is { } h && h < points.Count ? h : points.Count - 1;
-        var text = Label(Texts.Format("{0:d}:  {1}", trend.Points[shown].Day, Texts.Number(trend.Points[shown].Value, trend.Format)), Text, 13);
+        var text = Label(Texts.Format("{0}:  {1}", Date(trend.Points[shown]), Texts.Number(trend.Points[shown].Value, trend.Format)), Text, 13);
         var x = Math.Clamp(points[shown].X - (text.Width / 2), Left, Math.Max(Left, Bounds.Width - Right - text.Width));
         context.DrawText(text, new Point(x, 2));
     }
@@ -163,10 +164,19 @@ public sealed class TrendChart : Control
     private FormattedText Label(string text, IBrush? brush, double size) =>
         new(text, Texts.Culture, FlowDirection.LeftToRight, new Typeface(TextElement.GetFontFamily(this)), size, brush);
 
+    private static string Date(TrendPoint point) =>
+        point.At is { } at ? Texts.Format("{0:g}", at.LocalDateTime) : Texts.Format("{0:d}", point.Day);
+
     private double X(int index)
     {
         var width = Bounds.Width - Left - Right;
         var points = Trend!.Points;
+        if (points[0].At is not null)
+        {
+            // Single sessions follow each other evenly, no matter how much time has passed in between.
+            return points.Count == 1 ? Left + (width / 2) : Left + 6 + ((width - 12) * index / (points.Count - 1));
+        }
+
         var days = points[^1].Day.DayNumber - points[0].Day.DayNumber;
         return days == 0 ? Left + (width / 2) : Left + 6 + ((width - 12) * (points[index].Day.DayNumber - points[0].Day.DayNumber) / days);
     }
@@ -176,7 +186,7 @@ public sealed class TrendChart : Control
 
     private void DrawDate(DrawingContext context, int index)
     {
-        var label = Label(Texts.Format("{0:d}", Trend!.Points[index].Day), Muted, 11);
+        var label = Label(Date(Trend!.Points[index]), Muted, 11);
         var x = Math.Clamp(X(index) - (label.Width / 2), Left, Math.Max(Left, Bounds.Width - Right - label.Width));
         context.DrawText(label, new Point(x, Bounds.Height - Bottom + 6));
     }

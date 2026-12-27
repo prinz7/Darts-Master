@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>Hits {0}   Darts {1}   Hit rate {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>Level {0}   Highest {1}   Checked out {2}   Darts {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>Points {0}   Avg {1}   Hit rate {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>Hit the doubles D1 to D20 in order.</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>Three darts per score: check it out and the next one is 10 higher, miss and it is 1 lower.</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>Throw a fixed number of visits at one target and collect points.</value>
@@ -374,6 +380,12 @@ Valid until {2:t}, can be used once</value>
   <data name="Match_Average" xml:space="preserve">
     <value>Avg {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>Best of {0} legs</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>Best of {0} sets</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>Bust</value>
   </data>
@@ -392,6 +404,15 @@ Valid until {2:t}, can be used once</value>
   <data name="Match_Done" xml:space="preserve">
     <value>Done!</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>First to 1 leg</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>First to {0} legs</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>First to {0} sets</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>Checkout</value>
   </data>
@@ -402,10 +423,13 @@ Valid until {2:t}, can be used once</value>
     <value>Last {0}   Darts {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>Legs {0}</value>
+    <value>Legs</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>“Back” at the top left only interrupts the match. You can resume it later.</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>Score</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>Leg {0}</value>
@@ -413,8 +437,8 @@ Valid until {2:t}, can be used once</value>
   <data name="Match_PositionSet" xml:space="preserve">
     <value>Set {0}, leg {1}</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>Sets {0}   Legs {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>Sets</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>Started the leg</value>
@@ -596,6 +620,12 @@ Time per task: {4}</value>
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>Highest visit</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1: highest checkout</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1: final score</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>Legs</value>
   </data>
@@ -652,6 +682,9 @@ Time per task: {4}</value>
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>Doubles in order</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>Scoring</value>
@@ -712,6 +745,9 @@ Time per task: {4}</value>
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>Last 90 days</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>Last {0} sessions</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>Last 7 days</value>

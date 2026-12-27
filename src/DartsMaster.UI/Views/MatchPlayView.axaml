@@ -8,36 +8,65 @@
              x:DataType="vm:MatchPlayViewModel">
   <ScrollViewer>
     <StackPanel Classes="page" Spacing="16" MaxWidth="1100">
-      <TextBlock Classes="muted" Text="{Binding Position}" FontSize="16" HorizontalAlignment="Center" />
-      <ItemsControl ItemsSource="{Binding Players}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <UniformGrid Classes="players" />
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-          <DataTemplate x:DataType="vm:PlayerPanel">
-            <Border Classes="card" Classes.current="{Binding IsCurrent}" Margin="4">
-              <StackPanel Spacing="2">
-                <DockPanel HorizontalAlignment="Left">
-                  <TextBlock DockPanel.Dock="Right"
-                             Classes="muted"
-                             Text="{Binding Starter}"
-                             VerticalAlignment="Center"
-                             Margin="6,0,0,0"
-                             ToolTip.Tip="{x:Static l:Strings.Match_Starter}" />
-                  <TextBlock Text="{Binding Name}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                </DockPanel>
-                <TextBlock Text="{Binding Remaining}" Classes="remaining" />
-                <TextBlock Classes="wrap" Text="{Binding Score}" />
-                <TextBlock Classes="muted wrap" Text="{Binding Average}" />
-                <TextBlock Classes="muted wrap" Text="{Binding Checkout}" />
-                <TextBlock Classes="muted wrap" Text="{Binding Last}" />
-              </StackPanel>
-            </Border>
-          </DataTemplate>
-        </ItemsControl.ItemTemplate>
-      </ItemsControl>
+      <!-- Scoreboard as on television: goal on top, one line per player. -->
+      <Border Classes="card board">
+        <StackPanel Grid.IsSharedSizeScope="True">
+          <Border Classes="goal">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding Position}" VerticalAlignment="Center" Margin="12,0,0,0" />
+              <TextBlock Classes="wrap" Text="{Binding Goal}" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+          <Grid Classes="columns">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" SharedSizeGroup="Sets" />
+              <ColumnDefinition Width="Auto" SharedSizeGroup="Legs" />
+              <ColumnDefinition Width="Auto" SharedSizeGroup="Rest" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="1" Classes="muted count" Text="{x:Static l:Strings.Match_Sets}" IsVisible="{Binding ShowSets}" />
+            <TextBlock Grid.Column="2" Classes="muted count" Text="{x:Static l:Strings.Match_Legs}" />
+            <TextBlock Grid.Column="3" Classes="muted count" Text="{x:Static l:Strings.Board_Rest}" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Players}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:PlayerPanel">
+                <Border Classes="player" Classes.throwing="{Binding IsCurrent}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="Sets" />
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="Legs" />
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="Rest" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Classes="who" VerticalAlignment="Center" Spacing="2">
+                      <DockPanel HorizontalAlignment="Left">
+                        <TextBlock DockPanel.Dock="Right"
+                                   Classes="muted"
+                                   Text="{Binding Starter}"
+                                   VerticalAlignment="Center"
+                                   Margin="6,0,0,0"
+                                   ToolTip.Tip="{x:Static l:Strings.Match_Starter}" />
+                        <TextBlock Classes="name" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                      </DockPanel>
+                      <WrapPanel>
+                        <TextBlock Classes="muted detail" Text="{Binding Average}" />
+                        <TextBlock Classes="muted detail" Text="{Binding Checkout}" />
+                        <TextBlock Classes="muted detail wrap" Text="{Binding Last}" />
+                      </WrapPanel>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Classes="count won" Text="{Binding Player.SetsWon}" IsVisible="{Binding ShowSets}" />
+                    <TextBlock Grid.Column="2" Classes="count won" Text="{Binding Player.LegsWon}" />
+                    <Border Grid.Column="3" Classes="rest">
+                      <TextBlock Classes="remaining" Text="{Binding Remaining}" />
+                    </Border>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
       <Border Classes="card" IsVisible="{Binding IsFinished}">
         <DockPanel>
           <Button DockPanel.Dock="Right" Classes="primary" Content="{x:Static l:Strings.Match_Complete}" Command="{Binding CompleteCommand}" />
@@ -76,15 +105,54 @@
         </StackPanel>
         <StackPanel Spacing="8">
           <TextBlock Classes="section" Text="{x:Static l:Strings.Match_History}" />
-          <ScrollViewer MaxHeight="300">
-            <ItemsControl ItemsSource="{Binding History}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="x:String">
-                  <TextBlock Classes="wrap" Text="{Binding}" Margin="0,2" />
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </ScrollViewer>
+          <Border Classes="card visits" IsVisible="{Binding History.Count}">
+            <StackPanel Grid.IsSharedSizeScope="True">
+              <Grid Classes="visit">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="Darts" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="Points" />
+                  <ColumnDefinition Width="Auto" SharedSizeGroup="Remaining" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="1" Classes="muted" Text="{x:Static l:Strings.Column_Darts}" FontSize="13" />
+                <TextBlock Grid.Column="2" Classes="muted number" Text="{x:Static l:Strings.Match_Points}" FontSize="13" />
+                <TextBlock Grid.Column="3" Classes="muted number" Text="{x:Static l:Strings.Board_Rest}" FontSize="13" />
+              </Grid>
+              <ScrollViewer MaxHeight="300">
+                <ItemsControl ItemsSource="{Binding History}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:VisitRow">
+                      <Border Classes="line">
+                        <Grid Classes="visit">
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Darts" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Points" />
+                            <ColumnDefinition Width="Auto" SharedSizeGroup="Remaining" />
+                          </Grid.ColumnDefinitions>
+                          <TextBlock Classes="muted" Text="{Binding Name}" IsVisible="{Binding ShowName}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                          <ItemsControl Grid.Column="1" ItemsSource="{Binding Darts}" FlowDirection="LeftToRight">
+                            <ItemsControl.ItemsPanel>
+                              <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                              </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                              <DataTemplate x:DataType="x:String">
+                                <TextBlock Classes="muted" Text="{Binding}" Width="36" />
+                              </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                          </ItemsControl>
+                          <TextBlock Grid.Column="2" Classes="number" Classes.bad="{Binding IsBust}" Text="{Binding Points}" FontWeight="SemiBold" />
+                          <TextBlock Grid.Column="3" Classes="number" Text="{Binding Remaining}" />
+                        </Grid>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </ScrollViewer>
+            </StackPanel>
+          </Border>
           <Button Content="{x:Static l:Strings.Match_AbortAction}" Command="{Binding AbortCommand}" />
           <TextBlock Classes="muted wrap"
                      FontSize="12"

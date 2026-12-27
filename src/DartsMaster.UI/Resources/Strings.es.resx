@@ -78,6 +78,9 @@
   <data name="Board_ScoreHits" xml:space="preserve">
     <value>Aciertos {0}   Dardos {1}   Porcentaje {2}</value>
   </data>
+  <data name="Board_ScoreLadder" xml:space="preserve">
+    <value>Nivel {0}   Más alto {1}   Cerrados {2}   Dardos {3}</value>
+  </data>
   <data name="Board_ScoreScoring" xml:space="preserve">
     <value>Puntos {0}   Media {1}   Porcentaje {2}</value>
   </data>
@@ -152,6 +155,9 @@
   </data>
   <data name="Description_board_doubles" xml:space="preserve">
     <value>Acierta los dobles D1 a D20 en orden.</value>
+  </data>
+  <data name="Description_board_ladder" xml:space="preserve">
+    <value>Tres dardos por resto: si lo cierras, el siguiente sube 10; si no, baja 1.</value>
   </data>
   <data name="Description_board_scoring" xml:space="preserve">
     <value>Lanza un número fijo de turnos a un objetivo y suma puntos.</value>
@@ -374,6 +380,12 @@ Válido hasta las {2:t}, de un solo uso</value>
   <data name="Match_Average" xml:space="preserve">
     <value>Media {0}</value>
   </data>
+  <data name="Match_BestOfLegs" xml:space="preserve">
+    <value>Al mejor de {0} legs</value>
+  </data>
+  <data name="Match_BestOfSets" xml:space="preserve">
+    <value>Al mejor de {0} sets</value>
+  </data>
   <data name="Match_Bust" xml:space="preserve">
     <value>Pasado</value>
   </data>
@@ -392,6 +404,15 @@ Válido hasta las {2:t}, de un solo uso</value>
   <data name="Match_Done" xml:space="preserve">
     <value>¡Conseguido!</value>
   </data>
+  <data name="Match_FirstToLeg" xml:space="preserve">
+    <value>Primero en llegar a 1 leg</value>
+  </data>
+  <data name="Match_FirstToLegs" xml:space="preserve">
+    <value>Primero en llegar a {0} legs</value>
+  </data>
+  <data name="Match_FirstToSets" xml:space="preserve">
+    <value>Primero en llegar a {0} sets</value>
+  </data>
   <data name="Match_Hint" xml:space="preserve">
     <value>Cierre</value>
   </data>
@@ -402,10 +423,13 @@ Válido hasta las {2:t}, de un solo uso</value>
     <value>Último {0}   Dardos {1}</value>
   </data>
   <data name="Match_Legs" xml:space="preserve">
-    <value>Legs {0}</value>
+    <value>Legs</value>
   </data>
   <data name="Match_PauseHint" xml:space="preserve">
     <value>«Atrás», arriba a la izquierda, solo interrumpe la partida. Podrás reanudarla más tarde.</value>
+  </data>
+  <data name="Match_Points" xml:space="preserve">
+    <value>Puntos</value>
   </data>
   <data name="Match_PositionLeg" xml:space="preserve">
     <value>Leg {0}</value>
@@ -413,8 +437,8 @@ Válido hasta las {2:t}, de un solo uso</value>
   <data name="Match_PositionSet" xml:space="preserve">
     <value>Set {0}, leg {1}</value>
   </data>
-  <data name="Match_SetsLegs" xml:space="preserve">
-    <value>Sets {0}   Legs {1}</value>
+  <data name="Match_Sets" xml:space="preserve">
+    <value>Sets</value>
   </data>
   <data name="Match_Starter" xml:space="preserve">
     <value>Ha empezado el leg</value>
@@ -596,6 +620,12 @@ Tiempo por tarea: {4}</value>
   <data name="Metric_HighestVisit" xml:space="preserve">
     <value>Turno más alto</value>
   </data>
+  <data name="Metric_LadderBest" xml:space="preserve">
+    <value>+10/−1: cierre más alto</value>
+  </data>
+  <data name="Metric_LadderEnd" xml:space="preserve">
+    <value>+10/−1: resto final</value>
+  </data>
   <data name="Metric_Legs" xml:space="preserve">
     <value>Legs</value>
   </data>
@@ -652,6 +682,9 @@ Tiempo por tarea: {4}</value>
   </data>
   <data name="Mode_board_doubles" xml:space="preserve">
     <value>Dobles en orden</value>
+  </data>
+  <data name="Mode_board_ladder" xml:space="preserve">
+    <value>+10/−1</value>
   </data>
   <data name="Mode_board_scoring" xml:space="preserve">
     <value>Puntuación</value>
@@ -712,6 +745,9 @@ Tiempo por tarea: {4}</value>
   </data>
   <data name="Period_Quarter" xml:space="preserve">
     <value>Últimos 90 días</value>
+  </data>
+  <data name="Period_Sessions" xml:space="preserve">
+    <value>Últimas {0} sesiones</value>
   </data>
   <data name="Period_Week" xml:space="preserve">
     <value>Últimos 7 días</value>
